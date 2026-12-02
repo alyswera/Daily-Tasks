@@ -71,11 +71,11 @@
     .nav-controls { display: flex; align-items: center; gap: 0.6rem; }
     
     .btn-action {
-      background: var(--primary);
-      color: #fff;
-      border: none;
+      background: var(--card-border);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
       border-radius: 10px;
-      padding: 0.5rem 0.9rem;
+      padding: 0.5rem 0.85rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -84,7 +84,7 @@
       font-weight: 700;
       font-family: inherit;
     }
-    .btn-action:hover { background: var(--primary-hover); }
+    .btn-action:hover { border-color: var(--primary); color: var(--primary); }
 
     .btn-icon {
       background: var(--card-border);
@@ -231,12 +231,7 @@
       overflow-x: auto;
       box-shadow: var(--shadow);
     }
-    table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.88rem;
-    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
     th {
       background: var(--table-header);
       padding: 0.95rem 1rem;
@@ -250,9 +245,7 @@
       border-bottom: 2px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
     }
-    th:last-child {
-      border-inline-end: none;
-    }
+    th:last-child { border-inline-end: none; }
     th:hover { color: var(--primary); }
     
     td {
@@ -263,12 +256,8 @@
       border-bottom: 1px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
     }
-    td:last-child {
-      border-inline-end: none;
-    }
-    tr:last-child td {
-      border-bottom: none;
-    }
+    td:last-child { border-inline-end: none; }
+    tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--table-stripe); }
 
     /* Student ID + Action Buttons */
@@ -277,13 +266,9 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      direction: ltr; /* keep icons and ID structured cleanly */
+      direction: ltr;
     }
-    .lead-id-num {
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--text-main);
-    }
+    .lead-id-num { font-weight: 700; letter-spacing: 0.5px; color: var(--text-main); }
     .btn-lead-action {
       display: inline-flex;
       align-items: center;
@@ -303,9 +288,7 @@
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
     }
-    .btn-lead-action:active {
-      transform: scale(0.95);
-    }
+    .btn-lead-action:active { transform: scale(0.95); }
 
     /* Badges & Elements */
     .badge {
@@ -334,6 +317,25 @@
       display: flex; align-items: center; gap: 0.5rem; box-shadow: var(--shadow); z-index: 100;
     }
 
+    /* Modal for Password Protected Admin Upload */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; z-index: 200;
+    }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius);
+      padding: 2rem; width: 90%; max-width: 420px; box-shadow: var(--shadow); text-align: center;
+    }
+    .modal-box h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .modal-box p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
+    .modal-input {
+      width: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid var(--card-border);
+      background: var(--bg); color: var(--text-main); font-family: inherit; font-size: 1rem;
+      outline: none; text-align: center; margin-bottom: 1rem;
+    }
+    .modal-input:focus { border-color: var(--primary); }
+    .modal-actions { display: flex; gap: 0.5rem; justify-content: center; }
+
     .loader {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 3rem; color: var(--text-muted); gap: 1rem;
@@ -356,9 +358,9 @@
     </div>
     
     <div class="nav-controls">
-      <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden">
-      <button class="btn-action" onclick="document.getElementById('excel-file-input').click()">
-        <i data-lucide="upload-cloud"></i> <span id="lbl-upload">رفع الشيت اليومي (Data)</span>
+      <!-- زر رفع الإدارة المحمي برمز سري -->
+      <button class="btn-action" onclick="openAdminUploadModal()">
+        <i data-lucide="lock" size="16"></i> <span id="lbl-upload">إدارة الشيت (Admin)</span>
       </button>
 
       <button class="btn-icon" id="btn-theme" title="Toggle Theme">
@@ -376,7 +378,7 @@
     <section id="view-home">
       <div class="hero-gate">
         <h1 id="txt-welcome">بوابة إدارة عمليات الـ SS</h1>
-        <p id="txt-select-sub">ارفع شيت اليوم من الزر بالأعلى، أو اختر حسابك مباشرة</p>
+        <p id="txt-select-sub">حدد حساب الموظف الخاص بك لعرض طلابك ومتابعة مهامهم</p>
         
         <div class="select-wrapper">
           <select id="employee-select" class="select-ss">
@@ -543,6 +545,23 @@
 
   </div>
 
+  <!-- Admin Upload Password Modal -->
+  <div id="admin-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>لوحة تحكم الإدارة</h3>
+      <p>أدخل كلمة المرور لتحديث الشيت اليومي وتوزيعه على الموظفين</p>
+      <input type="password" id="admin-pass" class="modal-input" placeholder="كلمة المرور">
+      <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden">
+      
+      <div class="modal-actions">
+        <button class="btn-action" style="background:var(--primary)" onclick="verifyAndUpload()">
+          <i data-lucide="check"></i> تأكيد والرفع
+        </button>
+        <button class="btn-action" onclick="closeAdminUploadModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <div id="save-toast" class="toast hidden">
     <i data-lucide="check-circle" style="color:var(--success)"></i>
     <span id="toast-msg">تمت العملية بنجاح!</span>
@@ -550,13 +569,13 @@
 
   <script>
     // -------------------------------------------------------------
-    // Configuration
+    // Configuration & State
     // -------------------------------------------------------------
     const DEPLOYMENT_ID = "AKfycbyUT5y2CTssiXlIzjDpEYP2_fLwBRLLC_mb3mVmpBCEXtsstoVAVCCHXLAgRzHKNU1XMA";
     const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
 
     let appData = [];
-    let savedOverrides = {}; 
+    let savedOverrides = JSON.parse(localStorage.getItem("app_overrides") || "{}");
     let currentEmployee = localStorage.getItem("selected_ss") || "";
     let currentLang = localStorage.getItem("app_lang") || "ar";
     let currentTheme = localStorage.getItem("app_theme") || "dark";
@@ -568,8 +587,8 @@
       ar: {
         appTitle: "51Talk SS Operations Portal",
         welcome: "بوابة إدارة عمليات الـ SS",
-        selectSub: "ارفع شيت اليوم من الزر بالأعلى، أو اختر حسابك مباشرة",
-        upload: "رفع الشيت اليومي (Data)",
+        selectSub: "حدد حساب الموظف الخاص بك لعرض طلابك ومتابعة مهامهم",
+        upload: "إدارة الشيت (Admin)",
         back: "رجوع",
         export: "تصدير CSV",
         loading: "جاري المزامنة مع السيرفر وجوجل شيت...",
@@ -580,8 +599,8 @@
       en: {
         appTitle: "51Talk SS Operations Portal",
         welcome: "SS Operations Portal",
-        selectSub: "Upload today's sheet from above, or select your account directly",
-        upload: "Upload Daily Sheet (Data)",
+        selectSub: "Select your SS account to view your assigned students and tasks",
+        upload: "Sheet Admin",
         back: "Back",
         export: "Export CSV",
         loading: "Syncing with server & Google Sheet...",
@@ -598,7 +617,17 @@
       applyTheme(currentTheme);
       applyLanguage(currentLang);
       setupEventListeners();
-      fetchSheetData(); 
+      
+      // تحميل الداتا المحفوظة مسبقاً محلياً لتسريع العرض
+      const cachedData = localStorage.getItem("cached_app_data");
+      const cachedEmployees = localStorage.getItem("cached_employees");
+      if (cachedData && cachedEmployees) {
+        appData = JSON.parse(cachedData);
+        populateEmployeeDropdown(JSON.parse(cachedEmployees));
+        showLoader(false);
+      }
+      
+      fetchSheetData(); // مزامنة خفية في الخلفية
     });
 
     function setupEventListeners() {
@@ -630,23 +659,41 @@
     }
 
     // -------------------------------------------------------------
-    // Student ID Helper Functions (Copy & SmartCRM Link)
+    // Admin Modal Security
+    // -------------------------------------------------------------
+    function openAdminUploadModal() {
+      document.getElementById("admin-pass").value = "";
+      document.getElementById("admin-modal").classList.remove("hidden");
+    }
+
+    function closeAdminUploadModal() {
+      document.getElementById("admin-modal").classList.add("hidden");
+    }
+
+    function verifyAndUpload() {
+      const pass = document.getElementById("admin-pass").value;
+      if (pass === "51talk") {
+        closeAdminUploadModal();
+        document.getElementById("excel-file-input").click();
+      } else {
+        alert("كلمة المرور غير صحيحة!");
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Student ID Actions (Copy & Open SmartCRM)
     // -------------------------------------------------------------
     function copyLeadId(leadId, e) {
       if (e) e.stopPropagation();
       navigator.clipboard.writeText(leadId).then(() => {
         showToast(`تم نسخ رقم الطالب: ${leadId}`);
-      }).catch(err => {
-        console.error("Copy failed", err);
-      });
+      }).catch(err => console.error(err));
     }
 
     function openLeadProfile(leadId, e) {
       if (e) e.stopPropagation();
-      // Copy to clipboard first
       navigator.clipboard.writeText(leadId).catch(() => {});
       showToast(`تم نسخ الرقم وجاري فتح البروفايل: ${leadId}`);
-      // Open CRM user details in new tab
       const url = `https://smartcrm.51talk.com/SmartCrm/userDetail#/info/user-detail-info/studentMag?user_id=${leadId}`;
       window.open(url, '_blank');
     }
@@ -666,13 +713,13 @@
     }
 
     // -------------------------------------------------------------
-    // Direct Excel Upload & Sheet Sync
+    // Direct Excel Upload & Sheet Distribution
     // -------------------------------------------------------------
     function handleExcelUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
 
-      showLoader(true, "جاري قراءة ملف الإكسيل محلياً...");
+      showLoader(true, "جاري قراءة الشيت وتجهيز صفحات الموظفين...");
 
       const reader = new FileReader();
       reader.onload = function(evt) {
@@ -693,7 +740,7 @@
           }
 
           if (headerIdx === -1) {
-            alert("خطأ: لم يتم العثور على عمود 'Student ID' في الملف المرفوع!");
+            alert("خطأ: لم يتم العثور على عمود 'Student ID' في الملف!");
             showLoader(false);
             return;
           }
@@ -746,9 +793,15 @@
           }
 
           appData = parsedRecords;
-          populateEmployeeDropdown(Array.from(employeesSet).sort());
+          const emps = Array.from(employeesSet).sort();
+          
+          // حفظ محلي فوري لمنع فقدان الداتا عند الـ Refresh
+          localStorage.setItem("cached_app_data", JSON.stringify(appData));
+          localStorage.setItem("cached_employees", JSON.stringify(emps));
+
+          populateEmployeeDropdown(emps);
           showLoader(false);
-          showToast("تم قراءة الشيت محلياً! جاري الترحيل لجوجل شيت...");
+          showToast("تم تحديث الشيت محلياً! جاري المزامنة مع جوجل شيت...");
 
           syncFullRawSheetToGoogle(rawRows);
 
@@ -778,7 +831,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "uploadRawSheet", rows: rows })
         });
-        showToast("تم ترحيل وتحديث جوجل شيت بنجاح!");
+        showToast("تم تحديث وتوزيع صفحات الموظفين في جوجل شيت!");
       } catch (e) {
         console.error("Sheet push error:", e);
       }
@@ -789,7 +842,6 @@
     // -------------------------------------------------------------
     async function fetchSheetData() {
       try {
-        showLoader(true);
         const res = await fetch(API_URL);
         const json = await res.json();
         
@@ -800,11 +852,14 @@
               savedOverrides[d.studentId] = { refused: d.refusedToFix, attended: d.attendedEC };
             }
           });
+          localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
+          localStorage.setItem("cached_app_data", JSON.stringify(appData));
+          localStorage.setItem("cached_employees", JSON.stringify(json.employees));
           populateEmployeeDropdown(json.employees);
         }
         showLoader(false);
       } catch (err) {
-        console.warn("Sheet fetch skipped or empty, waiting for upload.", err);
+        console.warn("Using offline / cached state.", err);
         showLoader(false);
       }
     }
@@ -839,7 +894,11 @@
         if (action === "updateRefused") savedOverrides[studentId].refused = value;
         if (action === "updateAttended") savedOverrides[studentId].attended = value;
 
-        showToast("تم حفظ التعديل");
+        // حفظ دائم محلياً وفي الشيت
+        localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
+        localStorage.setItem("cached_app_data", JSON.stringify(appData));
+
+        showToast("تم حفظ التعديل ومزامنته");
 
         await fetch(API_URL, {
           method: "POST",
@@ -1000,7 +1059,7 @@
     }
 
     // -------------------------------------------------------------
-    // Table Sorting & Searching
+    // Table Sorting, Searching & CSV Export
     // -------------------------------------------------------------
     function filterTable(tbodyId, query) {
       const term = query.toLowerCase().trim();
@@ -1046,7 +1105,7 @@
     }
 
     // -------------------------------------------------------------
-    // UI Theme & Language
+    // Theme & Static Direction
     // -------------------------------------------------------------
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -1057,7 +1116,7 @@
 
     function applyLanguage(lang) {
       document.documentElement.lang = lang;
-      // لا نغير dir أبداً، ليظل اتجاه الصفحة ثابتاً ومستقراً
+      // اتجاه الصفحة يظل ثابتاً ولا يتغير
       document.getElementById("lbl-lang").innerText = lang === "ar" ? "EN" : "عربي";
 
       document.getElementById("txt-app-title").innerText = i18n[lang].appTitle;
