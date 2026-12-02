@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>51Talk SS Operations Portal</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: rgba(20, 27, 45, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --surface: #131c31;
+      --table-header: #1e293b;
+      --table-stripe: rgba(255, 255, 255, 0.02);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --radius: 14px;
+      --font: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --surface: #ffffff;
+      --table-header: #f1f5f9;
+      --table-stripe: #f8fafc;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.2s, border-color 0.2s; }
+    body { font-family: var(--font); background-color: var(--bg); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--card-border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.15rem; color: var(--primary); }
+    .nav-controls { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-icon {
+      background: var(--card-border);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn-icon:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Layout */
+    .container { max-width: 1300px; margin: 1.5rem auto; padding: 0 1rem; }
+
+    /* Gate / Home */
+    .hero-gate { text-align: center; padding: 3.5rem 1rem 2rem; max-width: 600px; margin: 0 auto; }
+    .hero-gate h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero-gate p { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
+    .select-wrapper { position: relative; margin-bottom: 2rem; }
+    .select-ss {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--card-border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      appearance: none;
+      outline: none;
+    }
+    .select-ss:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
+
+    /* Cards Grid */
+    .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .module-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .module-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .module-card .icon-box {
+      width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      background: rgba(59, 130, 246, 0.1); color: var(--primary);
+    }
+    .module-card h3 { font-size: 1.2rem; }
+    .module-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; }
+    .module-badge {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Subpages Headers */
+    .subpage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem; }
+    .subpage-title { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-back {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .btn-back:hover { background: var(--card-border); }
+
+    /* KPI Bar */
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+
+    /* Controls */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      flex: 1;
+      max-width: 320px;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    /* Tables */
+    .table-container {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: start; font-size: 0.88rem; }
+    th {
+      background: var(--table-header);
+      padding: 0.85rem 1rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--primary); }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
+    tr:hover td { background: var(--table-stripe); }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-on-track { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid var(--success); }
+    .badge-behind { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+    .badge-frozen { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
+    .badge-neutral { background: var(--card-border); color: var(--text-muted); }
+
+    /* Progress Bar */
+    .progress-cell { display: flex; align-items: center; gap: 0.5rem; width: 130px; }
+    .bar-bg { flex: 1; height: 6px; background: var(--card-border); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; }
+
+    /* Checkbox & Save Toast */
+    .sync-check { cursor: pointer; width: 18px; height: 18px; accent-color: var(--primary); }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: var(--surface); color: var(--text-main);
+      border: 1px solid var(--card-border); padding: 0.75rem 1.25rem; border-radius: 10px;
+      display: flex; align-items: center; gap: 0.5rem; box-shadow: var(--shadow); z-index: 100;
+    }
+
+    /* Loader */
+    .loader {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 3.5rem; color: var(--text-muted); gap: 1rem;
+    }
+    .spinner {
+      width: 36px; height: 36px; border: 3px solid var(--card-border);
+      border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header>
+    <div class="brand">
+      <i data-lucide="layers"></i>
+      <span id="txt-app-title">51Talk SS Operations Portal</span>
+    </div>
+    <div class="nav-controls">
+      <button class="btn-icon" id="btn-theme" title="Toggle Theme">
+        <i data-lucide="sun"></i>
+      </button>
+      <button class="btn-icon" id="btn-lang" title="Toggle Language">
+        <i data-lucide="globe"></i> <span id="lbl-lang">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- View 0: Select Employee & Hub Cards -->
+    <section id="view-home">
+      <div class="hero-gate">
+        <h1 id="txt-welcome">بوابة إدارة عمليات الـ SS</h1>
+        <p id="txt-select-sub">حدد حساب الموظف الخاص بك لعرض طلابك ومتابعة مهامهم</p>
+        
+        <div class="select-wrapper">
+          <select id="employee-select" class="select-ss">
+            <option value="" disabled selected>-- جاري الاتصال وتحميل الموظفين... --</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="modules-section" class="modules-grid hidden">
+        <div class="module-card" onclick="switchPage('consumption')">
+          <div class="icon-box"><i data-lucide="trending-up"></i></div>
+          <span class="module-badge">المستهدف: 12 حصة/شهر</span>
+          <h3 id="mod-title-1">استهلاك الحصص (Class Consumption)</h3>
+          <p id="mod-desc-1">متابعة وتيرة الاستهلاك كل 10 أيام (4+ / 8+ / 12+) وتنبيهات الحسابات المجمدة.</p>
+        </div>
+
+        <div class="module-card" onclick="switchPage('fixed')">
+          <div class="icon-box"><i data-lucide="user-check"></i></div>
+          <span class="module-badge">ربط المعلمين</span>
+          <h3 id="mod-title-2">المعلم الثابت (Fixed Teacher)</h3>
+          <p id="mod-desc-2">فرز الطلاب غير المرتبطين بمعلم، مراجعة استهلاك الشهر السابق، وحفظ حالات الرفض.</p>
+        </div>
+
+        <div class="module-card" onclick="switchPage('ec')">
+          <div class="icon-box"><i data-lucide="graduation-cap"></i></div>
+          <span class="module-badge">تأهيل دقيق</span>
+          <h3 id="mod-title-3">النادي الإنجليزي (English Club)</h3>
+          <p id="mod-desc-3">عرض المؤهلين فقط (أول شراء من 05-2026 فصاعداً واستبعاد الشهر الحالي) مع رصد الحضور.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subpage 1: Class Consumption -->
+    <section id="view-consumption" class="hidden">
+      <div class="subpage-header">
+        <div class="subpage-title">
+          <button class="btn-back" onclick="switchPage('home')"><i data-lucide="arrow-right"></i> <span class="txt-back">رجوع</span></button>
+          <h2 id="page-title-cons">متابعة استهلاك الحصص (Class Consumption)</h2>
+        </div>
+        <div id="target-indicator" class="badge badge-neutral"></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card"><span class="kpi-label" id="lbl-total-stu">إجمالي الطلاب</span><span class="kpi-value" id="kpi-cons-total">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="lbl-on-track">ملتزم بالوتيرة</span><span class="kpi-value" style="color:var(--success)" id="kpi-cons-ontrack">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="lbl-behind">متأخر عن الوتيرة</span><span class="kpi-value" style="color:var(--danger)" id="kpi-cons-behind">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="lbl-frozen">حسابات مجمدة (Leave)</span><span class="kpi-value" style="color:var(--warning)" id="kpi-cons-frozen">0</span></div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-box">
+          <i data-lucide="search" size="16"></i>
+          <input type="text" id="search-cons" placeholder="بحث بـ Student ID...">
+        </div>
+        <button class="btn-icon" onclick="exportTableToCSV('consumption-table', 'Class_Consumption')">
+          <i data-lucide="download"></i> <span class="txt-export">تصدير CSV</span>
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table id="consumption-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable('consumption-table', 0)">Student ID ⇕</th>
+              <th onclick="sortTable('consumption-table', 1)">حالة الوتيرة ⇕</th>
+              <th onclick="sortTable('consumption-table', 2)">تقدم الشهر (This Month) ⇕</th>
+              <th onclick="sortTable('consumption-table', 3)">حصص الشهر السابق ⇕</th>
+              <th onclick="sortTable('consumption-table', 4)">الرصيد المتبقي (Balance) ⇕</th>
+              <th onclick="sortTable('consumption-table', 5)">التجميد (Leave) ⇕</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-consumption"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Subpage 2: Fixed Teacher -->
+    <section id="view-fixed" class="hidden">
+      <div class="subpage-header">
+        <div class="subpage-title">
+          <button class="btn-back" onclick="switchPage('home')"><i data-lucide="arrow-right"></i> <span class="txt-back">رجوع</span></button>
+          <h2 id="page-title-fixed">إدارة المعلم الثابت (Fixed Teacher)</h2>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card"><span class="kpi-label" id="lbl-ft-total">بدون معلم ثابت</span><span class="kpi-value" style="color:var(--danger)" id="kpi-no-ft">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="lbl-ft-active">لديهم معلم مثبت</span><span class="kpi-value" style="color:var(--success)" id="kpi-has-ft">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="lbl-ft-refused">رافض للتثبيت (Refused)</span><span class="kpi-value" style="color:var(--warning)" id="kpi-refused-ft">0</span></div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-box">
+          <i data-lucide="search" size="16"></i>
+          <input type="text" id="search-fixed" placeholder="بحث بـ Student ID...">
+        </div>
+        <button class="btn-icon" onclick="exportTableToCSV('fixed-table', 'Fixed_Teacher')">
+          <i data-lucide="download"></i> <span class="txt-export">تصدير CSV</span>
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table id="fixed-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable('fixed-table', 0)">Student ID ⇕</th>
+              <th onclick="sortTable('fixed-table', 1)">المعلم الثابت ⇕</th>
+              <th onclick="sortTable('fixed-table', 2)">عدد المعلمين المثبتين ⇕</th>
+              <th onclick="sortTable('fixed-table', 3)">حضور الشهر الماضي (Last Month) ⇕</th>
+              <th onclick="sortTable('fixed-table', 4)">المرحلة (Stage) ⇕</th>
+              <th>رفض التثبيت (Refused to fix)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-fixed"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Subpage 3: English Club -->
+    <section id="view-ec" class="hidden">
+      <div class="subpage-header">
+        <div class="subpage-title">
+          <button class="btn-back" onclick="switchPage('home')"><i data-lucide="arrow-right"></i> <span class="txt-back">رجوع</span></button>
+          <h2 id="page-title-ec">النادي الإنجليزي (English Club)</h2>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card"><span class="kpi-label" id="lbl-ec-eligible">إجمالي المؤهلين (شرط 05/2026)</span><span class="kpi-value" id="kpi-ec-eligible">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="lbl-ec-attended">حضروا هذا الشهر</span><span class="kpi-value" style="color:var(--success)" id="kpi-ec-attended">0</span></div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-box">
+          <i data-lucide="search" size="16"></i>
+          <input type="text" id="search-ec" placeholder="بحث بـ Student ID...">
+        </div>
+        <button class="btn-icon" onclick="exportTableToCSV('ec-table', 'English_Club')">
+          <i data-lucide="download"></i> <span class="txt-export">تصدير CSV</span>
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table id="ec-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable('ec-table', 0)">Student ID ⇕</th>
+              <th onclick="sortTable('ec-table', 1)">تاريخ أول شراء (First Order) ⇕</th>
+              <th onclick="sortTable('ec-table', 2)">EC SOP Task ⇕</th>
+              <th onclick="sortTable('ec-table', 3)">EC SOP Due ⇕</th>
+              <th>حضر هذا الشهر (Attended)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-ec"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Loader -->
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      <p id="txt-loading">جاري مزامنة وقراءة البيانات من جوجل شيت...</p>
+    </div>
+
+  </div>
+
+  <div id="save-toast" class="toast hidden">
+    <i data-lucide="check-circle" style="color:var(--success)"></i>
+    <span id="toast-msg">تم حفظ وتوثيق التعديل في الشيت</span>
+  </div>
+
+  <script>
+    // -------------------------------------------------------------
+    // Configuration & Deployment
+    // -------------------------------------------------------------
+    const DEPLOYMENT_ID = "AKfycbyUT5y2CTssiXlIzjDpEYP2_fLwBRLLC_mb3mVmpBCEXtsstoVAVCCHXLAgRzHKNU1XMA";
+    const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
+
+    // Global State
+    let appData = [];
+    let currentEmployee = localStorage.getItem("selected_ss") || "";
+    let currentLang = localStorage.getItem("app_lang") || "ar";
+    let currentTheme = localStorage.getItem("app_theme") || "dark";
+
+    // Pacing Rules: Day 1-10 -> 4, Day 11-20 -> 8, Day 21+ -> 12
+    const currentDay = new Date().getDate();
+    const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
+
+    // Dictionary
+    const i18n = {
+      ar: {
+        appTitle: "51Talk SS Operations Portal",
+        welcome: "بوابة إدارة عمليات الـ SS",
+        selectSub: "حدد حساب الموظف الخاص بك لعرض طلابك ومتابعة مهامهم",
+        back: "رجوع",
+        export: "تصدير CSV",
+        loading: "جاري مزامنة وقراءة البيانات من جوجل شيت...",
+        onTrack: "ملتزم بالوتيرة",
+        behind: "متأخر عن الوتيرة",
+        frozen: "مجمد",
+        toastSaved: "تم حفظ وتوثيق التعديل في الشيت"
+      },
+      en: {
+        appTitle: "51Talk SS Operations Portal",
+        welcome: "SS Operations Portal",
+        selectSub: "Select your SS account to view your assigned students and tasks",
+        back: "Back",
+        export: "Export CSV",
+        loading: "Syncing data from Google Sheets...",
+        onTrack: "On Track",
+        behind: "Behind Pace",
+        frozen: "Frozen",
+        toastSaved: "Saved and logged to Sheet"
+      }
+    };
+
+    // -------------------------------------------------------------
+    // Lifecycle Init
+    // -------------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+      setupEventListeners();
+      fetchSheetData();
+    });
+
+    function setupEventListeners() {
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        localStorage.setItem("app_theme", currentTheme);
+        applyTheme(currentTheme);
+      });
+
+      document.getElementById("btn-lang").addEventListener("click", () => {
+        currentLang = currentLang === "ar" ? "en" : "ar";
+        localStorage.setItem("app_lang", currentLang);
+        applyLanguage(currentLang);
+      });
+
+      document.getElementById("employee-select").addEventListener("change", (e) => {
+        currentEmployee = e.target.value;
+        localStorage.setItem("selected_ss", currentEmployee);
+        if (currentEmployee) {
+          document.getElementById("modules-section").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("search-cons").addEventListener("input", (e) => filterTable("tbody-consumption", e.target.value));
+      document.getElementById("search-fixed").addEventListener("input", (e) => filterTable("tbody-fixed", e.target.value));
+      document.getElementById("search-ec").addEventListener("input", (e) => filterTable("tbody-ec", e.target.value));
+    }
+
+    // -------------------------------------------------------------
+    // API Sync
+    // -------------------------------------------------------------
+    async function fetchSheetData() {
+      try {
+        showLoader(true);
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        
+        if (json.success) {
+          appData = json.data;
+          populateEmployeeDropdown(json.employees);
+          showLoader(false);
+        } else {
+          alert("Error: " + json.error);
+        }
+      } catch (err) {
+        console.error(err);
+        showLoader(false);
+      }
+    }
+
+    function populateEmployeeDropdown(employees) {
+      const select = document.getElementById("employee-select");
+      select.innerHTML = `<option value="" disabled ${!currentEmployee ? "selected" : ""}>-- اختر الموظف (SS Account) --</option>`;
+      
+      employees.forEach(emp => {
+        const opt = document.createElement("option");
+        opt.value = emp;
+        opt.textContent = emp;
+        if (emp === currentEmployee) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      if (currentEmployee) {
+        document.getElementById("modules-section").classList.remove("hidden");
+      }
+    }
+
+    // Two-Way Sync using Student ID (Preserves after re-uploading daily sheet)
+    async function syncFieldUpdate(studentId, action, value) {
+      try {
+        // Optimistic update in local data
+        const item = appData.find(d => d.studentId === studentId);
+        if (item) {
+          if (action === "updateRefused") item.refusedToFix = value;
+          if (action === "updateAttended") item.attendedEC = value;
+        }
+
+        showToast();
+
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ 
+            studentId: studentId, 
+            action: action, 
+            value: value,
+            employee: currentEmployee 
+          })
+        });
+      } catch (err) {
+        console.error("Sync error:", err);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Views Management
+    // -------------------------------------------------------------
+    function switchPage(page) {
+      ["home", "consumption", "fixed", "ec"].forEach(p => {
+        const el = document.getElementById(`view-${p}`);
+        if (el) el.classList.add("hidden");
+      });
+
+      const target = document.getElementById(`view-${page}`);
+      if (target) target.classList.remove("hidden");
+
+      if (page === "consumption") renderConsumptionPage();
+      if (page === "fixed") renderFixedTeacherPage();
+      if (page === "ec") renderEnglishClubPage();
+
+      lucide.createIcons();
+    }
+
+    function getFilteredData() {
+      return appData.filter(item => item.ss === currentEmployee);
+    }
+
+    // Render Consumption
+    function renderConsumptionPage() {
+      const students = getFilteredData();
+      const tbody = document.getElementById("tbody-consumption");
+      tbody.innerHTML = "";
+
+      let onTrack = 0, behind = 0, frozen = 0;
+
+      document.getElementById("target-indicator").innerText = 
+        currentLang === "ar"
+          ? `اليوم: ${currentDay} | المستهدف الحالي: ${targetBenchmark}+ حصص (الشهري: 12)`
+          : `Day: ${currentDay} | Current Target: ${targetBenchmark}+ classes (Monthly: 12)`;
+
+      students.forEach(s => {
+        const isFrozen = s.monthlyLeave;
+        const isOnTrack = s.classesThisMonth >= targetBenchmark;
+        if (isFrozen) frozen++;
+        else if (isOnTrack) onTrack++;
+        else behind++;
+
+        const pct = Math.min(100, Math.round((s.classesThisMonth / 12) * 100));
+        const badgeClass = isFrozen ? "badge-frozen" : (isOnTrack ? "badge-on-track" : "badge-behind");
+        const statusText = isFrozen ? i18n[currentLang].frozen : (isOnTrack ? i18n[currentLang].onTrack : i18n[currentLang].behind);
+        const barColor = isFrozen ? "var(--warning)" : (isOnTrack ? "var(--success)" : "var(--danger)");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${s.studentId}</strong></td>
+          <td><span class="badge ${badgeClass}">${statusText}</span></td>
+          <td>
+            <div class="progress-cell">
+              <span>${s.classesThisMonth}/12</span>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${barColor}"></div></div>
+            </div>
+          </td>
+          <td>${s.classesLastMonth}</td>
+          <td>${s.balance}</td>
+          <td>${isFrozen ? '<span class="badge badge-frozen">Frozen</span>' : 'No'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("kpi-cons-total").innerText = students.length;
+      document.getElementById("kpi-cons-ontrack").innerText = onTrack;
+      document.getElementById("kpi-cons-behind").innerText = behind;
+      document.getElementById("kpi-cons-frozen").innerText = frozen;
+    }
+
+    // Render Fixed Teacher
+    function renderFixedTeacherPage() {
+      const students = getFilteredData();
+      const tbody = document.getElementById("tbody-fixed");
+      tbody.innerHTML = "";
+
+      let noFt = 0, hasFt = 0, refusedCount = 0;
+
+      students.forEach(s => {
+        const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+        if (hasFixed) hasFt++; else noFt++;
+        if (s.refusedToFix) refusedCount++;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${s.studentId}</strong></td>
+          <td><span class="badge ${hasFixed ? 'badge-on-track' : 'badge-behind'}">${s.fixedTeacher}</span></td>
+          <td>${s.fixedTeachersCount}</td>
+          <td><strong>${s.classesLastMonth}</strong></td>
+          <td>${s.stage}</td>
+          <td>
+            <input type="checkbox" class="sync-check" ${s.refusedToFix ? 'checked' : ''} 
+                   onchange="syncFieldUpdate('${s.studentId}', 'updateRefused', this.checked)">
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("kpi-no-ft").innerText = noFt;
+      document.getElementById("kpi-has-ft").innerText = hasFt;
+      document.getElementById("kpi-refused-ft").innerText = refusedCount;
+    }
+
+    // Render English Club
+    function renderEnglishClubPage() {
+      const students = getFilteredData();
+      const tbody = document.getElementById("tbody-ec");
+      tbody.innerHTML = "";
+
+      // استخراج السنة والشهر الحاليين ديناميكياً
+      const now = new Date();
+      const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      
+      let eligibleCount = 0, attendedCount = 0;
+
+      students.forEach(s => {
+        if (!s.firstOrderDate) return;
+        
+        // شرط الأهلية الصارم:
+        // 1. أول شراء من 01-05-2026 فما بعد
+        // 2. استبعاد المسجلين في الشهر النشط الحالي
+        const orderDate = new Date(s.firstOrderDate);
+        const cutoffDate = new Date("2026-05-01");
+
+        const isAfterMay2026 = orderDate >= cutoffDate;
+        const isCurrentMonth = s.firstOrderDate.startsWith(currentYearMonth);
+
+        if (isAfterMay2026 && !isCurrentMonth) {
+          eligibleCount++;
+          if (s.attendedEC) attendedCount++;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${s.studentId}</strong></td>
+            <td>${s.firstOrderDate}</td>
+            <td>${s.ecSop || '-'}</td>
+            <td>${s.ecSopDue || '-'}</td>
+            <td>
+              <input type="checkbox" class="sync-check" ${s.attendedEC ? 'checked' : ''} 
+                     onchange="syncFieldUpdate('${s.studentId}', 'updateAttended', this.checked)">
+            </td>
+          `;
+          tbody.appendChild(tr);
+        }
+      });
+
+      document.getElementById("kpi-ec-eligible").innerText = eligibleCount;
+      document.getElementById("kpi-ec-attended").innerText = attendedCount;
+    }
+
+    // -------------------------------------------------------------
+    // Table Features: Search, Sort, Export
+    // -------------------------------------------------------------
+    function filterTable(tbodyId, query) {
+      const term = query.toLowerCase().trim();
+      const rows = document.getElementById(tbodyId).getElementsByTagName("tr");
+      for (let r of rows) {
+        r.style.display = r.innerText.toLowerCase().includes(term) ? "" : "none";
+      }
+    }
+
+    function sortTable(tableId, colIdx) {
+      const table = document.getElementById(tableId);
+      const tbody = table.querySelector("tbody");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      const isAsc = table.getAttribute(`data-sort-${colIdx}`) !== "asc";
+
+      rows.sort((a, b) => {
+        const valA = a.children[colIdx].innerText.trim();
+        const valB = b.children[colIdx].innerText.trim();
+        const numA = parseFloat(valA);
+        const numB = parseFloat(valB);
+
+        if (!isNaN(numA) && !isNaN(numB)) return isAsc ? numA - numB : numB - numA;
+        return isAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+      });
+
+      rows.forEach(r => tbody.appendChild(r));
+      table.setAttribute(`data-sort-${colIdx}`, isAsc ? "asc" : "desc");
+    }
+
+    function exportTableToCSV(tableId, filename) {
+      const table = document.getElementById(tableId);
+      let csv = [];
+      for (let row of table.rows) {
+        let cols = Array.from(row.cells).map(c => `"${c.innerText.replace(/"/g, '""').trim()}"`);
+        csv.push(cols.join(","));
+      }
+      const blob = new Blob(["\uFEFF" + csv.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${filename}_${currentEmployee}_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    // -------------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------------
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const icon = theme === "dark" ? "sun" : "moon";
+      document.getElementById("btn-theme").innerHTML = `<i data-lucide="${icon}"></i>`;
+      lucide.createIcons();
+    }
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("lbl-lang").innerText = lang === "ar" ? "EN" : "عربي";
+
+      document.getElementById("txt-app-title").innerText = i18n[lang].appTitle;
+      document.getElementById("txt-welcome").innerText = i18n[lang].welcome;
+      document.getElementById("txt-select-sub").innerText = i18n[lang].selectSub;
+      document.getElementById("txt-loading").innerText = i18n[lang].loading;
+      document.getElementById("toast-msg").innerText = i18n[lang].toastSaved;
+      document.querySelectorAll(".txt-back").forEach(el => el.innerText = i18n[lang].back);
+      document.querySelectorAll(".txt-export").forEach(el => el.innerText = i18n[lang].export);
+
+      lucide.createIcons();
+    }
+
+    function showLoader(show) {
+      const l = document.getElementById("loader");
+      if (show) l.classList.remove("hidden");
+      else l.classList.add("hidden");
+    }
+
+    let toastTimer;
+    function showToast() {
+      const t = document.getElementById("save-toast");
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+  </script>
+</body>
+</html>
