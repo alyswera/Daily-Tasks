@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>51Talk SS Operations Portal</title>
   
+  <!-- 3D Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%232563eb'/></linearGradient></defs><rect width='100' height='100' rx='25' fill='%230f172a'/><circle cx='50' cy='50' r='36' fill='url(%23g)'/><path d='M35 52 L45 62 L65 38' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" type="image/svg+xml">
+
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- SheetJS Library for Instant Excel Parsing in Browser -->
+  <!-- Chart.js for Executive Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS Library for Instant Excel Parsing -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
@@ -25,6 +30,7 @@
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
+      --purple: #8b5cf6;
       --surface: #131c31;
       --table-header: #1e293b;
       --table-border: #243049;
@@ -68,6 +74,12 @@
       gap: 0.75rem;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.15rem; color: var(--primary); }
+    .brand-3d-badge {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+    }
     .nav-controls { display: flex; align-items: center; gap: 0.6rem; }
     
     .btn-action {
@@ -101,11 +113,10 @@
     }
     .btn-icon:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* Layout */
     .container { max-width: 1300px; margin: 1.5rem auto; padding: 0 1rem; }
 
     /* Hero Gate */
-    .hero-gate { text-align: center; padding: 3rem 1rem 1.5rem; max-width: 600px; margin: 0 auto; }
+    .hero-gate { text-align: center; padding: 2.5rem 1rem 1.5rem; max-width: 650px; margin: 0 auto; }
     .hero-gate h1 { font-size: 2rem; margin-bottom: 0.5rem; }
     .hero-gate p { color: var(--text-muted); margin-bottom: 1.75rem; font-size: 0.95rem; }
     .select-wrapper { position: relative; margin-bottom: 1.5rem; }
@@ -126,7 +137,7 @@
     .select-ss:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
 
     /* Modules Grid */
-    .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
     .module-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -139,9 +150,19 @@
       box-shadow: var(--shadow);
     }
     .module-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .module-card.executive-special {
+      border: 1.5px solid rgba(139, 92, 246, 0.4);
+      background: linear-gradient(145deg, rgba(20, 27, 45, 0.85), rgba(139, 92, 246, 0.1));
+    }
+    .module-card.executive-special:hover {
+      border-color: var(--purple);
+    }
     .module-card .icon-box {
       width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
       background: rgba(59, 130, 246, 0.1); color: var(--primary);
+    }
+    .module-card.executive-special .icon-box {
+      background: rgba(139, 92, 246, 0.15); color: var(--purple);
     }
     .module-card h3 { font-size: 1.2rem; }
     .module-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; }
@@ -188,6 +209,46 @@
     }
     .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
     .kpi-value { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+
+    /* Charts Grid for Executive Summary */
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+    .chart-card {
+      background: var(--surface);
+      border: 1.5px solid var(--table-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .chart-card h4 { font-size: 1rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; }
+    .chart-wrapper { position: relative; height: 280px; width: 100%; }
+
+    /* Filter Bar Inside Exec Summary */
+    .exec-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .exec-filter-title { font-weight: 700; font-size: 0.95rem; }
+    .exec-filter-select {
+      background: var(--bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.45rem 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
 
     /* Controls Bar */
     .controls-bar {
@@ -290,7 +351,7 @@
     }
     .btn-lead-action:active { transform: scale(0.95); }
 
-    /* Badges & Elements */
+    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -317,7 +378,7 @@
       display: flex; align-items: center; gap: 0.5rem; box-shadow: var(--shadow); z-index: 100;
     }
 
-    /* Modal for Password Protected Admin Upload */
+    /* Admin Password Modal */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; z-index: 200;
@@ -353,11 +414,18 @@
   <!-- Top Navigation Header -->
   <header>
     <div class="brand">
-      <i data-lucide="layers"></i>
+      <div class="brand-3d-badge">
+        <i data-lucide="bar-chart-2" size="18"></i>
+      </div>
       <span id="txt-app-title">51Talk SS Operations Portal</span>
     </div>
     
     <div class="nav-controls">
+      <!-- زر الانتقال السريع للملخص التنفيذي -->
+      <button class="btn-action" style="border-color:rgba(139, 92, 246, 0.4); color:var(--purple);" onclick="switchPage('executive')">
+        <i data-lucide="pie-chart" size="16"></i> <span>Executive Summary</span>
+      </button>
+
       <!-- زر رفع الإدارة المحمي برمز سري -->
       <button class="btn-action" onclick="openAdminUploadModal()">
         <i data-lucide="lock" size="16"></i> <span id="lbl-upload">إدارة الشيت (Admin)</span>
@@ -388,6 +456,13 @@
       </div>
 
       <div id="modules-section" class="modules-grid hidden">
+        <div class="module-card executive-special" onclick="switchPage('executive')">
+          <div class="icon-box"><i data-lucide="pie-chart"></i></div>
+          <span class="module-badge" style="color:var(--purple); border-color:var(--purple)">ملخص الإدارة</span>
+          <h3 id="mod-title-0">الملخص التنفيذي (Executive Summary)</h3>
+          <p id="mod-desc-0">مؤشرات أداء الفريق بالكامل، نسب المعلم الثابت والشارتات التحليلية مع مقارنات الموظفين.</p>
+        </div>
+
         <div class="module-card" onclick="switchPage('consumption')">
           <div class="icon-box"><i data-lucide="trending-up"></i></div>
           <span class="module-badge">المستهدف: 12 حصة/شهر</span>
@@ -408,6 +483,85 @@
           <h3 id="mod-title-3">النادي الإنجليزي (English Club)</h3>
           <p id="mod-desc-3">عرض المؤهلين فقط (أول شراء من 05-2026 فصاعداً واستبعاد الشهر الحالي) مع رصد الحضور.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Subpage 0: Executive Summary -->
+    <section id="view-executive" class="hidden">
+      <div class="subpage-header">
+        <div class="subpage-title">
+          <button class="btn-back" onclick="switchPage('home')"><i data-lucide="arrow-right"></i> <span class="txt-back">رجوع</span></button>
+          <h2>الملخص التنفيذي وأداء الفريق (Executive Summary)</h2>
+        </div>
+        <div class="badge badge-neutral" id="exec-team-badge">Team ME-EGSS08</div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="kpi-row">
+        <div class="kpi-card"><span class="kpi-label">إجمالي طلاب الفريق</span><span class="kpi-value" id="exec-kpi-total">0</span></div>
+        <div class="kpi-card"><span class="kpi-label">نسبة المعلم الثابت للفريق</span><span class="kpi-value" style="color:var(--success)" id="exec-kpi-ft-pct">0%</span></div>
+        <div class="kpi-card"><span class="kpi-label">نسبة الالتزام بالاستهلاك</span><span class="kpi-value" style="color:var(--primary)" id="exec-kpi-cons-pct">0%</span></div>
+        <div class="kpi-card"><span class="kpi-label">معدل تغطية الاتصال</span><span class="kpi-value" style="color:var(--purple)" id="exec-kpi-call-pct">0%</span></div>
+      </div>
+
+      <!-- Single Employee Drill-down Filter -->
+      <div class="exec-filter-bar">
+        <span class="exec-filter-title">🔍 فلترة متعمقة لموظف محدد (Employee Deep Dive):</span>
+        <select id="exec-employee-filter" class="exec-filter-select" onchange="renderExecutiveCharts()">
+          <option value="ALL">جميع الموظفين (All Team Members)</option>
+        </select>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4><i data-lucide="user-check" size="18"></i> نسبة المعلم الثابت حسب الموظف (Fixed Teacher %)</h4>
+          <div class="chart-wrapper"><canvas id="chart-fixed-teacher"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4><i data-lucide="pie-chart" size="18"></i> حالة استهلاك الحصص (Consumption Pacing)</h4>
+          <div class="chart-wrapper"><canvas id="chart-consumption-pie"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4><i data-lucide="phone-call" size="18"></i> تغطية الاتصالات والـ SOP المنفذة هذا الشهر</h4>
+          <div class="chart-wrapper"><canvas id="chart-calls-sop"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4><i data-lucide="bar-chart" size="18"></i> متوسط حصص الشهر الحالي لكل موظف</h4>
+          <div class="chart-wrapper"><canvas id="chart-avg-classes"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Breakdown Table -->
+      <div class="subpage-header" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
+        <h3 style="font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="award" size="20" style="color:var(--warning)"></i>
+          جدول مقارنة أداء الموظفين (Team Leaderboard)
+        </h3>
+        <button class="btn-icon" onclick="exportTableToCSV('exec-table', 'Team_Executive_Summary')">
+          <i data-lucide="download"></i> <span class="txt-export">تصدير تقرير الإدارة</span>
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table id="exec-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable('exec-table', 0)">الموظف (SS) ⇕</th>
+              <th onclick="sortTable('exec-table', 1)">إجمالي الطلاب ⇕</th>
+              <th onclick="sortTable('exec-table', 2)">نسبة المعلم الثابت ⇕</th>
+              <th onclick="sortTable('exec-table', 3)">ملتزم بالاستهلاك ⇕</th>
+              <th onclick="sortTable('exec-table', 4)">مكالمات الشهر ⇕</th>
+              <th onclick="sortTable('exec-table', 5)">SOP منفذ ⇕</th>
+              <th onclick="sortTable('exec-table', 6)">طلاب مجمدون ⇕</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-exec"></tbody>
+        </table>
       </div>
     </section>
 
@@ -583,6 +737,9 @@
     const currentDay = new Date().getDate();
     const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
 
+    // Chart instances storage
+    let chartInstances = {};
+
     const i18n = {
       ar: {
         appTitle: "51Talk SS Operations Portal",
@@ -618,7 +775,6 @@
       applyLanguage(currentLang);
       setupEventListeners();
       
-      // تحميل الداتا المحفوظة مسبقاً محلياً لتسريع العرض
       const cachedData = localStorage.getItem("cached_app_data");
       const cachedEmployees = localStorage.getItem("cached_employees");
       if (cachedData && cachedEmployees) {
@@ -627,7 +783,7 @@
         showLoader(false);
       }
       
-      fetchSheetData(); // مزامنة خفية في الخلفية
+      fetchSheetData();
     });
 
     function setupEventListeners() {
@@ -635,6 +791,9 @@
         currentTheme = currentTheme === "dark" ? "light" : "dark";
         localStorage.setItem("app_theme", currentTheme);
         applyTheme(currentTheme);
+        if (!document.getElementById("view-executive").classList.contains("hidden")) {
+          renderExecutiveCharts();
+        }
       });
 
       document.getElementById("btn-lang").addEventListener("click", () => {
@@ -681,7 +840,7 @@
     }
 
     // -------------------------------------------------------------
-    // Student ID Actions (Copy & Open SmartCRM)
+    // Student ID Actions
     // -------------------------------------------------------------
     function copyLeadId(leadId, e) {
       if (e) e.stopPropagation();
@@ -762,6 +921,8 @@
           const idxECSOP = headers.indexOf("English Club SOP");
           const idxECDUE = headers.indexOf("EC SOP Due");
           const idxAction = headers.indexOf("Action Today");
+          const idxCalled = headers.indexOf("Called This Month");
+          const idxSOPDone = headers.indexOf("SOP Done This Month (#)");
 
           for (let r = headerIdx + 1; r < rawRows.length; r++) {
             const row = rawRows[r];
@@ -787,6 +948,8 @@
               ecSop: row[idxECSOP] || "",
               ecSopDue: formatExcelDate(row[idxECDUE]),
               actionToday: row[idxAction] || "",
+              calledThisMonth: String(row[idxCalled] || "no").toLowerCase() === "yes",
+              sopDoneCount: Number(row[idxSOPDone]) || 0,
               refusedToFix: ov.refused !== undefined ? ov.refused : false,
               attendedEC: ov.attended !== undefined ? ov.attended : false
             });
@@ -795,7 +958,6 @@
           appData = parsedRecords;
           const emps = Array.from(employeesSet).sort();
           
-          // حفظ محلي فوري لمنع فقدان الداتا عند الـ Refresh
           localStorage.setItem("cached_app_data", JSON.stringify(appData));
           localStorage.setItem("cached_employees", JSON.stringify(emps));
 
@@ -868,12 +1030,20 @@
       const select = document.getElementById("employee-select");
       select.innerHTML = `<option value="" disabled ${!currentEmployee ? "selected" : ""}>-- اختر الموظف (SS Account) --</option>`;
       
+      const execSelect = document.getElementById("exec-employee-filter");
+      execSelect.innerHTML = `<option value="ALL">جميع الموظفين (All Team Members)</option>`;
+
       employees.forEach(emp => {
         const opt = document.createElement("option");
         opt.value = emp;
         opt.textContent = emp;
         if (emp === currentEmployee) opt.selected = true;
         select.appendChild(opt);
+
+        const optExec = document.createElement("option");
+        optExec.value = emp;
+        optExec.textContent = emp;
+        execSelect.appendChild(optExec);
       });
 
       if (currentEmployee && employees.includes(currentEmployee)) {
@@ -894,7 +1064,6 @@
         if (action === "updateRefused") savedOverrides[studentId].refused = value;
         if (action === "updateAttended") savedOverrides[studentId].attended = value;
 
-        // حفظ دائم محلياً وفي الشيت
         localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
         localStorage.setItem("cached_app_data", JSON.stringify(appData));
 
@@ -915,7 +1084,7 @@
     // Page Rendering
     // -------------------------------------------------------------
     function switchPage(page) {
-      ["home", "consumption", "fixed", "ec"].forEach(p => {
+      ["home", "executive", "consumption", "fixed", "ec"].forEach(p => {
         const el = document.getElementById(`view-${p}`);
         if (el) el.classList.add("hidden");
       });
@@ -923,6 +1092,7 @@
       const target = document.getElementById(`view-${page}`);
       if (target) target.classList.remove("hidden");
 
+      if (page === "executive") renderExecutivePage();
       if (page === "consumption") renderConsumptionPage();
       if (page === "fixed") renderFixedTeacherPage();
       if (page === "ec") renderEnglishClubPage();
@@ -934,6 +1104,211 @@
       return appData.filter(item => item.ss === currentEmployee);
     }
 
+    // -------------------------------------------------------------
+    // Executive Summary & Charts Engine
+    // -------------------------------------------------------------
+    function renderExecutivePage() {
+      if (!appData || appData.length === 0) return;
+
+      const totalStudents = appData.length;
+      let fixedYes = 0, onTrackCount = 0, calledCount = 0;
+
+      appData.forEach(s => {
+        if (s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes") fixedYes++;
+        if (s.classesThisMonth >= targetBenchmark) onTrackCount++;
+        if (s.calledThisMonth) calledCount++;
+      });
+
+      document.getElementById("exec-kpi-total").innerText = totalStudents.toLocaleString();
+      document.getElementById("exec-kpi-ft-pct").innerText = `${Math.round((fixedYes / totalStudents) * 100)}%`;
+      document.getElementById("exec-kpi-cons-pct").innerText = `${Math.round((onTrackCount / totalStudents) * 100)}%`;
+      document.getElementById("exec-kpi-call-pct").innerText = `${Math.round((calledCount / totalStudents) * 100)}%`;
+
+      renderExecutiveCharts();
+      renderExecutiveLeaderboard();
+      lucide.createIcons();
+    }
+
+    function renderExecutiveCharts() {
+      const selectedEmp = document.getElementById("exec-employee-filter").value;
+      const isDark = currentTheme === "dark";
+      const textColor = isDark ? "#94a3b8" : "#64748b";
+      const gridColor = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)";
+
+      // Aggregate data per employee
+      const empStats = {};
+      appData.forEach(s => {
+        if (!empStats[s.ss]) {
+          empStats[s.ss] = { total: 0, fixed: 0, onTrack: 0, behind: 0, frozen: 0, called: 0, sopDone: 0, classesThis: 0 };
+        }
+        const st = empStats[s.ss];
+        st.total++;
+        if (s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes") st.fixed++;
+        if (s.monthlyLeave) st.frozen++;
+        else if (s.classesThisMonth >= targetBenchmark) st.onTrack++;
+        else st.behind++;
+        if (s.calledThisMonth) st.called++;
+        st.sopDone += (s.sopDoneCount || 0);
+        st.classesThis += s.classesThisMonth;
+      });
+
+      let empKeys = Object.keys(empStats).sort();
+      if (selectedEmp !== "ALL") {
+        empKeys = empKeys.filter(k => k === selectedEmp);
+      }
+
+      // Chart 1: Fixed Teacher Percentage Bar
+      const ftPercentages = empKeys.map(k => Math.round((empStats[k].fixed / empStats[k].total) * 100));
+      destroyChart("chart-fixed-teacher");
+      chartInstances["chart-fixed-teacher"] = new Chart(document.getElementById("chart-fixed-teacher"), {
+        type: 'bar',
+        data: {
+          labels: empKeys.map(k => k.replace("EGSS-", "").replace("EGCC-", "")),
+          datasets: [{
+            label: 'Fixed Teacher (%)',
+            data: ftPercentages,
+            backgroundColor: '#10b981',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { min: 0, max: 100, ticks: { color: textColor, callback: v => v + '%' }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 2: Consumption Doughnut
+      let totalOnTrack = 0, totalBehind = 0, totalFrozen = 0;
+      empKeys.forEach(k => {
+        totalOnTrack += empStats[k].onTrack;
+        totalBehind += empStats[k].behind;
+        totalFrozen += empStats[k].frozen;
+      });
+      destroyChart("chart-consumption-pie");
+      chartInstances["chart-consumption-pie"] = new Chart(document.getElementById("chart-consumption-pie"), {
+        type: 'doughnut',
+        data: {
+          labels: ['ملتزم بالوتيرة (On Track)', 'متأخر (Behind Pace)', 'مجمد (Frozen)'],
+          datasets: [{
+            data: [totalOnTrack, totalBehind, totalFrozen],
+            backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Cairo' } } }
+          }
+        }
+      });
+
+      // Chart 3: Calls & SOP Done
+      const callData = empKeys.map(k => empStats[k].called);
+      const sopData = empKeys.map(k => empStats[k].sopDone);
+      destroyChart("chart-calls-sop");
+      chartInstances["chart-calls-sop"] = new Chart(document.getElementById("chart-calls-sop"), {
+        type: 'bar',
+        data: {
+          labels: empKeys.map(k => k.replace("EGSS-", "").replace("EGCC-", "")),
+          datasets: [
+            { label: 'Called Students', data: callData, backgroundColor: '#3b82f6', borderRadius: 6 },
+            { label: 'SOP Done', data: sopData, backgroundColor: '#8b5cf6', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textColor, font: { family: 'Cairo' } } } },
+          scales: {
+            y: { ticks: { color: textColor }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 4: Average Classes Per Student
+      const avgClasses = empKeys.map(k => (empStats[k].classesThis / empStats[k].total).toFixed(2));
+      destroyChart("chart-avg-classes");
+      chartInstances["chart-avg-classes"] = new Chart(document.getElementById("chart-avg-classes"), {
+        type: 'line',
+        data: {
+          labels: empKeys.map(k => k.replace("EGSS-", "").replace("EGCC-", "")),
+          datasets: [{
+            label: 'Avg Classes / Student',
+            data: avgClasses,
+            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(56, 189, 248, 0.15)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { color: textColor }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderExecutiveLeaderboard() {
+      const tbody = document.getElementById("tbody-exec");
+      tbody.innerHTML = "";
+
+      const empStats = {};
+      appData.forEach(s => {
+        if (!empStats[s.ss]) {
+          empStats[s.ss] = { total: 0, fixed: 0, onTrack: 0, called: 0, sopDone: 0, frozen: 0 };
+        }
+        const st = empStats[s.ss];
+        st.total++;
+        if (s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes") st.fixed++;
+        if (s.classesThisMonth >= targetBenchmark) st.onTrack++;
+        if (s.calledThisMonth) st.called++;
+        st.sopDone += (s.sopDoneCount || 0);
+        if (s.monthlyLeave) st.frozen++;
+      });
+
+      const sortedEmps = Object.keys(empStats).sort((a,b) => (empStats[b].fixed / empStats[b].total) - (empStats[a].fixed / empStats[a].total));
+
+      sortedEmps.forEach(emp => {
+        const st = empStats[emp];
+        const ftPct = Math.round((st.fixed / st.total) * 100);
+        const onTrackPct = Math.round((st.onTrack / st.total) * 100);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${emp}</strong></td>
+          <td>${st.total}</td>
+          <td><span class="badge ${ftPct >= 60 ? 'badge-on-track' : 'badge-behind'}">${ftPct}% (${st.fixed})</span></td>
+          <td>${onTrackPct}% (${st.onTrack})</td>
+          <td><strong>${st.called}</strong></td>
+          <td>${st.sopDone}</td>
+          <td>${st.frozen}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function destroyChart(id) {
+      if (chartInstances[id]) {
+        chartInstances[id].destroy();
+        delete chartInstances[id];
+      }
+    }
+
+    // Render Consumption
     function renderConsumptionPage() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-consumption");
@@ -982,6 +1357,7 @@
       lucide.createIcons();
     }
 
+    // Render Fixed Teacher
     function renderFixedTeacherPage() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-fixed");
@@ -1015,6 +1391,7 @@
       lucide.createIcons();
     }
 
+    // Render English Club
     function renderEnglishClubPage() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-ec");
@@ -1100,7 +1477,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${filename}_${currentEmployee}_${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `${filename}_${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
     }
 
@@ -1116,7 +1493,6 @@
 
     function applyLanguage(lang) {
       document.documentElement.lang = lang;
-      // اتجاه الصفحة يظل ثابتاً ولا يتغير
       document.getElementById("lbl-lang").innerText = lang === "ar" ? "EN" : "عربي";
 
       document.getElementById("txt-app-title").innerText = i18n[lang].appTitle;
