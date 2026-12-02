@@ -20,7 +20,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
-    /* Dark Theme (High Contrast) */
+    /* Dark Theme */
     :root {
       --bg: #090d16;
       --card-bg: #111827;
@@ -44,7 +44,7 @@
       --font: 'Cairo', 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Light Theme (Crisp Corporate High Contrast) */
+    /* Light Theme */
     [data-theme="light"] {
       --bg: #f1f5f9;
       --card-bg: #ffffff;
@@ -118,7 +118,7 @@
 
     .container { max-width: 1300px; margin: 1.75rem auto; padding: 0 1rem; }
 
-    /* Distinct Top Executive Section */
+    /* Top Executive Banner */
     .top-executive-banner {
       background: var(--purple-light);
       border: 2px solid var(--purple);
@@ -147,7 +147,7 @@
       display: flex; align-items: center; gap: 0.5rem; font-family: inherit;
     }
 
-    /* Operation Hub (Employees Only) */
+    /* Operations Hub */
     .operation-hub {
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
@@ -178,7 +178,7 @@
     }
     .select-ss:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
 
-    /* The 3 Operations Cards */
+    /* Ops Grid */
     .ops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
     .op-card {
       background: var(--surface);
@@ -228,7 +228,7 @@
     }
     .btn-back:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* Top-View KPIs */
+    /* KPIs */
     .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .kpi-card {
       background: var(--surface);
@@ -245,7 +245,7 @@
     .kpi-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
     .kpi-value { font-size: 1.85rem; font-weight: 900; color: var(--primary); }
 
-    /* Charts Row */
+    /* Executive Charts Grid */
     .charts-grid-exec { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; margin-bottom: 1.75rem; }
     @media (max-width: 900px) { .charts-grid-exec { grid-template-columns: 1fr; } }
     
@@ -336,7 +336,7 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--table-stripe); }
 
-    /* Student ID + Action Buttons */
+    /* Student ID Actions */
     .lead-id-container {
       display: inline-flex;
       align-items: center;
@@ -539,7 +539,7 @@
       <div class="charts-grid-exec">
         <div class="chart-box">
           <h4><i data-lucide="award" size="20" style="color:var(--success)"></i> نسبة المعلم الثابت لكل موظف مقابل المستهدف (80%)</h4>
-          <p>تظهر النسبة المئوية الدقيقة لكل موظف فوق العمود مباشرة مقارنة بخط مستهدف الـ 80%</p>
+          <p>تظهر النسبة المئوية الدقيقة لكل موظف فوق العمود مباشرة مقارنة بمستهدف الـ 80%</p>
           <div class="chart-container-inner"><canvas id="chart-ft-topview"></canvas></div>
         </div>
 
@@ -732,9 +732,9 @@
   </div>
 
   <script>
-    // Register ChartDataLabels plugin globally
-    Chart.register(ChartDataLabels);
-
+    // -------------------------------------------------------------
+    // Configuration & State
+    // -------------------------------------------------------------
     const DEPLOYMENT_ID = "AKfycbyUT5y2CTssiXlIzjDpEYP2_fLwBRLLC_mb3mVmpBCEXtsstoVAVCCHXLAgRzHKNU1XMA";
     const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
 
@@ -776,6 +776,15 @@
       }
     };
 
+    // Safe ChartDataLabels registration
+    try {
+      if (typeof ChartDataLabels !== 'undefined') {
+        Chart.register(ChartDataLabels);
+      }
+    } catch(e) {
+      console.warn("ChartDataLabels registration skipped:", e);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       applyTheme(currentTheme);
       applyLanguage(currentLang);
@@ -784,9 +793,11 @@
       const cachedData = localStorage.getItem("cached_app_data");
       const cachedEmployees = localStorage.getItem("cached_employees");
       if (cachedData && cachedEmployees) {
-        appData = JSON.parse(cachedData);
-        populateEmployeeDropdown(JSON.parse(cachedEmployees));
-        showLoader(false);
+        try {
+          appData = JSON.parse(cachedData);
+          populateEmployeeDropdown(JSON.parse(cachedEmployees));
+          showLoader(false);
+        } catch(e) {}
       }
       
       fetchSheetData();
@@ -821,6 +832,58 @@
       document.getElementById("search-cons").addEventListener("input", (e) => filterTable("tbody-consumption", e.target.value));
       document.getElementById("search-fixed").addEventListener("input", (e) => filterTable("tbody-fixed", e.target.value));
       document.getElementById("search-ec").addEventListener("input", (e) => filterTable("tbody-ec", e.target.value));
+    }
+
+    // -------------------------------------------------------------
+    // Fetch Data from Sheet (Safe with Timeout)
+    // -------------------------------------------------------------
+    async function fetchSheetData() {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const res = await fetch(API_URL, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        const json = await res.json();
+        
+        if (json.success && json.data && json.data.length > 0) {
+          appData = json.data;
+          appData.forEach(d => {
+            if (d.refusedToFix || d.attendedEC) {
+              savedOverrides[d.studentId] = { refused: d.refusedToFix, attended: d.attendedEC };
+            }
+          });
+          localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
+          localStorage.setItem("cached_app_data", JSON.stringify(appData));
+          localStorage.setItem("cached_employees", JSON.stringify(json.employees));
+          populateEmployeeDropdown(json.employees);
+        }
+      } catch (err) {
+        console.warn("Sheet fetch offline or waiting for upload.", err);
+      } finally {
+        showLoader(false);
+      }
+    }
+
+    function populateEmployeeDropdown(employees) {
+      const select = document.getElementById("employee-select");
+      if (!employees || employees.length === 0) {
+        select.innerHTML = `<option value="" disabled selected>-- ارفع الشيت أولاً من زر الإدارة (Admin) --</option>`;
+        return;
+      }
+
+      select.innerHTML = `<option value="" disabled ${!currentEmployee ? "selected" : ""}>-- اختر حساب الموظف (SS Account) --</option>`;
+      employees.forEach(emp => {
+        const opt = document.createElement("option");
+        opt.value = emp;
+        opt.textContent = emp;
+        if (emp === currentEmployee) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      if (currentEmployee && employees.includes(currentEmployee)) {
+        document.getElementById("modules-section").classList.remove("hidden");
+      }
     }
 
     function openAdminUploadModal() {
@@ -884,7 +947,6 @@
           const workbook = XLSX.read(data, { type: 'array' });
           const firstSheetName = workbook.SheetNames[0];
           const worksheet = workbook.Sheets[firstSheetName];
-          
           const rawRows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
           
           let headerIdx = -1;
@@ -992,47 +1054,6 @@
       }
     }
 
-    async function fetchSheetData() {
-      try {
-        const res = await fetch(API_URL);
-        const json = await res.json();
-        
-        if (json.success && json.data && json.data.length > 0) {
-          appData = json.data;
-          appData.forEach(d => {
-            if (d.refusedToFix || d.attendedEC) {
-              savedOverrides[d.studentId] = { refused: d.refusedToFix, attended: d.attendedEC };
-            }
-          });
-          localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
-          localStorage.setItem("cached_app_data", JSON.stringify(appData));
-          localStorage.setItem("cached_employees", JSON.stringify(json.employees));
-          populateEmployeeDropdown(json.employees);
-        }
-        showLoader(false);
-      } catch (err) {
-        console.warn("Using cached state.", err);
-        showLoader(false);
-      }
-    }
-
-    function populateEmployeeDropdown(employees) {
-      const select = document.getElementById("employee-select");
-      select.innerHTML = `<option value="" disabled ${!currentEmployee ? "selected" : ""}>-- اختر حساب الموظف (SS Account) --</option>`;
-      
-      employees.forEach(emp => {
-        const opt = document.createElement("option");
-        opt.value = emp;
-        opt.textContent = emp;
-        if (emp === currentEmployee) opt.selected = true;
-        select.appendChild(opt);
-      });
-
-      if (currentEmployee && employees.includes(currentEmployee)) {
-        document.getElementById("modules-section").classList.remove("hidden");
-      }
-    }
-
     async function syncFieldUpdate(studentId, action, value) {
       try {
         const item = appData.find(d => d.studentId === studentId);
@@ -1115,7 +1136,6 @@
         }
       });
 
-      // Target 80% Calculations
       const teamTarget80 = Math.round(totalStudents * 0.8);
       const teamGap = Math.max(0, teamTarget80 - fixedYes);
       const currentFtPct = Math.round((fixedYes / totalStudents) * 100);
@@ -1138,15 +1158,14 @@
       const empKeys = Object.keys(empStats).sort((a,b) => (empStats[b].fixed/empStats[b].total) - (empStats[a].fixed/empStats[a].total));
       const ftPercentages = empKeys.map(k => Math.round((empStats[k].fixed / empStats[k].total) * 100));
 
-      // Bar Chart with DIRECT DATA LABELS + TARGET 80% LINE
       destroyChart("chart-ft-topview");
-      chartInstances["chart-ft-topview"] = new Chart(document.getElementById("chart-ft-topview"), {
-        type: 'bar',
-        data: {
-          labels: empKeys.map(k => k.replace("EGSS-", "").replace("EGCC-", "")),
-          datasets: [
-            {
-              label: 'نسبة المعلم الثابت',
+      const ctxFT = document.getElementById("chart-ft-topview");
+      if (ctxFT) {
+        chartInstances["chart-ft-topview"] = new Chart(ctxFT, {
+          type: 'bar',
+          data: {
+            labels: empKeys.map(k => k.replace("EGSS-", "").replace("EGCC-", "")),
+            datasets: [{
               data: ftPercentages,
               backgroundColor: ftPercentages.map(p => p >= 80 ? '#10b981' : (p >= 62 ? '#3b82f6' : '#f59e0b')),
               borderRadius: 6,
@@ -1157,32 +1176,23 @@
                 font: { weight: 'bold', size: 12 },
                 formatter: (val) => val + '%'
               }
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            datalabels: { display: true }
+            }]
           },
-          scales: {
-            y: {
-              min: 0,
-              max: 100,
-              ticks: { color: textColor, callback: v => v + '%' },
-              grid: { color: gridColor }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              datalabels: { display: true }
             },
-            x: {
-              ticks: { color: textColor, font: { weight: 'bold' } },
-              grid: { display: false }
+            scales: {
+              y: { min: 0, max: 100, ticks: { color: textColor, callback: v => v + '%' }, grid: { color: gridColor } },
+              x: { ticks: { color: textColor, font: { weight: 'bold' } }, grid: { display: false } }
             }
           }
-        }
-      });
+        });
+      }
 
-      // Consumption Doughnut with DIRECT LABELS
       let onTrack = 0, behind = 0, frozen = 0;
       empKeys.forEach(k => {
         onTrack += empStats[k].onTrack;
@@ -1191,36 +1201,36 @@
       });
 
       destroyChart("chart-cons-pie");
-      chartInstances["chart-cons-pie"] = new Chart(document.getElementById("chart-cons-pie"), {
-        type: 'doughnut',
-        data: {
-          labels: ['ملتزم بالوتيرة', 'متأخر', 'مجمد'],
-          datasets: [{
-            data: [onTrack, behind, frozen],
-            backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
-            borderWidth: 0,
-            datalabels: {
-              color: '#ffffff',
-              font: { weight: 'bold', size: 13 },
-              formatter: (val, ctx) => {
-                const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
-                return `${val} (${Math.round(val/total*100)}%)`;
+      const ctxPie = document.getElementById("chart-cons-pie");
+      if (ctxPie) {
+        chartInstances["chart-cons-pie"] = new Chart(ctxPie, {
+          type: 'doughnut',
+          data: {
+            labels: ['ملتزم بالوتيرة', 'متأخر', 'مجمد'],
+            datasets: [{
+              data: [onTrack, behind, frozen],
+              backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+              borderWidth: 0,
+              datalabels: {
+                color: '#ffffff',
+                font: { weight: 'bold', size: 13 },
+                formatter: (val, ctx) => {
+                  const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                  return total > 0 ? `${val} (${Math.round(val/total*100)}%)` : '';
+                }
               }
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Cairo', weight: 'bold' } } },
+              datalabels: { display: true }
             }
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: { color: textColor, font: { family: 'Cairo', weight: 'bold' } }
-            },
-            datalabels: { display: true }
           }
-        }
-      });
+        });
+      }
     }
 
     function renderExecutiveTopViewTable(empStats) {
@@ -1255,6 +1265,9 @@
       }
     }
 
+    // -------------------------------------------------------------
+    // Subpages Tables
+    // -------------------------------------------------------------
     function renderConsumptionPage() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-consumption");
