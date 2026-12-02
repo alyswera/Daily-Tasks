@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- SheetJS Library for Instant Excel Parsing in Browser -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
     :root {
@@ -60,9 +62,28 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.15rem; color: var(--primary); }
-    .nav-controls { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-controls { display: flex; align-items: center; gap: 0.6rem; }
+    
+    .btn-action {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .btn-action:hover { background: var(--primary-hover); }
+
     .btn-icon {
       background: var(--card-border);
       color: var(--text-main);
@@ -81,11 +102,11 @@
     /* Layout */
     .container { max-width: 1300px; margin: 1.5rem auto; padding: 0 1rem; }
 
-    /* Gate / Home */
-    .hero-gate { text-align: center; padding: 3.5rem 1rem 2rem; max-width: 600px; margin: 0 auto; }
+    /* Hero Gate */
+    .hero-gate { text-align: center; padding: 3rem 1rem 1.5rem; max-width: 600px; margin: 0 auto; }
     .hero-gate h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .hero-gate p { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
-    .select-wrapper { position: relative; margin-bottom: 2rem; }
+    .hero-gate p { color: var(--text-muted); margin-bottom: 1.75rem; font-size: 0.95rem; }
+    .select-wrapper { position: relative; margin-bottom: 1.5rem; }
     .select-ss {
       width: 100%;
       padding: 1rem 1.25rem;
@@ -101,7 +122,7 @@
     }
     .select-ss:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
 
-    /* Cards Grid */
+    /* Modules Grid */
     .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
     .module-card {
       background: var(--card-bg);
@@ -113,7 +134,6 @@
       flex-direction: column;
       gap: 0.75rem;
       box-shadow: var(--shadow);
-      position: relative;
     }
     .module-card:hover { border-color: var(--primary); transform: translateY(-3px); }
     .module-card .icon-box {
@@ -132,7 +152,7 @@
       font-weight: 600;
     }
 
-    /* Subpages Headers */
+    /* Subpages */
     .subpage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem; }
     .subpage-title { display: flex; align-items: center; gap: 0.75rem; }
     .btn-back {
@@ -150,7 +170,7 @@
     }
     .btn-back:hover { background: var(--card-border); }
 
-    /* KPI Bar */
+    /* KPIs */
     .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
     .kpi-card {
       background: var(--surface);
@@ -164,7 +184,7 @@
     .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
     .kpi-value { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
 
-    /* Controls */
+    /* Controls Bar */
     .controls-bar {
       display: flex;
       justify-content: space-between;
@@ -220,7 +240,7 @@
     td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
     tr:hover td { background: var(--table-stripe); }
 
-    /* Status Badges */
+    /* Badges & Elements */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -235,12 +255,10 @@
     .badge-frozen { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
     .badge-neutral { background: var(--card-border); color: var(--text-muted); }
 
-    /* Progress Bar */
     .progress-cell { display: flex; align-items: center; gap: 0.5rem; width: 130px; }
     .bar-bg { flex: 1; height: 6px; background: var(--card-border); border-radius: 3px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 3px; }
 
-    /* Checkbox & Save Toast */
     .sync-check { cursor: pointer; width: 18px; height: 18px; accent-color: var(--primary); }
     .toast {
       position: fixed; bottom: 20px; left: 20px; background: var(--surface); color: var(--text-main);
@@ -248,10 +266,9 @@
       display: flex; align-items: center; gap: 0.5rem; box-shadow: var(--shadow); z-index: 100;
     }
 
-    /* Loader */
     .loader {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 3.5rem; color: var(--text-muted); gap: 1rem;
+      padding: 3rem; color: var(--text-muted); gap: 1rem;
     }
     .spinner {
       width: 36px; height: 36px; border: 3px solid var(--card-border);
@@ -263,13 +280,20 @@
 </head>
 <body>
 
-  <!-- Top Nav -->
+  <!-- Top Navigation Header -->
   <header>
     <div class="brand">
       <i data-lucide="layers"></i>
       <span id="txt-app-title">51Talk SS Operations Portal</span>
     </div>
+    
     <div class="nav-controls">
+      <!-- زر الرفع المباشر المدمج -->
+      <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden">
+      <button class="btn-action" onclick="document.getElementById('excel-file-input').click()">
+        <i data-lucide="upload-cloud"></i> <span id="lbl-upload">رفع الشيت اليومي (Data)</span>
+      </button>
+
       <button class="btn-icon" id="btn-theme" title="Toggle Theme">
         <i data-lucide="sun"></i>
       </button>
@@ -281,15 +305,15 @@
 
   <div class="container">
     
-    <!-- View 0: Select Employee & Hub Cards -->
+    <!-- View 0: Select Employee -->
     <section id="view-home">
       <div class="hero-gate">
         <h1 id="txt-welcome">بوابة إدارة عمليات الـ SS</h1>
-        <p id="txt-select-sub">حدد حساب الموظف الخاص بك لعرض طلابك ومتابعة مهامهم</p>
+        <p id="txt-select-sub">ارفع شيت اليوم من الزر بالأعلى، أو اختر حسابك مباشرة</p>
         
         <div class="select-wrapper">
           <select id="employee-select" class="select-ss">
-            <option value="" disabled selected>-- جاري الاتصال وتحميل الموظفين... --</option>
+            <option value="" disabled selected>-- اختر الموظف (SS Account) --</option>
           </select>
         </div>
       </div>
@@ -394,9 +418,9 @@
               <th onclick="sortTable('fixed-table', 0)">Student ID ⇕</th>
               <th onclick="sortTable('fixed-table', 1)">المعلم الثابت ⇕</th>
               <th onclick="sortTable('fixed-table', 2)">عدد المعلمين المثبتين ⇕</th>
-              <th onclick="sortTable('fixed-table', 3)">حضور الشهر الماضي (Last Month) ⇕</th>
+              <th onclick="sortTable('fixed-table', 3)">حضور الشهر الماضي ⇕</th>
               <th onclick="sortTable('fixed-table', 4)">المرحلة (Stage) ⇕</th>
-              <th>رفض التثبيت (Refused to fix)</th>
+              <th>رفض التثبيت (Refused)</th>
             </tr>
           </thead>
           <tbody id="tbody-fixed"></tbody>
@@ -444,61 +468,59 @@
       </div>
     </section>
 
-    <!-- Loader -->
+    <!-- Global Loader -->
     <div id="loader" class="loader">
       <div class="spinner"></div>
-      <p id="txt-loading">جاري مزامنة وقراءة البيانات من جوجل شيت...</p>
+      <p id="txt-loading">جاري المزامنة مع السيرفر وجوجل شيت...</p>
     </div>
 
   </div>
 
   <div id="save-toast" class="toast hidden">
     <i data-lucide="check-circle" style="color:var(--success)"></i>
-    <span id="toast-msg">تم حفظ وتوثيق التعديل في الشيت</span>
+    <span id="toast-msg">تمت العملية بنجاح!</span>
   </div>
 
   <script>
     // -------------------------------------------------------------
-    // Configuration & Deployment
+    // Configuration
     // -------------------------------------------------------------
     const DEPLOYMENT_ID = "AKfycbyUT5y2CTssiXlIzjDpEYP2_fLwBRLLC_mb3mVmpBCEXtsstoVAVCCHXLAgRzHKNU1XMA";
     const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
 
-    // Global State
     let appData = [];
+    let savedOverrides = {}; // Persistent manual actions { studentId: { refused: bool, attended: bool } }
     let currentEmployee = localStorage.getItem("selected_ss") || "";
     let currentLang = localStorage.getItem("app_lang") || "ar";
     let currentTheme = localStorage.getItem("app_theme") || "dark";
 
-    // Pacing Rules: Day 1-10 -> 4, Day 11-20 -> 8, Day 21+ -> 12
     const currentDay = new Date().getDate();
     const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
 
-    // Dictionary
     const i18n = {
       ar: {
         appTitle: "51Talk SS Operations Portal",
         welcome: "بوابة إدارة عمليات الـ SS",
-        selectSub: "حدد حساب الموظف الخاص بك لعرض طلابك ومتابعة مهامهم",
+        selectSub: "ارفع شيت اليوم من الزر بالأعلى، أو اختر حسابك مباشرة",
+        upload: "رفع الشيت اليومي (Data)",
         back: "رجوع",
         export: "تصدير CSV",
-        loading: "جاري مزامنة وقراءة البيانات من جوجل شيت...",
+        loading: "جاري المزامنة مع السيرفر وجوجل شيت...",
         onTrack: "ملتزم بالوتيرة",
         behind: "متأخر عن الوتيرة",
-        frozen: "مجمد",
-        toastSaved: "تم حفظ وتوثيق التعديل في الشيت"
+        frozen: "مجمد"
       },
       en: {
         appTitle: "51Talk SS Operations Portal",
         welcome: "SS Operations Portal",
-        selectSub: "Select your SS account to view your assigned students and tasks",
+        selectSub: "Upload today's sheet from above, or select your account directly",
+        upload: "Upload Daily Sheet (Data)",
         back: "Back",
         export: "Export CSV",
-        loading: "Syncing data from Google Sheets...",
+        loading: "Syncing with server & Google Sheet...",
         onTrack: "On Track",
         behind: "Behind Pace",
-        frozen: "Frozen",
-        toastSaved: "Saved and logged to Sheet"
+        frozen: "Frozen"
       }
     };
 
@@ -509,7 +531,7 @@
       applyTheme(currentTheme);
       applyLanguage(currentLang);
       setupEventListeners();
-      fetchSheetData();
+      fetchSheetData(); // Initial load from Sheet if already exists
     });
 
     function setupEventListeners() {
@@ -533,13 +555,140 @@
         }
       });
 
+      document.getElementById("excel-file-input").addEventListener("change", handleExcelUpload);
+
       document.getElementById("search-cons").addEventListener("input", (e) => filterTable("tbody-consumption", e.target.value));
       document.getElementById("search-fixed").addEventListener("input", (e) => filterTable("tbody-fixed", e.target.value));
       document.getElementById("search-ec").addEventListener("input", (e) => filterTable("tbody-ec", e.target.value));
     }
 
     // -------------------------------------------------------------
-    // API Sync
+    // Browser-Side Direct Excel Upload & Sheet Sync
+    // -------------------------------------------------------------
+    function handleExcelUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      showLoader(true, "جاري قراءة ملف الإكسيل محلياً...");
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[firstSheetName];
+          
+          // تحويل الشيت لمصفوفة ثنائية الأبعاد (2D Array)
+          const rawRows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+          
+          // العثور على سطر العناوين
+          let headerIdx = -1;
+          for (let i = 0; i < Math.min(15, rawRows.length); i++) {
+            if (rawRows[i] && rawRows[i].includes("Student ID")) {
+              headerIdx = i;
+              break;
+            }
+          }
+
+          if (headerIdx === -1) {
+            alert("خطأ: لم يتم العثور على عمود 'Student ID' في الملف المرفوع!");
+            showLoader(false);
+            return;
+          }
+
+          const headers = rawRows[headerIdx];
+          const parsedRecords = [];
+          const employeesSet = new Set();
+
+          const idxID = headers.indexOf("Student ID");
+          const idxSS = headers.indexOf("SS");
+          const idxStage = headers.indexOf("Stage");
+          const idxFT = headers.indexOf("Fixed Teacher");
+          const idxFTCount = headers.indexOf("Fixed Teachers (#)");
+          const idxClassesLast = headers.indexOf("Classes Last Month");
+          const idxClassesThis = headers.indexOf("Classes This Month");
+          const idxBalance = headers.indexOf("Classes Left (Balance)");
+          const idxLeave = headers.indexOf("Monthly Leave");
+          const idxFirstOrder = headers.indexOf("First Order Date");
+          const idxECSOP = headers.indexOf("English Club SOP");
+          const idxECDUE = headers.indexOf("EC SOP Due");
+          const idxAction = headers.indexOf("Action Today");
+
+          for (let r = headerIdx + 1; r < rawRows.length; r++) {
+            const row = rawRows[r];
+            if (!row || !row[idxID] || !row[idxSS]) continue;
+
+            const sid = String(row[idxID]).trim();
+            const ssName = String(row[idxSS]).trim();
+            employeesSet.add(ssName);
+
+            // دمج التعديلات السابقة إذا وجدت
+            const ov = savedOverrides[sid] || {};
+
+            parsedRecords.push({
+              studentId: sid,
+              ss: ssName,
+              stage: row[idxStage] || "",
+              fixedTeacher: row[idxFT] || "No",
+              fixedTeachersCount: Number(row[idxFTCount]) || 0,
+              classesLastMonth: Number(row[idxClassesLast]) || 0,
+              classesThisMonth: Number(row[idxClassesThis]) || 0,
+              balance: Number(row[idxBalance]) || 0,
+              monthlyLeave: String(row[idxLeave] || "no").toLowerCase() === "yes",
+              firstOrderDate: formatExcelDate(row[idxFirstOrder]),
+              ecSop: row[idxECSOP] || "",
+              ecSopDue: formatExcelDate(row[idxECDUE]),
+              actionToday: row[idxAction] || "",
+              refusedToFix: ov.refused !== undefined ? ov.refused : false,
+              attendedEC: ov.attended !== undefined ? ov.attended : false
+            });
+          }
+
+          appData = parsedRecords;
+          populateEmployeeDropdown(Array.from(employeesSet).sort());
+          showLoader(false);
+          showToast("تم قراءة الشيت محلياً! جاري الترحيل لجوجل شيت...");
+
+          // ترحيل البيانات بالكامل في الخلفية لجوجل شيت لتوثيقها
+          syncFullRawSheetToGoogle(rawRows);
+
+        } catch (err) {
+          console.error(err);
+          alert("حدث خطأ أثناء معالجة الملف: " + err.message);
+          showLoader(false);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function formatExcelDate(val) {
+      if (!val) return "";
+      if (typeof val === "number") {
+        // Excel Serial date
+        const d = new Date(Math.round((val - 25569) * 86400 * 1000));
+        return d.toISOString().slice(0, 10);
+      }
+      return String(val).slice(0, 10);
+    }
+
+    // ترحيل الشيت لجوجل شيت في الخلفية
+    async function syncFullRawSheetToGoogle(rows) {
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "uploadRawSheet", rows: rows })
+        });
+        showToast("تم ترحيل وتحديث جوجل شيت بنجاح!");
+      } catch (e) {
+        console.error("Sheet push error:", e);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Fetch Data from Google Sheet on Launch
     // -------------------------------------------------------------
     async function fetchSheetData() {
       try {
@@ -547,15 +696,19 @@
         const res = await fetch(API_URL);
         const json = await res.json();
         
-        if (json.success) {
+        if (json.success && json.data && json.data.length > 0) {
           appData = json.data;
+          // حفظ الـ Overrides في الذاكرة
+          appData.forEach(d => {
+            if (d.refusedToFix || d.attendedEC) {
+              savedOverrides[d.studentId] = { refused: d.refusedToFix, attended: d.attendedEC };
+            }
+          });
           populateEmployeeDropdown(json.employees);
-          showLoader(false);
-        } else {
-          alert("Error: " + json.error);
         }
+        showLoader(false);
       } catch (err) {
-        console.error(err);
+        console.warn("Sheet fetch skipped or empty, waiting for manual upload.", err);
         showLoader(false);
       }
     }
@@ -572,33 +725,31 @@
         select.appendChild(opt);
       });
 
-      if (currentEmployee) {
+      if (currentEmployee && employees.includes(currentEmployee)) {
         document.getElementById("modules-section").classList.remove("hidden");
       }
     }
 
-    // Two-Way Sync using Student ID (Preserves after re-uploading daily sheet)
+    // Two-Way Checkbox Sync
     async function syncFieldUpdate(studentId, action, value) {
       try {
-        // Optimistic update in local data
         const item = appData.find(d => d.studentId === studentId);
         if (item) {
           if (action === "updateRefused") item.refusedToFix = value;
           if (action === "updateAttended") item.attendedEC = value;
         }
 
-        showToast();
+        if (!savedOverrides[studentId]) savedOverrides[studentId] = {};
+        if (action === "updateRefused") savedOverrides[studentId].refused = value;
+        if (action === "updateAttended") savedOverrides[studentId].attended = value;
+
+        showToast("تم حفظ التعديل");
 
         await fetch(API_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
-            studentId: studentId, 
-            action: action, 
-            value: value,
-            employee: currentEmployee 
-          })
+          body: JSON.stringify({ studentId, action, value, employee: currentEmployee })
         });
       } catch (err) {
         console.error("Sync error:", err);
@@ -606,7 +757,7 @@
     }
 
     // -------------------------------------------------------------
-    // Views Management
+    // Page Rendering
     // -------------------------------------------------------------
     function switchPage(page) {
       ["home", "consumption", "fixed", "ec"].forEach(p => {
@@ -628,7 +779,6 @@
       return appData.filter(item => item.ss === currentEmployee);
     }
 
-    // Render Consumption
     function renderConsumptionPage() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-consumption");
@@ -676,7 +826,6 @@
       document.getElementById("kpi-cons-frozen").innerText = frozen;
     }
 
-    // Render Fixed Teacher
     function renderFixedTeacherPage() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-fixed");
@@ -709,13 +858,11 @@
       document.getElementById("kpi-refused-ft").innerText = refusedCount;
     }
 
-    // Render English Club
     function renderEnglishClubPage() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-ec");
       tbody.innerHTML = "";
 
-      // استخراج السنة والشهر الحاليين ديناميكياً
       const now = new Date();
       const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       
@@ -724,9 +871,6 @@
       students.forEach(s => {
         if (!s.firstOrderDate) return;
         
-        // شرط الأهلية الصارم:
-        // 1. أول شراء من 01-05-2026 فما بعد
-        // 2. استبعاد المسجلين في الشهر النشط الحالي
         const orderDate = new Date(s.firstOrderDate);
         const cutoffDate = new Date("2026-05-01");
 
@@ -757,7 +901,7 @@
     }
 
     // -------------------------------------------------------------
-    // Table Features: Search, Sort, Export
+    // Filters, Sorting, CSV Export
     // -------------------------------------------------------------
     function filterTable(tbodyId, query) {
       const term = query.toLowerCase().trim();
@@ -803,7 +947,7 @@
     }
 
     // -------------------------------------------------------------
-    // Helpers
+    // UI Helpers
     // -------------------------------------------------------------
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -820,26 +964,27 @@
       document.getElementById("txt-app-title").innerText = i18n[lang].appTitle;
       document.getElementById("txt-welcome").innerText = i18n[lang].welcome;
       document.getElementById("txt-select-sub").innerText = i18n[lang].selectSub;
-      document.getElementById("txt-loading").innerText = i18n[lang].loading;
-      document.getElementById("toast-msg").innerText = i18n[lang].toastSaved;
+      document.getElementById("lbl-upload").innerText = i18n[lang].upload;
       document.querySelectorAll(".txt-back").forEach(el => el.innerText = i18n[lang].back);
       document.querySelectorAll(".txt-export").forEach(el => el.innerText = i18n[lang].export);
 
       lucide.createIcons();
     }
 
-    function showLoader(show) {
+    function showLoader(show, msg) {
       const l = document.getElementById("loader");
+      if (msg) document.getElementById("txt-loading").innerText = msg;
       if (show) l.classList.remove("hidden");
       else l.classList.add("hidden");
     }
 
     let toastTimer;
-    function showToast() {
+    function showToast(msg) {
       const t = document.getElementById("save-toast");
+      if (msg) document.getElementById("toast-msg").innerText = msg;
       t.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
     }
   </script>
 </body>
