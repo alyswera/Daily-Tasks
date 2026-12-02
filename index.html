@@ -27,6 +27,7 @@
       --danger: #ef4444;
       --surface: #131c31;
       --table-header: #1e293b;
+      --table-border: #243049;
       --table-stripe: rgba(255, 255, 255, 0.02);
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
       --radius: 14px;
@@ -35,7 +36,7 @@
 
     [data-theme="light"] {
       --bg: #f8fafc;
-      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --card-border: rgba(0, 0, 0, 0.08);
       --text-main: #0f172a;
       --text-muted: #64748b;
@@ -43,6 +44,7 @@
       --primary-hover: #1d4ed8;
       --surface: #ffffff;
       --table-header: #f1f5f9;
+      --table-border: #e2e8f0;
       --table-stripe: #f8fafc;
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
     }
@@ -119,6 +121,7 @@
       cursor: pointer;
       appearance: none;
       outline: none;
+      text-align: center;
     }
     .select-ss:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
 
@@ -179,6 +182,8 @@
       padding: 1rem;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 0.35rem;
     }
     .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
@@ -218,32 +223,95 @@
       font-size: 0.9rem;
     }
 
-    /* Tables */
+    /* Tables & Borders Styling */
     .table-container {
       background: var(--surface);
-      border: 1px solid var(--card-border);
+      border: 1.5px solid var(--table-border);
       border-radius: var(--radius);
       overflow-x: auto;
       box-shadow: var(--shadow);
     }
-    table { width: 100%; border-collapse: collapse; text-align: start; font-size: 0.88rem; }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+    }
     th {
       background: var(--table-header);
-      padding: 0.85rem 1rem;
+      padding: 0.95rem 1rem;
       color: var(--text-muted);
       font-weight: 700;
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
+      text-align: center;
+      vertical-align: middle;
+      border-bottom: 2px solid var(--table-border);
+      border-inline-end: 1px solid var(--table-border);
+    }
+    th:last-child {
+      border-inline-end: none;
     }
     th:hover { color: var(--primary); }
-    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
+    
+    td {
+      padding: 0.85rem 1rem;
+      white-space: nowrap;
+      text-align: center;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--table-border);
+      border-inline-end: 1px solid var(--table-border);
+    }
+    td:last-child {
+      border-inline-end: none;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
     tr:hover td { background: var(--table-stripe); }
+
+    /* Student ID + Action Buttons */
+    .lead-id-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      direction: ltr; /* keep icons and ID structured cleanly */
+    }
+    .lead-id-num {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+    }
+    .btn-lead-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-lead-action:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+    }
+    .btn-lead-action:active {
+      transform: scale(0.95);
+    }
 
     /* Badges & Elements */
     .badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.35rem;
       padding: 0.25rem 0.65rem;
       border-radius: 20px;
@@ -255,7 +323,7 @@
     .badge-frozen { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
     .badge-neutral { background: var(--card-border); color: var(--text-muted); }
 
-    .progress-cell { display: flex; align-items: center; gap: 0.5rem; width: 130px; }
+    .progress-cell { display: inline-flex; align-items: center; gap: 0.5rem; width: 140px; margin: 0 auto; }
     .bar-bg { flex: 1; height: 6px; background: var(--card-border); border-radius: 3px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 3px; }
 
@@ -288,7 +356,6 @@
     </div>
     
     <div class="nav-controls">
-      <!-- زر الرفع المباشر المدمج -->
       <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden">
       <button class="btn-action" onclick="document.getElementById('excel-file-input').click()">
         <i data-lucide="upload-cloud"></i> <span id="lbl-upload">رفع الشيت اليومي (Data)</span>
@@ -489,7 +556,7 @@
     const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
 
     let appData = [];
-    let savedOverrides = {}; // Persistent manual actions { studentId: { refused: bool, attended: bool } }
+    let savedOverrides = {}; 
     let currentEmployee = localStorage.getItem("selected_ss") || "";
     let currentLang = localStorage.getItem("app_lang") || "ar";
     let currentTheme = localStorage.getItem("app_theme") || "dark";
@@ -531,7 +598,7 @@
       applyTheme(currentTheme);
       applyLanguage(currentLang);
       setupEventListeners();
-      fetchSheetData(); // Initial load from Sheet if already exists
+      fetchSheetData(); 
     });
 
     function setupEventListeners() {
@@ -563,7 +630,43 @@
     }
 
     // -------------------------------------------------------------
-    // Browser-Side Direct Excel Upload & Sheet Sync
+    // Student ID Helper Functions (Copy & SmartCRM Link)
+    // -------------------------------------------------------------
+    function copyLeadId(leadId, e) {
+      if (e) e.stopPropagation();
+      navigator.clipboard.writeText(leadId).then(() => {
+        showToast(`تم نسخ رقم الطالب: ${leadId}`);
+      }).catch(err => {
+        console.error("Copy failed", err);
+      });
+    }
+
+    function openLeadProfile(leadId, e) {
+      if (e) e.stopPropagation();
+      // Copy to clipboard first
+      navigator.clipboard.writeText(leadId).catch(() => {});
+      showToast(`تم نسخ الرقم وجاري فتح البروفايل: ${leadId}`);
+      // Open CRM user details in new tab
+      const url = `https://smartcrm.51talk.com/SmartCrm/userDetail#/info/user-detail-info/studentMag?user_id=${leadId}`;
+      window.open(url, '_blank');
+    }
+
+    function renderLeadIdCell(studentId) {
+      return `
+        <div class="lead-id-container">
+          <button class="btn-lead-action" title="فتح البروفايل ونسخ الرقم" onclick="openLeadProfile('${studentId}', event)">
+            <i data-lucide="external-link" size="15"></i>
+          </button>
+          <button class="btn-lead-action" title="نسخ رقم الطالب" onclick="copyLeadId('${studentId}', event)">
+            <i data-lucide="copy" size="15"></i>
+          </button>
+          <span class="lead-id-num">${studentId}</span>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------
+    // Direct Excel Upload & Sheet Sync
     // -------------------------------------------------------------
     function handleExcelUpload(e) {
       const file = e.target.files[0];
@@ -579,10 +682,8 @@
           const firstSheetName = workbook.SheetNames[0];
           const worksheet = workbook.Sheets[firstSheetName];
           
-          // تحويل الشيت لمصفوفة ثنائية الأبعاد (2D Array)
           const rawRows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
           
-          // العثور على سطر العناوين
           let headerIdx = -1;
           for (let i = 0; i < Math.min(15, rawRows.length); i++) {
             if (rawRows[i] && rawRows[i].includes("Student ID")) {
@@ -623,7 +724,6 @@
             const ssName = String(row[idxSS]).trim();
             employeesSet.add(ssName);
 
-            // دمج التعديلات السابقة إذا وجدت
             const ov = savedOverrides[sid] || {};
 
             parsedRecords.push({
@@ -650,7 +750,6 @@
           showLoader(false);
           showToast("تم قراءة الشيت محلياً! جاري الترحيل لجوجل شيت...");
 
-          // ترحيل البيانات بالكامل في الخلفية لجوجل شيت لتوثيقها
           syncFullRawSheetToGoogle(rawRows);
 
         } catch (err) {
@@ -665,14 +764,12 @@
     function formatExcelDate(val) {
       if (!val) return "";
       if (typeof val === "number") {
-        // Excel Serial date
         const d = new Date(Math.round((val - 25569) * 86400 * 1000));
         return d.toISOString().slice(0, 10);
       }
       return String(val).slice(0, 10);
     }
 
-    // ترحيل الشيت لجوجل شيت في الخلفية
     async function syncFullRawSheetToGoogle(rows) {
       try {
         await fetch(API_URL, {
@@ -698,7 +795,6 @@
         
         if (json.success && json.data && json.data.length > 0) {
           appData = json.data;
-          // حفظ الـ Overrides في الذاكرة
           appData.forEach(d => {
             if (d.refusedToFix || d.attendedEC) {
               savedOverrides[d.studentId] = { refused: d.refusedToFix, attended: d.attendedEC };
@@ -708,7 +804,7 @@
         }
         showLoader(false);
       } catch (err) {
-        console.warn("Sheet fetch skipped or empty, waiting for manual upload.", err);
+        console.warn("Sheet fetch skipped or empty, waiting for upload.", err);
         showLoader(false);
       }
     }
@@ -730,7 +826,7 @@
       }
     }
 
-    // Two-Way Checkbox Sync
+    // Checkbox Two-Way Sync
     async function syncFieldUpdate(studentId, action, value) {
       try {
         const item = appData.find(d => d.studentId === studentId);
@@ -805,7 +901,7 @@
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${s.studentId}</strong></td>
+          <td>${renderLeadIdCell(s.studentId)}</td>
           <td><span class="badge ${badgeClass}">${statusText}</span></td>
           <td>
             <div class="progress-cell">
@@ -813,7 +909,7 @@
               <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${barColor}"></div></div>
             </div>
           </td>
-          <td>${s.classesLastMonth}</td>
+          <td><strong>${s.classesLastMonth}</strong></td>
           <td>${s.balance}</td>
           <td>${isFrozen ? '<span class="badge badge-frozen">Frozen</span>' : 'No'}</td>
         `;
@@ -824,6 +920,7 @@
       document.getElementById("kpi-cons-ontrack").innerText = onTrack;
       document.getElementById("kpi-cons-behind").innerText = behind;
       document.getElementById("kpi-cons-frozen").innerText = frozen;
+      lucide.createIcons();
     }
 
     function renderFixedTeacherPage() {
@@ -840,7 +937,7 @@
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${s.studentId}</strong></td>
+          <td>${renderLeadIdCell(s.studentId)}</td>
           <td><span class="badge ${hasFixed ? 'badge-on-track' : 'badge-behind'}">${s.fixedTeacher}</span></td>
           <td>${s.fixedTeachersCount}</td>
           <td><strong>${s.classesLastMonth}</strong></td>
@@ -856,6 +953,7 @@
       document.getElementById("kpi-no-ft").innerText = noFt;
       document.getElementById("kpi-has-ft").innerText = hasFt;
       document.getElementById("kpi-refused-ft").innerText = refusedCount;
+      lucide.createIcons();
     }
 
     function renderEnglishClubPage() {
@@ -883,7 +981,7 @@
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td><strong>${s.studentId}</strong></td>
+            <td>${renderLeadIdCell(s.studentId)}</td>
             <td>${s.firstOrderDate}</td>
             <td>${s.ecSop || '-'}</td>
             <td>${s.ecSopDue || '-'}</td>
@@ -898,10 +996,11 @@
 
       document.getElementById("kpi-ec-eligible").innerText = eligibleCount;
       document.getElementById("kpi-ec-attended").innerText = attendedCount;
+      lucide.createIcons();
     }
 
     // -------------------------------------------------------------
-    // Filters, Sorting, CSV Export
+    // Table Sorting & Searching
     // -------------------------------------------------------------
     function filterTable(tbodyId, query) {
       const term = query.toLowerCase().trim();
@@ -947,7 +1046,7 @@
     }
 
     // -------------------------------------------------------------
-    // UI Helpers
+    // UI Theme & Language
     // -------------------------------------------------------------
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -958,7 +1057,7 @@
 
     function applyLanguage(lang) {
       document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      // لا نغير dir أبداً، ليظل اتجاه الصفحة ثابتاً ومستقراً
       document.getElementById("lbl-lang").innerText = lang === "ar" ? "EN" : "عربي";
 
       document.getElementById("txt-app-title").innerText = i18n[lang].appTitle;
@@ -984,7 +1083,7 @@
       if (msg) document.getElementById("toast-msg").innerText = msg;
       t.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
     }
   </script>
 </body>
