@@ -42,6 +42,9 @@
       --table-header: #172340;
       --table-border: #243456;
       --table-stripe: #0f182c;
+      --highlight-row: rgba(2, 132, 199, 0.22);
+      --highlight-border: #38bdf8;
+      
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
       --radius: 12px;
       --font: 'Cairo', sans-serif;
@@ -70,6 +73,9 @@
       --table-header: #f1f5f9;
       --table-border: #cbd5e1;
       --table-stripe: #f8fafc;
+      --highlight-row: rgba(2, 132, 199, 0.14);
+      --highlight-border: #0284c7;
+      
       --shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
     }
 
@@ -135,6 +141,12 @@
       font-family: inherit;
     }
     .btn-tool:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Animated class added ONLY during active syncing */
+    .rotating-sync {
+      animation: spin-once 0.8s linear infinite;
+    }
+    @keyframes spin-once { to { transform: rotate(360deg); } }
 
     .container { max-width: 1300px; margin: 1.75rem auto; padding: 0 1rem; }
 
@@ -300,7 +312,7 @@
     .att-num { font-size: 1.5rem; font-weight: 900; }
     .att-lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-top: 0.2rem; }
 
-    /* Redesigned Search & Range Filters Toolbar */
+    /* Redesigned Search & Top Controls */
     .controls-bar {
       display: flex;
       justify-content: space-between;
@@ -309,25 +321,25 @@
       border: 1.5px solid var(--card-border);
       border-radius: var(--radius);
       padding: 0.85rem 1.2rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       gap: 1rem;
       flex-wrap: wrap;
     }
     .search-box-wrapper {
       position: relative;
       flex: 1;
-      max-width: 360px;
-      min-width: 240px;
+      max-width: 400px;
+      min-width: 260px;
     }
     .search-box-wrapper input {
       width: 100%;
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: 10px;
-      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      padding: 0.65rem 1rem 0.65rem 2.8rem;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
       outline: none;
     }
@@ -337,79 +349,36 @@
     }
     .search-box-wrapper .search-icon {
       position: absolute;
-      left: 0.85rem;
+      left: 1rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
       pointer-events: none;
     }
 
-    /* Range Filter Strip */
-    .range-filter-strip {
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 0.75rem 1.2rem;
-      margin-bottom: 1.2rem;
+    /* Actions cluster next to search */
+    .controls-actions-cluster {
       display: flex;
       align-items: center;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
+      gap: 0.6rem;
     }
-    .filter-item {
-      display: flex;
+    .btn-reset-main {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      border: 1.5px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 0.5rem 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-    }
-    .filter-item label {
+      font-size: 0.85rem;
       font-weight: 800;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-    .input-range {
-      width: 65px;
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: 6px;
-      padding: 0.35rem 0.5rem;
-      color: var(--text-main);
       font-family: inherit;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
     }
-    .input-range:focus {
-      border-color: var(--primary);
-    }
-    .filter-select-mini {
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: 6px;
-      padding: 0.35rem 0.65rem;
-      color: var(--text-main);
-      font-family: inherit;
-      font-weight: 700;
-      outline: none;
-      cursor: pointer;
-    }
-    .btn-reset-filters {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      border-radius: 8px;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-family: inherit;
-      margin-inline-start: auto;
-    }
-    .btn-reset-filters:hover {
-      background: rgba(239, 68, 68, 0.1);
+    .btn-reset-main:hover {
+      background: var(--danger);
+      color: #fff;
     }
 
     /* Tables */
@@ -423,19 +392,107 @@
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
     th {
       background: var(--table-header);
-      padding: 0.95rem 1rem;
+      padding: 0.95rem 0.85rem;
       color: var(--text-main);
       font-weight: 800;
-      cursor: pointer;
       user-select: none;
       white-space: nowrap;
       text-align: center;
       vertical-align: middle;
       border-bottom: 2px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
+      position: relative;
     }
     th:last-child { border-inline-end: none; }
     
+    .th-content {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .th-sort-title {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .th-sort-title:hover { color: var(--primary); }
+
+    /* Tiny In-Header Filter Trigger Button */
+    .btn-th-filter {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-th-filter:hover, .btn-th-filter.active-filter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Column Filter Popover */
+    .filter-popover {
+      position: absolute;
+      top: 100%;
+      margin-top: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      box-shadow: var(--shadow);
+      z-index: 80;
+      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: start;
+    }
+    .filter-popover label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+    .popover-duo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .popover-input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 0.35rem 0.5rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    .popover-select {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 0.4rem 0.5rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
     td {
       padding: 0.85rem 1rem;
       white-space: nowrap;
@@ -448,6 +505,15 @@
     td:last-child { border-inline-end: none; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--table-stripe); }
+
+    /* Visited / Clicked Lead Row Visual Feedback */
+    tr.lead-visited-active td {
+      background-color: var(--highlight-row) !important;
+    }
+    tr.lead-visited-active td:first-child {
+      border-inline-start: 4px solid var(--highlight-border);
+      font-weight: 900;
+    }
 
     .lead-id-container {
       display: inline-flex;
@@ -531,21 +597,21 @@
 </head>
 <body>
 
-  <!-- Top Executive Navigation Bar -->
+  <!-- Top Navigation Header -->
   <header>
     <div class="brand" onclick="switchPage('home')">
       <div class="brand-mark"><i data-lucide="compass" size="22"></i></div>
       <span id="txt-app-title">Operations Portal</span>
     </div>
 
-    <!-- Prominent Executive Button in Header -->
+    <!-- Executive Summary Button -->
     <button class="btn-exec-header" onclick="switchPage('executive')">
       <i data-lucide="pie-chart" size="19"></i>
       <span id="txt-exec-btn-header">الملخص التنفيذي (Executive Summary)</span>
     </button>
     
     <div class="nav-controls">
-      <!-- Live Sync / Refresh Button -->
+      <!-- Sync / Refresh (Spins only during active update) -->
       <button class="btn-tool" title="تحديث مباشر للبيانات" onclick="fetchSheetCentralData(true)">
         <i data-lucide="refresh-cw" size="16" id="icon-sync"></i>
         <span id="lbl-refresh">تحديث</span>
@@ -602,19 +668,24 @@
       </div>
     </section>
 
-    <!-- Subpage 0: Clean Structured Executive Summary -->
+    <!-- Subpage 0: Executive Summary -->
     <section id="view-executive" class="hidden">
       <div class="subpage-header">
         <div class="subpage-title">
           <button class="btn-back" onclick="switchPage('home')"><i data-lucide="arrow-right"></i> <span class="txt-back">رجوع</span></button>
           <h2 id="txt-exec-page-title">الملخص التنفيذي للأداء (Executive Dashboard)</h2>
         </div>
-        <button class="btn-tool" onclick="exportTableToCSV('exec-table', 'Team_Performance_Summary')">
-          <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير التقرير</span>
-        </button>
+        <div class="controls-actions-cluster">
+          <button class="btn-reset-main" onclick="resetExecTableFilters()">
+            <i data-lucide="rotate-ccw" size="15"></i> <span id="lbl-reset-filters">إعادة ضبط الفلاتر</span>
+          </button>
+          <button class="btn-tool" onclick="exportTableToCSV('exec-table', 'Team_Performance_Summary')">
+            <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير التقرير</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Employee Drill-down Filter -->
+      <!-- Employee Filter -->
       <div class="exec-filter-bar">
         <div style="display:flex; align-items:center; gap:0.5rem; font-weight:800;">
           <i data-lucide="filter" size="18" style="color:var(--primary)"></i>
@@ -625,7 +696,7 @@
         </select>
       </div>
 
-      <!-- Top Team KPIs -->
+      <!-- High-Level Team KPIs -->
       <div class="kpi-row">
         <div class="kpi-card"><span class="kpi-label" id="kpi-lbl-total">إجمالي الطلاب</span><span class="kpi-value" id="exec-kpi-total">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-lbl-ft">نسبة المعلم الثابت (Target: 80%)</span><span class="kpi-value" id="exec-kpi-ft-pct" style="color:var(--success)">0%</span></div>
@@ -640,7 +711,6 @@
           <span id="txt-sec-ft-title">تحليل المعلم الثابت والمستهدف (Fixed Teacher & 80% Benchmark)</span>
         </div>
         <p class="exec-section-sub" id="txt-sec-ft-sub">مقارنة نسبة تثبيت المعلمين الحالية لكل حساب بالهدف الاستراتيجي للفريق (80%)</p>
-        
         <div class="chart-container-rel"><canvas id="chart-ft-analytics"></canvas></div>
       </div>
 
@@ -652,7 +722,6 @@
         </div>
         <p class="exec-section-sub" id="txt-sec-cons-sub">توزيع عدد الطلاب حسب الحصص المنفذة خلال الشهر لتحديد الحسابات التي تحتاج لتنشيط</p>
 
-        <!-- Attendance Counter Grid -->
         <div class="attendance-grid" id="cons-breakdown-grid"></div>
 
         <div class="charts-duo-grid">
@@ -677,12 +746,69 @@
           <table id="exec-table">
             <thead>
               <tr>
-                <th onclick="sortTable('exec-table', 0)" id="th-emp">الموظف (SS) ⇕</th>
-                <th onclick="sortTable('exec-table', 1)" id="th-total">إجمالي الطلاب ⇕</th>
-                <th onclick="sortTable('exec-table', 2)" id="th-fixed">معلم ثابت حالياً ⇕</th>
-                <th onclick="sortTable('exec-table', 3)" id="th-pct">النسبة الحالية ⇕</th>
-                <th onclick="sortTable('exec-table', 4)" id="th-target">المطلوب (80%) ⇕</th>
-                <th onclick="sortTable('exec-table', 5)" id="th-gap">الفجوة المتبقية ⇕</th>
+                <th>
+                  <div class="th-content">
+                    <span class="th-sort-title" onclick="sortTable('exec-table', 0)" id="th-emp">الموظف (SS) ⇕</span>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-emp')"><i data-lucide="filter" size="13"></i></button>
+                    <div id="pop-exec-emp" class="filter-popover hidden" onclick="event.stopPropagation()">
+                      <label>بحث باسم الموظف:</label>
+                      <input type="text" id="fil-exec-emp" class="popover-input" placeholder="اسم الحساب..." oninput="filterExecTable()">
+                    </div>
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span class="th-sort-title" onclick="sortTable('exec-table', 1)" id="th-total">إجمالي الطلاب ⇕</span>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-total')"><i data-lucide="filter" size="13"></i></button>
+                    <div id="pop-exec-total" class="filter-popover hidden" onclick="event.stopPropagation()">
+                      <label>من - إلى (عدد الطلاب):</label>
+                      <div class="popover-duo">
+                        <input type="number" id="fil-exec-total-min" class="popover-input" placeholder="من" oninput="filterExecTable()">
+                        <input type="number" id="fil-exec-total-max" class="popover-input" placeholder="إلى" oninput="filterExecTable()">
+                      </div>
+                    </div>
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span class="th-sort-title" onclick="sortTable('exec-table', 2)" id="th-fixed">معلم ثابت حالياً ⇕</span>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-fixed')"><i data-lucide="filter" size="13"></i></button>
+                    <div id="pop-exec-fixed" class="filter-popover hidden" onclick="event.stopPropagation()">
+                      <label>من - إلى (معلم ثابت):</label>
+                      <div class="popover-duo">
+                        <input type="number" id="fil-exec-fixed-min" class="popover-input" placeholder="من" oninput="filterExecTable()">
+                        <input type="number" id="fil-exec-fixed-max" class="popover-input" placeholder="إلى" oninput="filterExecTable()">
+                      </div>
+                    </div>
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span class="th-sort-title" onclick="sortTable('exec-table', 3)" id="th-pct">النسبة الحالية ⇕</span>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-pct')"><i data-lucide="filter" size="13"></i></button>
+                    <div id="pop-exec-pct" class="filter-popover hidden" onclick="event.stopPropagation()">
+                      <label>من - إلى (النسبة %):</label>
+                      <div class="popover-duo">
+                        <input type="number" id="fil-exec-pct-min" class="popover-input" placeholder="%" oninput="filterExecTable()">
+                        <input type="number" id="fil-exec-pct-max" class="popover-input" placeholder="%" oninput="filterExecTable()">
+                      </div>
+                    </div>
+                  </div>
+                </th>
+                <th>
+                  <div class="th-content">
+                    <span class="th-sort-title" onclick="sortTable('exec-table', 4)" id="th-target">المطلوب (80%) ⇕</span>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-tgt')"><i data-lucide="filter" size="13"></i></button>
+                    <div id="pop-exec-tgt" class="filter-popover hidden" onclick="event.stopPropagation()">
+                      <label>من - إلى (المطلوب):</label>
+                      <div class="popover-duo">
+                        <input type="number" id="fil-exec-tgt-min" class="popover-input" placeholder="من" oninput="filterExecTable()">
+                        <input type="number" id="fil-exec-tgt-max" class="popover-input" placeholder="إلى" oninput="filterExecTable()">
+                      </div>
+                    </div>
+                  </div>
+                </th>
+                <th><span class="th-sort-title" onclick="sortTable('exec-table', 5)" id="th-gap">الفجوة المتبقية ⇕</span></th>
               </tr>
             </thead>
             <tbody id="tbody-exec"></tbody>
@@ -708,74 +834,113 @@
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-frozen">حسابات مجمدة</span><span class="kpi-value" style="color:var(--warning)" id="kpi-cons-frozen">0</span></div>
       </div>
 
-      <!-- Controls & Polished Search Bar -->
+      <!-- Controls Bar -->
       <div class="controls-bar">
         <div class="search-box-wrapper">
           <i data-lucide="search" size="18" class="search-icon"></i>
           <input type="text" id="search-cons" placeholder="بحث بـ Student ID...">
         </div>
-        <button class="btn-tool" onclick="exportTableToCSV('consumption-table', 'Class_Consumption')">
-          <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
-        </button>
-      </div>
-
-      <!-- Advanced Range Filter Strip for Consumption -->
-      <div class="range-filter-strip">
-        <div class="filter-item">
-          <label>الشهر الحالي:</label>
-          <input type="number" id="f-c-this-min" class="input-range" placeholder="من" min="0" oninput="applyConsumptionFilters()">
-          <span>-</span>
-          <input type="number" id="f-c-this-max" class="input-range" placeholder="إلى" min="0" oninput="applyConsumptionFilters()">
+        <div class="controls-actions-cluster">
+          <button class="btn-reset-main" onclick="resetConsumptionFilters()">
+            <i data-lucide="rotate-ccw" size="15"></i> <span id="lbl-reset-filters-c">إعادة ضبط الفلاتر</span>
+          </button>
+          <button class="btn-tool" onclick="exportTableToCSV('consumption-table', 'Class_Consumption')">
+            <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
+          </button>
         </div>
-
-        <div class="filter-item">
-          <label>الشهر الماضي:</label>
-          <input type="number" id="f-c-last-min" class="input-range" placeholder="من" min="0" oninput="applyConsumptionFilters()">
-          <span>-</span>
-          <input type="number" id="f-c-last-max" class="input-range" placeholder="إلى" min="0" oninput="applyConsumptionFilters()">
-        </div>
-
-        <div class="filter-item">
-          <label>الرصيد:</label>
-          <input type="number" id="f-c-bal-min" class="input-range" placeholder="من" min="0" oninput="applyConsumptionFilters()">
-          <span>-</span>
-          <input type="number" id="f-c-bal-max" class="input-range" placeholder="إلى" min="0" oninput="applyConsumptionFilters()">
-        </div>
-
-        <div class="filter-item">
-          <label>جدول ثابت:</label>
-          <select id="f-c-ft" class="filter-select-mini" onchange="applyConsumptionFilters()">
-            <option value="ALL">الكل</option>
-            <option value="YES">نعم (Yes)</option>
-            <option value="NO">لا (No)</option>
-          </select>
-        </div>
-
-        <div class="filter-item">
-          <label>التجميد:</label>
-          <select id="f-c-leave" class="filter-select-mini" onchange="applyConsumptionFilters()">
-            <option value="ALL">الكل</option>
-            <option value="FROZEN">مجمد</option>
-            <option value="ACTIVE">نشط</option>
-          </select>
-        </div>
-
-        <button class="btn-reset-filters" onclick="resetConsumptionFilters()">
-          <i data-lucide="rotate-ccw" size="14"></i> إعادة ضبط الفلاتر
-        </button>
       </div>
 
       <div class="table-container">
         <table id="consumption-table">
           <thead>
             <tr>
-              <th onclick="sortTable('consumption-table', 0)">Student ID ⇕</th>
-              <th onclick="sortTable('consumption-table', 1)" id="th-c-pace">حالة الوتيرة ⇕</th>
-              <th onclick="sortTable('consumption-table', 2)" id="th-c-this">تقدم الشهر ⇕</th>
-              <th onclick="sortTable('consumption-table', 3)" id="th-c-last">الشهر السابق ⇕</th>
-              <th onclick="sortTable('consumption-table', 4)" id="th-c-bal">الرصيد المتبقي ⇕</th>
-              <th onclick="sortTable('consumption-table', 5)">جدول ثابت (Fixed Teacher) ⇕</th>
-              <th onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد (Leave) ⇕</th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 0)">Student ID ⇕</span>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 1)" id="th-c-pace">حالة الوتيرة ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-pace')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-c-pace" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>فلترة الوتيرة:</label>
+                    <select id="fil-c-pace" class="popover-select" onchange="applyConsumptionFilters()">
+                      <option value="ALL">الكل</option>
+                      <option value="ON_TRACK">ملتزم</option>
+                      <option value="BEHIND">متأخر</option>
+                      <option value="FROZEN">مجمد</option>
+                    </select>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 2)" id="th-c-this">تقدم الشهر ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-this')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-c-this" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>من - إلى (حصص الشهر):</label>
+                    <div class="popover-duo">
+                      <input type="number" id="fil-c-this-min" class="popover-input" placeholder="من" oninput="applyConsumptionFilters()">
+                      <input type="number" id="fil-c-this-max" class="popover-input" placeholder="إلى" oninput="applyConsumptionFilters()">
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 3)" id="th-c-last">الشهر السابق ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-last')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-c-last" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>من - إلى (الشهر السابق):</label>
+                    <div class="popover-duo">
+                      <input type="number" id="fil-c-last-min" class="popover-input" placeholder="من" oninput="applyConsumptionFilters()">
+                      <input type="number" id="fil-c-last-max" class="popover-input" placeholder="إلى" oninput="applyConsumptionFilters()">
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 4)" id="th-c-bal">الرصيد المتبقي ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-bal')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-c-bal" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>من - إلى (الرصيد):</label>
+                    <div class="popover-duo">
+                      <input type="number" id="fil-c-bal-min" class="popover-input" placeholder="من" oninput="applyConsumptionFilters()">
+                      <input type="number" id="fil-c-bal-max" class="popover-input" placeholder="إلى" oninput="applyConsumptionFilters()">
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 5)">جدول ثابت (Fixed Teacher) ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-ft')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-c-ft" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>حالة التثبيت:</label>
+                    <select id="fil-c-ft" class="popover-select" onchange="applyConsumptionFilters()">
+                      <option value="ALL">الكل</option>
+                      <option value="YES">مثبت (Yes)</option>
+                      <option value="NO">غير مثبت (No)</option>
+                    </select>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد (Leave) ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-leave')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-c-leave" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>حالة التجميد:</label>
+                    <select id="fil-c-leave" class="popover-select" onchange="applyConsumptionFilters()">
+                      <option value="ALL">الكل</option>
+                      <option value="FROZEN">مجمد</option>
+                      <option value="ACTIVE">نشط</option>
+                    </select>
+                  </div>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody id="tbody-consumption"></tbody>
@@ -803,53 +968,85 @@
           <i data-lucide="search" size="18" class="search-icon"></i>
           <input type="text" id="search-fixed" placeholder="بحث بـ Student ID...">
         </div>
-        <button class="btn-tool" onclick="exportTableToCSV('fixed-table', 'Fixed_Teacher')">
-          <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
-        </button>
-      </div>
-
-      <!-- Range Filter Strip for Fixed Teacher -->
-      <div class="range-filter-strip">
-        <div class="filter-item">
-          <label>حضور الشهر الماضي:</label>
-          <input type="number" id="f-f-last-min" class="input-range" placeholder="من" min="0" oninput="applyFixedTeacherFilters()">
-          <span>-</span>
-          <input type="number" id="f-f-last-max" class="input-range" placeholder="إلى" min="0" oninput="applyFixedTeacherFilters()">
+        <div class="controls-actions-cluster">
+          <button class="btn-reset-main" onclick="resetFixedTeacherFilters()">
+            <i data-lucide="rotate-ccw" size="15"></i> <span id="lbl-reset-filters-f">إعادة ضبط الفلاتر</span>
+          </button>
+          <button class="btn-tool" onclick="exportTableToCSV('fixed-table', 'Fixed_Teacher')">
+            <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
+          </button>
         </div>
-
-        <div class="filter-item">
-          <label>المعلم الثابت:</label>
-          <select id="f-f-status" class="filter-select-mini" onchange="applyFixedTeacherFilters()">
-            <option value="ALL">الكل</option>
-            <option value="YES">مثبت (Yes)</option>
-            <option value="NO">غير مثبت (No)</option>
-          </select>
-        </div>
-
-        <div class="filter-item">
-          <label>حالة الرفض:</label>
-          <select id="f-f-refused" class="filter-select-mini" onchange="applyFixedTeacherFilters()">
-            <option value="ALL">الكل</option>
-            <option value="REFUSED">رافض للتثبيت</option>
-            <option value="NOT_REFUSED">غير رافض</option>
-          </select>
-        </div>
-
-        <button class="btn-reset-filters" onclick="resetFixedTeacherFilters()">
-          <i data-lucide="rotate-ccw" size="14"></i> إعادة ضبط الفلاتر
-        </button>
       </div>
 
       <div class="table-container">
         <table id="fixed-table">
           <thead>
             <tr>
-              <th onclick="sortTable('fixed-table', 0)">Student ID ⇕</th>
-              <th onclick="sortTable('fixed-table', 1)" id="th-f-status">المعلم الثابت ⇕</th>
-              <th onclick="sortTable('fixed-table', 2)" id="th-f-count">عدد المعلمين المثبتين ⇕</th>
-              <th onclick="sortTable('fixed-table', 3)" id="th-f-last">حضور الشهر الماضي ⇕</th>
-              <th onclick="sortTable('fixed-table', 4)" id="th-f-stage">المرحلة (Stage) ⇕</th>
-              <th id="th-f-refused">رفض التثبيت (Refused)</th>
+              <th><span class="th-sort-title" onclick="sortTable('fixed-table', 0)">Student ID ⇕</span></th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 1)" id="th-f-status">المعلم الثابت ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-status')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-f-status" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>حالة التثبيت:</label>
+                    <select id="fil-f-status" class="popover-select" onchange="applyFixedTeacherFilters()">
+                      <option value="ALL">الكل</option>
+                      <option value="YES">Yes</option>
+                      <option value="NO">No</option>
+                    </select>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 2)" id="th-f-count">عدد المعلمين المثبتين ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-count')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-f-count" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>من - إلى (عدد المعلمين):</label>
+                    <div class="popover-duo">
+                      <input type="number" id="fil-f-count-min" class="popover-input" placeholder="من" oninput="applyFixedTeacherFilters()">
+                      <input type="number" id="fil-f-count-max" class="popover-input" placeholder="إلى" oninput="applyFixedTeacherFilters()">
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 3)" id="th-f-last">حضور الشهر الماضي ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-last')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-f-last" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>من - إلى (الشهر السابق):</label>
+                    <div class="popover-duo">
+                      <input type="number" id="fil-f-last-min" class="popover-input" placeholder="من" oninput="applyFixedTeacherFilters()">
+                      <input type="number" id="fil-f-last-max" class="popover-input" placeholder="إلى" oninput="applyFixedTeacherFilters()">
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 4)" id="th-f-stage">المرحلة (Stage) ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-stage')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-f-stage" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>بحث بالمرحلة:</label>
+                    <input type="text" id="fil-f-stage" class="popover-input" placeholder="Stage..." oninput="applyFixedTeacherFilters()">
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span id="th-f-refused">رفض التثبيت (Refused)</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-refused')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-f-refused" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>حالة الرفض:</label>
+                    <select id="fil-f-refused" class="popover-select" onchange="applyFixedTeacherFilters()">
+                      <option value="ALL">الكل</option>
+                      <option value="REFUSED">رافض للتثبيت</option>
+                      <option value="NOT_REFUSED">غير رافض</option>
+                    </select>
+                  </div>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody id="tbody-fixed"></tbody>
@@ -876,36 +1073,65 @@
           <i data-lucide="search" size="18" class="search-icon"></i>
           <input type="text" id="search-ec" placeholder="بحث بـ Student ID...">
         </div>
-        <button class="btn-tool" onclick="exportTableToCSV('ec-table', 'English_Club')">
-          <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
-        </button>
-      </div>
-
-      <!-- Filter for English Club -->
-      <div class="range-filter-strip">
-        <div class="filter-item">
-          <label>حالة حضور الشهر:</label>
-          <select id="f-e-att" class="filter-select-mini" onchange="applyEnglishClubFilters()">
-            <option value="ALL">الكل</option>
-            <option value="ATTENDED">حضروا هذا الشهر</option>
-            <option value="NOT_ATTENDED">لم يحضروا بعد</option>
-          </select>
+        <div class="controls-actions-cluster">
+          <button class="btn-reset-main" onclick="resetEnglishClubFilters()">
+            <i data-lucide="rotate-ccw" size="15"></i> <span id="lbl-reset-filters-e">إعادة ضبط الفلاتر</span>
+          </button>
+          <button class="btn-tool" onclick="exportTableToCSV('ec-table', 'English_Club')">
+            <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
+          </button>
         </div>
-
-        <button class="btn-reset-filters" onclick="resetEnglishClubFilters()">
-          <i data-lucide="rotate-ccw" size="14"></i> إعادة ضبط الفلاتر
-        </button>
       </div>
 
       <div class="table-container">
         <table id="ec-table">
           <thead>
             <tr>
-              <th onclick="sortTable('ec-table', 0)">Student ID ⇕</th>
-              <th onclick="sortTable('ec-table', 1)" id="th-e-order">تاريخ أول شراء ⇕</th>
-              <th onclick="sortTable('ec-table', 2)" id="th-e-task">EC SOP Task ⇕</th>
-              <th onclick="sortTable('ec-table', 3)" id="th-e-due">EC SOP Due ⇕</th>
-              <th id="th-e-attended">حضر هذا الشهر (Attended)</th>
+              <th><span class="th-sort-title" onclick="sortTable('ec-table', 0)">Student ID ⇕</span></th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 1)" id="th-e-order">تاريخ أول شراء ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-order')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-e-order" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>بحث بالتاريخ:</label>
+                    <input type="text" id="fil-e-order" class="popover-input" placeholder="YYYY-MM..." oninput="applyEnglishClubFilters()">
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 2)" id="th-e-task">EC SOP Task ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-task')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-e-task" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>بحث بالمهمة:</label>
+                    <input type="text" id="fil-e-task" class="popover-input" placeholder="EC Task..." oninput="applyEnglishClubFilters()">
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 3)" id="th-e-due">EC SOP Due ⇕</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-due')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-e-due" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>بحث بالموعد:</label>
+                    <input type="text" id="fil-e-due" class="popover-input" placeholder="Due..." oninput="applyEnglishClubFilters()">
+                  </div>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span id="th-e-attended">حضر هذا الشهر (Attended)</span>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-att')"><i data-lucide="filter" size="13"></i></button>
+                  <div id="pop-e-att" class="filter-popover hidden" onclick="event.stopPropagation()">
+                    <label>حالة الحضور:</label>
+                    <select id="fil-e-att" class="popover-select" onchange="applyEnglishClubFilters()">
+                      <option value="ALL">الكل</option>
+                      <option value="ATTENDED">حضروا</option>
+                      <option value="NOT_ATTENDED">لم يحضروا بعد</option>
+                    </select>
+                  </div>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody id="tbody-ec"></tbody>
@@ -956,6 +1182,7 @@
     let currentEmployee = localStorage.getItem("selected_ss") || "";
     let currentLang = localStorage.getItem("app_lang") || "ar";
     let currentTheme = localStorage.getItem("app_theme") || "dark";
+    let activeOpenedLeadId = localStorage.getItem("active_lead_id") || "";
 
     const currentDay = new Date().getDate();
     const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
@@ -967,6 +1194,7 @@
         execBtnHeader: "الملخص التنفيذي (Executive Summary)",
         refreshBtn: "تحديث",
         uploadAdmin: "Admin",
+        resetFilters: "إعادة ضبط الفلاتر",
         workspaceTitle: "بوابة إدارة العمليات التشغيلية",
         workspaceDesc: "اختر اسم الموظف من القائمة للبدء في استعراض الحسابات ومتابعة المهام اليومية",
         selectDefault: "-- اختر حساب الموظف (SS Account) --",
@@ -1004,6 +1232,7 @@
         execBtnHeader: "Executive Summary",
         refreshBtn: "Sync Data",
         uploadAdmin: "Admin",
+        resetFilters: "Reset Filters",
         workspaceTitle: "Operations Workspace",
         workspaceDesc: "Select an employee account from the list to start reviewing accounts and daily tasks",
         selectDefault: "-- Select SS Account --",
@@ -1042,6 +1271,12 @@
       applyTheme(currentTheme);
       applyLanguage(currentLang);
       setupEventListeners();
+
+      // Close open popovers when clicking outside
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".filter-popover").forEach(p => p.classList.add("hidden"));
+        document.querySelectorAll(".btn-th-filter").forEach(b => b.classList.remove("active-filter"));
+      });
 
       const cached = localStorage.getItem("cached_app_data");
       const cachedEmps = localStorage.getItem("cached_employees");
@@ -1089,9 +1324,25 @@
       document.getElementById("search-ec").addEventListener("input", applyEnglishClubFilters);
     }
 
+    // Popover Toggler
+    function togglePopover(event, popoverId) {
+      event.stopPropagation();
+      const popover = document.getElementById(popoverId);
+      const isAlreadyOpen = !popover.classList.contains("hidden");
+
+      document.querySelectorAll(".filter-popover").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".btn-th-filter").forEach(b => b.classList.remove("active-filter"));
+
+      if (!isAlreadyOpen) {
+        popover.classList.remove("hidden");
+        event.currentTarget.classList.add("active-filter");
+      }
+    }
+
+    // Live Sync (Rotates only when syncing)
     async function fetchSheetCentralData(isManual = false) {
       const syncIcon = document.getElementById("icon-sync");
-      if (syncIcon) syncIcon.style.animation = "spin 1s linear infinite";
+      if (syncIcon) syncIcon.classList.add("rotating-sync");
 
       if (isManual) {
         showToast(currentLang === "ar" ? "جاري مزامنة أحدث البيانات من السيرفر..." : "Syncing fresh data from server...");
@@ -1124,7 +1375,7 @@
       } catch (e) {
         console.warn("Could not sync with Google Sheet, using local cache.", e);
       } finally {
-        if (syncIcon) syncIcon.style.animation = "";
+        if (syncIcon) syncIcon.classList.remove("rotating-sync");
         showLoader(false);
       }
     }
@@ -1302,8 +1553,19 @@
       return String(val).slice(0, 10);
     }
 
+    // Active Visited Lead Highlighter
+    function highlightRowForStudent(studentId) {
+      activeOpenedLeadId = studentId;
+      localStorage.setItem("active_lead_id", studentId);
+      
+      document.querySelectorAll("tr").forEach(tr => tr.classList.remove("lead-visited-active"));
+      const row = document.getElementById(`row-lead-${studentId}`);
+      if (row) row.classList.add("lead-visited-active");
+    }
+
     function copyLeadId(leadId, e) {
       if (e) e.stopPropagation();
+      highlightRowForStudent(leadId);
       navigator.clipboard.writeText(leadId).then(() => {
         showToast(currentLang === "ar" ? `تم نسخ رقم الطالب: ${leadId}` : `Copied Student ID: ${leadId}`);
       }).catch(() => {});
@@ -1311,6 +1573,7 @@
 
     function openLeadProfile(leadId, e) {
       if (e) e.stopPropagation();
+      highlightRowForStudent(leadId);
       navigator.clipboard.writeText(leadId).catch(() => {});
       showToast(currentLang === "ar" ? `تم نسخ الرقم وجاري فتح البروفايل: ${leadId}` : `Copied ID, opening CRM: ${leadId}`);
       const url = `https://smartcrm.51talk.com/SmartCrm/userDetail#/info/user-detail-info/studentMag?user_id=${leadId}`;
@@ -1379,7 +1642,7 @@
     }
 
     // -------------------------------------------------------------
-    // Executive Top View & Analytical Charts
+    // Executive Top View & Analytics
     // -------------------------------------------------------------
     function renderExecutiveTopView() {
       if (!appData || appData.length === 0) return;
@@ -1431,7 +1694,7 @@
 
       renderAttendanceGridCards(classBins, totalStudents);
       renderExecutiveCharts(empStats, classBins, onTrackCount, behindCount, frozenCount);
-      renderExecutiveTable(empStats);
+      filterExecTable();
       lucide.createIcons();
     }
 
@@ -1573,7 +1836,28 @@
       }
     }
 
-    function renderExecutiveTable(empStats) {
+    function filterExecTable() {
+      const selectedEmp = document.getElementById("exec-employee-filter").value;
+      const targetDataset = selectedEmp === "ALL" ? appData : appData.filter(s => s.ss === selectedEmp);
+
+      const empStats = {};
+      targetDataset.forEach(s => {
+        if (!empStats[s.ss]) empStats[s.ss] = { total: 0, fixed: 0 };
+        const st = empStats[s.ss];
+        st.total++;
+        if (s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes") st.fixed++;
+      });
+
+      const empFilter = document.getElementById("fil-exec-emp").value.trim().toLowerCase();
+      const totalMin = parseFloat(document.getElementById("fil-exec-total-min").value);
+      const totalMax = parseFloat(document.getElementById("fil-exec-total-max").value);
+      const fixedMin = parseFloat(document.getElementById("fil-exec-fixed-min").value);
+      const fixedMax = parseFloat(document.getElementById("fil-exec-fixed-max").value);
+      const pctMin = parseFloat(document.getElementById("fil-exec-pct-min").value);
+      const pctMax = parseFloat(document.getElementById("fil-exec-pct-max").value);
+      const tgtMin = parseFloat(document.getElementById("fil-exec-tgt-min").value);
+      const tgtMax = parseFloat(document.getElementById("fil-exec-tgt-max").value);
+
       const tbody = document.getElementById("tbody-exec");
       tbody.innerHTML = "";
 
@@ -1584,6 +1868,16 @@
         const ftPct = Math.round((st.fixed / st.total) * 100);
         const target80Count = Math.round(st.total * 0.8);
         const gap = Math.max(0, target80Count - st.fixed);
+
+        if (empFilter && !emp.toLowerCase().includes(empFilter)) return;
+        if (!isNaN(totalMin) && st.total < totalMin) return;
+        if (!isNaN(totalMax) && st.total > totalMax) return;
+        if (!isNaN(fixedMin) && st.fixed < fixedMin) return;
+        if (!isNaN(fixedMax) && st.fixed > fixedMax) return;
+        if (!isNaN(pctMin) && ftPct < pctMin) return;
+        if (!isNaN(pctMax) && ftPct > pctMax) return;
+        if (!isNaN(tgtMin) && target80Count < tgtMin) return;
+        if (!isNaN(tgtMax) && target80Count > tgtMax) return;
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -1598,6 +1892,20 @@
       });
     }
 
+    function resetExecTableFilters() {
+      document.getElementById("fil-exec-emp").value = "";
+      document.getElementById("fil-exec-total-min").value = "";
+      document.getElementById("fil-exec-total-max").value = "";
+      document.getElementById("fil-exec-fixed-min").value = "";
+      document.getElementById("fil-exec-fixed-max").value = "";
+      document.getElementById("fil-exec-pct-min").value = "";
+      document.getElementById("fil-exec-pct-max").value = "";
+      document.getElementById("fil-exec-tgt-min").value = "";
+      document.getElementById("fil-exec-tgt-max").value = "";
+      filterExecTable();
+      showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
+    }
+
     function destroyChart(id) {
       if (chartInstances[id]) {
         chartInstances[id].destroy();
@@ -1606,7 +1914,7 @@
     }
 
     // -------------------------------------------------------------
-    // Subpages Rendering with Range Filters & Fixed Teacher Column
+    // Subpages Rendering with In-Header Popover Filters
     // -------------------------------------------------------------
     function renderConsumptionPage() {
       applyConsumptionFilters();
@@ -1618,14 +1926,15 @@
       tbody.innerHTML = "";
 
       const query = document.getElementById("search-cons").value.trim().toLowerCase();
-      const thisMin = parseFloat(document.getElementById("f-c-this-min").value);
-      const thisMax = parseFloat(document.getElementById("f-c-this-max").value);
-      const lastMin = parseFloat(document.getElementById("f-c-last-min").value);
-      const lastMax = parseFloat(document.getElementById("f-c-last-max").value);
-      const balMin = parseFloat(document.getElementById("f-c-bal-min").value);
-      const balMax = parseFloat(document.getElementById("f-c-bal-max").value);
-      const ftFilter = document.getElementById("f-c-ft").value;
-      const leaveFilter = document.getElementById("f-c-leave").value;
+      const paceFilter = document.getElementById("fil-c-pace").value;
+      const thisMin = parseFloat(document.getElementById("fil-c-this-min").value);
+      const thisMax = parseFloat(document.getElementById("fil-c-this-max").value);
+      const lastMin = parseFloat(document.getElementById("fil-c-last-min").value);
+      const lastMax = parseFloat(document.getElementById("fil-c-last-max").value);
+      const balMin = parseFloat(document.getElementById("fil-c-bal-min").value);
+      const balMax = parseFloat(document.getElementById("fil-c-bal-max").value);
+      const ftFilter = document.getElementById("fil-c-ft").value;
+      const leaveFilter = document.getElementById("fil-c-leave").value;
 
       let onTrack = 0, behind = 0, frozen = 0;
 
@@ -1641,8 +1950,12 @@
         else if (isOnTrack) onTrack++;
         else behind++;
 
-        // Filter conditions
         if (query && !s.studentId.toLowerCase().includes(query)) return;
+
+        if (paceFilter === "ON_TRACK" && (!isOnTrack || isFrozen)) return;
+        if (paceFilter === "BEHIND" && (isOnTrack || isFrozen)) return;
+        if (paceFilter === "FROZEN" && !isFrozen) return;
+
         if (!isNaN(thisMin) && s.classesThisMonth < thisMin) return;
         if (!isNaN(thisMax) && s.classesThisMonth > thisMax) return;
         if (!isNaN(lastMin) && s.classesLastMonth < lastMin) return;
@@ -1662,7 +1975,12 @@
         const statusText = isFrozen ? (currentLang === 'ar' ? "مجمد" : "Frozen") : (isOnTrack ? (currentLang === 'ar' ? "ملتزم" : "On Track") : (currentLang === 'ar' ? "متأخر" : "Behind"));
         const barColor = isFrozen ? "var(--warning)" : (isOnTrack ? "var(--success)" : "var(--danger)");
 
+        const isVisited = s.studentId === activeOpenedLeadId;
+
         const tr = document.createElement("tr");
+        tr.id = `row-lead-${s.studentId}`;
+        if (isVisited) tr.className = "lead-visited-active";
+
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
           <td><span class="badge ${badgeClass}">${statusText}</span></td>
@@ -1693,15 +2011,17 @@
 
     function resetConsumptionFilters() {
       document.getElementById("search-cons").value = "";
-      document.getElementById("f-c-this-min").value = "";
-      document.getElementById("f-c-this-max").value = "";
-      document.getElementById("f-c-last-min").value = "";
-      document.getElementById("f-c-last-max").value = "";
-      document.getElementById("f-c-bal-min").value = "";
-      document.getElementById("f-c-bal-max").value = "";
-      document.getElementById("f-c-ft").value = "ALL";
-      document.getElementById("f-c-leave").value = "ALL";
+      document.getElementById("fil-c-pace").value = "ALL";
+      document.getElementById("fil-c-this-min").value = "";
+      document.getElementById("fil-c-this-max").value = "";
+      document.getElementById("fil-c-last-min").value = "";
+      document.getElementById("fil-c-last-max").value = "";
+      document.getElementById("fil-c-bal-min").value = "";
+      document.getElementById("fil-c-bal-max").value = "";
+      document.getElementById("fil-c-ft").value = "ALL";
+      document.getElementById("fil-c-leave").value = "ALL";
       applyConsumptionFilters();
+      showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
 
     function renderFixedTeacherPage() {
@@ -1714,10 +2034,13 @@
       tbody.innerHTML = "";
 
       const query = document.getElementById("search-fixed").value.trim().toLowerCase();
-      const lastMin = parseFloat(document.getElementById("f-f-last-min").value);
-      const lastMax = parseFloat(document.getElementById("f-f-last-max").value);
-      const statusFilter = document.getElementById("f-f-status").value;
-      const refusedFilter = document.getElementById("f-f-refused").value;
+      const statusFilter = document.getElementById("fil-f-status").value;
+      const countMin = parseFloat(document.getElementById("fil-f-count-min").value);
+      const countMax = parseFloat(document.getElementById("fil-f-count-max").value);
+      const lastMin = parseFloat(document.getElementById("fil-f-last-min").value);
+      const lastMax = parseFloat(document.getElementById("fil-f-last-max").value);
+      const stageFilter = document.getElementById("fil-f-stage").value.trim().toLowerCase();
+      const refusedFilter = document.getElementById("fil-f-refused").value;
 
       let noFt = 0, hasFt = 0, refusedCount = 0;
 
@@ -1727,16 +2050,26 @@
         if (s.refusedToFix) refusedCount++;
 
         if (query && !s.studentId.toLowerCase().includes(query)) return;
-        if (!isNaN(lastMin) && s.classesLastMonth < lastMin) return;
-        if (!isNaN(lastMax) && s.classesLastMonth > lastMax) return;
 
         if (statusFilter === "YES" && !hasFixed) return;
         if (statusFilter === "NO" && hasFixed) return;
 
+        if (!isNaN(countMin) && s.fixedTeachersCount < countMin) return;
+        if (!isNaN(countMax) && s.fixedTeachersCount > countMax) return;
+        if (!isNaN(lastMin) && s.classesLastMonth < lastMin) return;
+        if (!isNaN(lastMax) && s.classesLastMonth > lastMax) return;
+
+        if (stageFilter && !s.stage.toLowerCase().includes(stageFilter)) return;
+
         if (refusedFilter === "REFUSED" && !s.refusedToFix) return;
         if (refusedFilter === "NOT_REFUSED" && s.refusedToFix) return;
 
+        const isVisited = s.studentId === activeOpenedLeadId;
+
         const tr = document.createElement("tr");
+        tr.id = `row-lead-${s.studentId}`;
+        if (isVisited) tr.className = "lead-visited-active";
+
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
           <td><span class="badge ${hasFixed ? 'badge-on-track' : 'badge-behind'}">${s.fixedTeacher}</span></td>
@@ -1759,11 +2092,15 @@
 
     function resetFixedTeacherFilters() {
       document.getElementById("search-fixed").value = "";
-      document.getElementById("f-f-last-min").value = "";
-      document.getElementById("f-f-last-max").value = "";
-      document.getElementById("f-f-status").value = "ALL";
-      document.getElementById("f-f-refused").value = "ALL";
+      document.getElementById("fil-f-status").value = "ALL";
+      document.getElementById("fil-f-count-min").value = "";
+      document.getElementById("fil-f-count-max").value = "";
+      document.getElementById("fil-f-last-min").value = "";
+      document.getElementById("fil-f-last-max").value = "";
+      document.getElementById("fil-f-stage").value = "";
+      document.getElementById("fil-f-refused").value = "ALL";
       applyFixedTeacherFilters();
+      showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
 
     function renderEnglishClubPage() {
@@ -1776,7 +2113,10 @@
       tbody.innerHTML = "";
 
       const query = document.getElementById("search-ec").value.trim().toLowerCase();
-      const attFilter = document.getElementById("f-e-att").value;
+      const orderFilter = document.getElementById("fil-e-order").value.trim().toLowerCase();
+      const taskFilter = document.getElementById("fil-e-task").value.trim().toLowerCase();
+      const dueFilter = document.getElementById("fil-e-due").value.trim().toLowerCase();
+      const attFilter = document.getElementById("fil-e-att").value;
 
       const now = new Date();
       const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -1797,10 +2137,18 @@
           if (s.attendedEC) attendedCount++;
 
           if (query && !s.studentId.toLowerCase().includes(query)) return;
+          if (orderFilter && !s.firstOrderDate.toLowerCase().includes(orderFilter)) return;
+          if (taskFilter && !s.ecSop.toLowerCase().includes(taskFilter)) return;
+          if (dueFilter && !s.ecSopDue.toLowerCase().includes(dueFilter)) return;
           if (attFilter === "ATTENDED" && !s.attendedEC) return;
           if (attFilter === "NOT_ATTENDED" && s.attendedEC) return;
 
+          const isVisited = s.studentId === activeOpenedLeadId;
+
           const tr = document.createElement("tr");
+          tr.id = `row-lead-${s.studentId}`;
+          if (isVisited) tr.className = "lead-visited-active";
+
           tr.innerHTML = `
             <td>${renderLeadIdCell(s.studentId)}</td>
             <td>${s.firstOrderDate}</td>
@@ -1822,16 +2170,12 @@
 
     function resetEnglishClubFilters() {
       document.getElementById("search-ec").value = "";
-      document.getElementById("f-e-att").value = "ALL";
+      document.getElementById("fil-e-order").value = "";
+      document.getElementById("fil-e-task").value = "";
+      document.getElementById("fil-e-due").value = "";
+      document.getElementById("fil-e-att").value = "ALL";
       applyEnglishClubFilters();
-    }
-
-    function filterTable(tbodyId, query) {
-      const term = query.toLowerCase().trim();
-      const rows = document.getElementById(tbodyId).getElementsByTagName("tr");
-      for (let r of rows) {
-        r.style.display = r.innerText.toLowerCase().includes(term) ? "" : "none";
-      }
+      showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
 
     function sortTable(tableId, colIdx) {
@@ -1857,10 +2201,21 @@
     function exportTableToCSV(tableId, filename) {
       const table = document.getElementById(tableId);
       let csv = [];
-      for (let row of table.rows) {
-        let cols = Array.from(row.cells).map(c => `"${c.innerText.replace(/"/g, '""').trim()}"`);
+      
+      const headerRow = table.querySelector("thead tr:first-child");
+      if (headerRow) {
+        let cols = Array.from(headerRow.cells).map(c => `"${c.innerText.replace(/"/g, '""').trim()}"`);
         csv.push(cols.join(","));
       }
+
+      const rows = table.querySelectorAll("tbody tr");
+      for (let row of rows) {
+        if (row.style.display !== "none") {
+          let cols = Array.from(row.cells).map(c => `"${c.innerText.replace(/"/g, '""').trim()}"`);
+          csv.push(cols.join(","));
+        }
+      }
+
       const blob = new Blob(["\uFEFF" + csv.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1885,6 +2240,11 @@
       document.getElementById("txt-exec-btn-header").innerText = t.execBtnHeader;
       document.getElementById("lbl-refresh").innerText = t.refreshBtn;
       document.getElementById("lbl-upload").innerText = t.uploadAdmin;
+      document.getElementById("lbl-reset-filters").innerText = t.resetFilters;
+      document.getElementById("lbl-reset-filters-c").innerText = t.resetFilters;
+      document.getElementById("lbl-reset-filters-f").innerText = t.resetFilters;
+      document.getElementById("lbl-reset-filters-e").innerText = t.resetFilters;
+
       document.getElementById("txt-workspace-title").innerText = t.workspaceTitle;
       document.getElementById("txt-workspace-desc").innerText = t.workspaceDesc;
 
