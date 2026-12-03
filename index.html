@@ -9,7 +9,7 @@
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Chart.js & Plugins -->
@@ -26,7 +26,6 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       
-      /* Brand-inspired vibrant primary & energy accents */
       --brand-blue: #0284c7;
       --brand-blue-hover: #0369a1;
       --brand-yellow: #f59e0b;
@@ -77,7 +76,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.15s, border-color 0.15s; }
     body { font-family: var(--font); background-color: var(--bg); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
 
-    /* Modern Executive Header */
     header {
       background: var(--surface);
       border-bottom: 2px solid var(--card-border);
@@ -99,7 +97,6 @@
       color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
     }
 
-    /* Executive Top Bar Action */
     .btn-exec-header {
       background: var(--brand-yellow-light);
       color: var(--brand-yellow);
@@ -172,7 +169,6 @@
     }
     .select-ss:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
 
-    /* Operations Cards Grid */
     .ops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; text-align: start; }
     .op-card {
       background: var(--surface);
@@ -204,7 +200,7 @@
       font-weight: 800;
     }
 
-    /* Subpage Standard Layout */
+    /* Subpage Header */
     .subpage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem; }
     .subpage-title { display: flex; align-items: center; gap: 0.75rem; }
     .btn-back {
@@ -222,7 +218,7 @@
     }
     .btn-back:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* Filter Bar inside Executive */
+    /* Executive Sections */
     .exec-filter-bar {
       background: var(--surface);
       border: 1.5px solid var(--card-border);
@@ -247,9 +243,7 @@
       cursor: pointer;
       min-width: 250px;
     }
-    .exec-filter-select:focus { border-color: var(--primary); }
 
-    /* Sections within Executive */
     .exec-section-box {
       background: var(--surface);
       border: 1.5px solid var(--table-border);
@@ -258,14 +252,9 @@
       margin-bottom: 1.5rem;
       box-shadow: var(--shadow);
     }
-    .exec-section-title {
-      font-size: 1.15rem; font-weight: 900;
-      display: flex; align-items: center; gap: 0.6rem;
-      margin-bottom: 0.4rem;
-    }
+    .exec-section-title { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
     .exec-section-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; }
 
-    /* Visual Data Breakdown */
     .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .kpi-card {
       background: var(--card-bg);
@@ -282,7 +271,6 @@
     .kpi-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 800; }
     .kpi-value { font-size: 1.85rem; font-weight: 900; color: var(--primary); }
 
-    /* Charts Layout */
     .charts-duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
     @media (max-width: 880px) { .charts-duo-grid { grid-template-columns: 1fr; } }
     .chart-box-card {
@@ -296,7 +284,6 @@
     }
     .chart-container-rel { position: relative; height: 260px; width: 100%; }
 
-    /* Attendance stat grid */
     .attendance-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -312,6 +299,118 @@
     }
     .att-num { font-size: 1.5rem; font-weight: 900; }
     .att-lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-top: 0.2rem; }
+
+    /* Redesigned Search & Range Filters Toolbar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.2rem;
+      margin-bottom: 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .search-box-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 360px;
+      min-width: 240px;
+    }
+    .search-box-wrapper input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .search-box-wrapper input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .search-box-wrapper .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Range Filter Strip */
+    .range-filter-strip {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .filter-item label {
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .input-range {
+      width: 65px;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 0.35rem 0.5rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    .input-range:focus {
+      border-color: var(--primary);
+    }
+    .filter-select-mini {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+    .btn-reset-filters {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      margin-inline-start: auto;
+    }
+    .btn-reset-filters:hover {
+      background: rgba(239, 68, 68, 0.1);
+    }
 
     /* Tables */
     .table-container {
@@ -609,13 +708,60 @@
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-frozen">حسابات مجمدة</span><span class="kpi-value" style="color:var(--warning)" id="kpi-cons-frozen">0</span></div>
       </div>
 
+      <!-- Controls & Polished Search Bar -->
       <div class="controls-bar">
-        <div class="search-box">
-          <i data-lucide="search" size="16"></i>
+        <div class="search-box-wrapper">
+          <i data-lucide="search" size="18" class="search-icon"></i>
           <input type="text" id="search-cons" placeholder="بحث بـ Student ID...">
         </div>
         <button class="btn-tool" onclick="exportTableToCSV('consumption-table', 'Class_Consumption')">
           <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
+        </button>
+      </div>
+
+      <!-- Advanced Range Filter Strip for Consumption -->
+      <div class="range-filter-strip">
+        <div class="filter-item">
+          <label>الشهر الحالي:</label>
+          <input type="number" id="f-c-this-min" class="input-range" placeholder="من" min="0" oninput="applyConsumptionFilters()">
+          <span>-</span>
+          <input type="number" id="f-c-this-max" class="input-range" placeholder="إلى" min="0" oninput="applyConsumptionFilters()">
+        </div>
+
+        <div class="filter-item">
+          <label>الشهر الماضي:</label>
+          <input type="number" id="f-c-last-min" class="input-range" placeholder="من" min="0" oninput="applyConsumptionFilters()">
+          <span>-</span>
+          <input type="number" id="f-c-last-max" class="input-range" placeholder="إلى" min="0" oninput="applyConsumptionFilters()">
+        </div>
+
+        <div class="filter-item">
+          <label>الرصيد:</label>
+          <input type="number" id="f-c-bal-min" class="input-range" placeholder="من" min="0" oninput="applyConsumptionFilters()">
+          <span>-</span>
+          <input type="number" id="f-c-bal-max" class="input-range" placeholder="إلى" min="0" oninput="applyConsumptionFilters()">
+        </div>
+
+        <div class="filter-item">
+          <label>جدول ثابت:</label>
+          <select id="f-c-ft" class="filter-select-mini" onchange="applyConsumptionFilters()">
+            <option value="ALL">الكل</option>
+            <option value="YES">نعم (Yes)</option>
+            <option value="NO">لا (No)</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label>التجميد:</label>
+          <select id="f-c-leave" class="filter-select-mini" onchange="applyConsumptionFilters()">
+            <option value="ALL">الكل</option>
+            <option value="FROZEN">مجمد</option>
+            <option value="ACTIVE">نشط</option>
+          </select>
+        </div>
+
+        <button class="btn-reset-filters" onclick="resetConsumptionFilters()">
+          <i data-lucide="rotate-ccw" size="14"></i> إعادة ضبط الفلاتر
         </button>
       </div>
 
@@ -628,7 +774,8 @@
               <th onclick="sortTable('consumption-table', 2)" id="th-c-this">تقدم الشهر ⇕</th>
               <th onclick="sortTable('consumption-table', 3)" id="th-c-last">الشهر السابق ⇕</th>
               <th onclick="sortTable('consumption-table', 4)" id="th-c-bal">الرصيد المتبقي ⇕</th>
-              <th onclick="sortTable('consumption-table', 5)" id="th-c-leave">التجميد (Leave) ⇕</th>
+              <th onclick="sortTable('consumption-table', 5)">جدول ثابت (Fixed Teacher) ⇕</th>
+              <th onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد (Leave) ⇕</th>
             </tr>
           </thead>
           <tbody id="tbody-consumption"></tbody>
@@ -652,12 +799,44 @@
       </div>
 
       <div class="controls-bar">
-        <div class="search-box">
-          <i data-lucide="search" size="16"></i>
+        <div class="search-box-wrapper">
+          <i data-lucide="search" size="18" class="search-icon"></i>
           <input type="text" id="search-fixed" placeholder="بحث بـ Student ID...">
         </div>
         <button class="btn-tool" onclick="exportTableToCSV('fixed-table', 'Fixed_Teacher')">
           <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
+        </button>
+      </div>
+
+      <!-- Range Filter Strip for Fixed Teacher -->
+      <div class="range-filter-strip">
+        <div class="filter-item">
+          <label>حضور الشهر الماضي:</label>
+          <input type="number" id="f-f-last-min" class="input-range" placeholder="من" min="0" oninput="applyFixedTeacherFilters()">
+          <span>-</span>
+          <input type="number" id="f-f-last-max" class="input-range" placeholder="إلى" min="0" oninput="applyFixedTeacherFilters()">
+        </div>
+
+        <div class="filter-item">
+          <label>المعلم الثابت:</label>
+          <select id="f-f-status" class="filter-select-mini" onchange="applyFixedTeacherFilters()">
+            <option value="ALL">الكل</option>
+            <option value="YES">مثبت (Yes)</option>
+            <option value="NO">غير مثبت (No)</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label>حالة الرفض:</label>
+          <select id="f-f-refused" class="filter-select-mini" onchange="applyFixedTeacherFilters()">
+            <option value="ALL">الكل</option>
+            <option value="REFUSED">رافض للتثبيت</option>
+            <option value="NOT_REFUSED">غير رافض</option>
+          </select>
+        </div>
+
+        <button class="btn-reset-filters" onclick="resetFixedTeacherFilters()">
+          <i data-lucide="rotate-ccw" size="14"></i> إعادة ضبط الفلاتر
         </button>
       </div>
 
@@ -693,12 +872,28 @@
       </div>
 
       <div class="controls-bar">
-        <div class="search-box">
-          <i data-lucide="search" size="16"></i>
+        <div class="search-box-wrapper">
+          <i data-lucide="search" size="18" class="search-icon"></i>
           <input type="text" id="search-ec" placeholder="بحث بـ Student ID...">
         </div>
         <button class="btn-tool" onclick="exportTableToCSV('ec-table', 'English_Club')">
           <i data-lucide="download" size="16"></i> <span class="txt-export">تصدير CSV</span>
+        </button>
+      </div>
+
+      <!-- Filter for English Club -->
+      <div class="range-filter-strip">
+        <div class="filter-item">
+          <label>حالة حضور الشهر:</label>
+          <select id="f-e-att" class="filter-select-mini" onchange="applyEnglishClubFilters()">
+            <option value="ALL">الكل</option>
+            <option value="ATTENDED">حضروا هذا الشهر</option>
+            <option value="NOT_ATTENDED">لم يحضروا بعد</option>
+          </select>
+        </div>
+
+        <button class="btn-reset-filters" onclick="resetEnglishClubFilters()">
+          <i data-lucide="rotate-ccw" size="14"></i> إعادة ضبط الفلاتر
         </button>
       </div>
 
@@ -749,7 +944,6 @@
   </div>
 
   <script>
-    // Global Plugin Registration
     try {
       if (typeof ChartDataLabels !== 'undefined') Chart.register(ChartDataLabels);
     } catch(e) {}
@@ -890,12 +1084,11 @@
 
       document.getElementById("excel-file-input").addEventListener("change", handleExcelUpload);
 
-      document.getElementById("search-cons").addEventListener("input", (e) => filterTable("tbody-consumption", e.target.value));
-      document.getElementById("search-fixed").addEventListener("input", (e) => filterTable("tbody-fixed", e.target.value));
-      document.getElementById("search-ec").addEventListener("input", (e) => filterTable("tbody-ec", e.target.value));
+      document.getElementById("search-cons").addEventListener("input", applyConsumptionFilters);
+      document.getElementById("search-fixed").addEventListener("input", applyFixedTeacherFilters);
+      document.getElementById("search-ec").addEventListener("input", applyEnglishClubFilters);
     }
 
-    // Live Sync Function without page reload
     async function fetchSheetCentralData(isManual = false) {
       const syncIcon = document.getElementById("icon-sync");
       if (syncIcon) syncIcon.style.animation = "spin 1s linear infinite";
@@ -986,7 +1179,6 @@
       }
     }
 
-    // Chunked Excel Cloud Upload
     function handleExcelUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1071,7 +1263,6 @@
             localStorage.setItem("cached_employees", JSON.stringify(emps));
             populateEmployeeDropdown(emps);
 
-            // Chunked Cloud Sync
             showLoader(true, currentLang === "ar" ? "جاري الحفظ في Google Sheets ليظهر للجميع..." : "Saving to Google Sheet for team access...");
 
             const chunkSize = 500;
@@ -1188,7 +1379,7 @@
     }
 
     // -------------------------------------------------------------
-    // Comprehensive Executive Top-View with Filter & Charts
+    // Executive Top View & Analytical Charts
     // -------------------------------------------------------------
     function renderExecutiveTopView() {
       if (!appData || appData.length === 0) return;
@@ -1238,13 +1429,8 @@
       document.getElementById("exec-kpi-gap").innerText = `${teamGap} ${currentLang === 'ar' ? 'طالب' : 'students'}`;
       document.getElementById("exec-kpi-ec").innerText = ecEligible.toLocaleString();
 
-      // Attendance Counter Grid Cards
       renderAttendanceGridCards(classBins, totalStudents);
-
-      // Render Charts
       renderExecutiveCharts(empStats, classBins, onTrackCount, behindCount, frozenCount);
-
-      // Render Table
       renderExecutiveTable(empStats);
       lucide.createIcons();
     }
@@ -1279,7 +1465,7 @@
       const textColor = isDark ? "#f8fafc" : "#0f172a";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
 
-      // Chart 1: Fixed Teacher Rates
+      // Chart 1: Fixed Teacher Bar
       const empKeys = Object.keys(empStats).sort((a,b) => (empStats[b].fixed / empStats[b].total) - (empStats[a].fixed / empStats[a].total));
       const ftPercentages = empKeys.map(k => Math.round((empStats[k].fixed / empStats[k].total) * 100));
 
@@ -1420,12 +1606,26 @@
     }
 
     // -------------------------------------------------------------
-    // Subpages Rendering
+    // Subpages Rendering with Range Filters & Fixed Teacher Column
     // -------------------------------------------------------------
     function renderConsumptionPage() {
+      applyConsumptionFilters();
+    }
+
+    function applyConsumptionFilters() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-consumption");
       tbody.innerHTML = "";
+
+      const query = document.getElementById("search-cons").value.trim().toLowerCase();
+      const thisMin = parseFloat(document.getElementById("f-c-this-min").value);
+      const thisMax = parseFloat(document.getElementById("f-c-this-max").value);
+      const lastMin = parseFloat(document.getElementById("f-c-last-min").value);
+      const lastMax = parseFloat(document.getElementById("f-c-last-max").value);
+      const balMin = parseFloat(document.getElementById("f-c-bal-min").value);
+      const balMax = parseFloat(document.getElementById("f-c-bal-max").value);
+      const ftFilter = document.getElementById("f-c-ft").value;
+      const leaveFilter = document.getElementById("f-c-leave").value;
 
       let onTrack = 0, behind = 0, frozen = 0;
 
@@ -1440,6 +1640,22 @@
         if (isFrozen) frozen++;
         else if (isOnTrack) onTrack++;
         else behind++;
+
+        // Filter conditions
+        if (query && !s.studentId.toLowerCase().includes(query)) return;
+        if (!isNaN(thisMin) && s.classesThisMonth < thisMin) return;
+        if (!isNaN(thisMax) && s.classesThisMonth > thisMax) return;
+        if (!isNaN(lastMin) && s.classesLastMonth < lastMin) return;
+        if (!isNaN(lastMax) && s.classesLastMonth > lastMax) return;
+        if (!isNaN(balMin) && s.balance < balMin) return;
+        if (!isNaN(balMax) && s.balance > balMax) return;
+
+        const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+        if (ftFilter === "YES" && !hasFixed) return;
+        if (ftFilter === "NO" && hasFixed) return;
+
+        if (leaveFilter === "FROZEN" && !isFrozen) return;
+        if (leaveFilter === "ACTIVE" && isFrozen) return;
 
         const pct = Math.min(100, Math.round((s.classesThisMonth / 12) * 100));
         const badgeClass = isFrozen ? "badge-frozen" : (isOnTrack ? "badge-on-track" : "badge-behind");
@@ -1458,6 +1674,11 @@
           </td>
           <td><strong>${s.classesLastMonth}</strong></td>
           <td>${s.balance}</td>
+          <td>
+            <span class="badge ${hasFixed ? 'badge-on-track' : 'badge-behind'}">
+              ${hasFixed ? (currentLang === 'ar' ? 'نعم (' + s.fixedTeachersCount + ')' : 'Yes (' + s.fixedTeachersCount + ')') : (currentLang === 'ar' ? 'لا' : 'No')}
+            </span>
+          </td>
           <td>${isFrozen ? '<span class="badge badge-frozen">Frozen</span>' : 'No'}</td>
         `;
         tbody.appendChild(tr);
@@ -1470,10 +1691,33 @@
       lucide.createIcons();
     }
 
+    function resetConsumptionFilters() {
+      document.getElementById("search-cons").value = "";
+      document.getElementById("f-c-this-min").value = "";
+      document.getElementById("f-c-this-max").value = "";
+      document.getElementById("f-c-last-min").value = "";
+      document.getElementById("f-c-last-max").value = "";
+      document.getElementById("f-c-bal-min").value = "";
+      document.getElementById("f-c-bal-max").value = "";
+      document.getElementById("f-c-ft").value = "ALL";
+      document.getElementById("f-c-leave").value = "ALL";
+      applyConsumptionFilters();
+    }
+
     function renderFixedTeacherPage() {
+      applyFixedTeacherFilters();
+    }
+
+    function applyFixedTeacherFilters() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-fixed");
       tbody.innerHTML = "";
+
+      const query = document.getElementById("search-fixed").value.trim().toLowerCase();
+      const lastMin = parseFloat(document.getElementById("f-f-last-min").value);
+      const lastMax = parseFloat(document.getElementById("f-f-last-max").value);
+      const statusFilter = document.getElementById("f-f-status").value;
+      const refusedFilter = document.getElementById("f-f-refused").value;
 
       let noFt = 0, hasFt = 0, refusedCount = 0;
 
@@ -1481,6 +1725,16 @@
         const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
         if (hasFixed) hasFt++; else noFt++;
         if (s.refusedToFix) refusedCount++;
+
+        if (query && !s.studentId.toLowerCase().includes(query)) return;
+        if (!isNaN(lastMin) && s.classesLastMonth < lastMin) return;
+        if (!isNaN(lastMax) && s.classesLastMonth > lastMax) return;
+
+        if (statusFilter === "YES" && !hasFixed) return;
+        if (statusFilter === "NO" && hasFixed) return;
+
+        if (refusedFilter === "REFUSED" && !s.refusedToFix) return;
+        if (refusedFilter === "NOT_REFUSED" && s.refusedToFix) return;
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -1503,10 +1757,26 @@
       lucide.createIcons();
     }
 
+    function resetFixedTeacherFilters() {
+      document.getElementById("search-fixed").value = "";
+      document.getElementById("f-f-last-min").value = "";
+      document.getElementById("f-f-last-max").value = "";
+      document.getElementById("f-f-status").value = "ALL";
+      document.getElementById("f-f-refused").value = "ALL";
+      applyFixedTeacherFilters();
+    }
+
     function renderEnglishClubPage() {
+      applyEnglishClubFilters();
+    }
+
+    function applyEnglishClubFilters() {
       const students = getFilteredData();
       const tbody = document.getElementById("tbody-ec");
       tbody.innerHTML = "";
+
+      const query = document.getElementById("search-ec").value.trim().toLowerCase();
+      const attFilter = document.getElementById("f-e-att").value;
 
       const now = new Date();
       const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -1526,6 +1796,10 @@
           eligibleCount++;
           if (s.attendedEC) attendedCount++;
 
+          if (query && !s.studentId.toLowerCase().includes(query)) return;
+          if (attFilter === "ATTENDED" && !s.attendedEC) return;
+          if (attFilter === "NOT_ATTENDED" && s.attendedEC) return;
+
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${renderLeadIdCell(s.studentId)}</td>
@@ -1544,6 +1818,12 @@
       document.getElementById("kpi-ec-eligible").innerText = eligibleCount;
       document.getElementById("kpi-ec-attended").innerText = attendedCount;
       lucide.createIcons();
+    }
+
+    function resetEnglishClubFilters() {
+      document.getElementById("search-ec").value = "";
+      document.getElementById("f-e-att").value = "ALL";
+      applyEnglishClubFilters();
     }
 
     function filterTable(tbodyId, query) {
@@ -1601,7 +1881,6 @@
       const t = translations[lang];
       document.getElementById("lbl-lang").innerText = lang === "ar" ? "EN" : "عربي";
 
-      // Apply dynamic dictionary
       document.getElementById("txt-app-title").innerText = t.appTitle;
       document.getElementById("txt-exec-btn-header").innerText = t.execBtnHeader;
       document.getElementById("lbl-refresh").innerText = t.refreshBtn;
