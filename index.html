@@ -142,10 +142,7 @@
     }
     .btn-tool:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* Animated class added ONLY during active syncing */
-    .rotating-sync {
-      animation: spin-once 0.8s linear infinite;
-    }
+    .rotating-sync { animation: spin-once 0.8s linear infinite; }
     @keyframes spin-once { to { transform: rotate(360deg); } }
 
     .container { max-width: 1300px; margin: 1.75rem auto; padding: 0 1rem; }
@@ -312,7 +309,7 @@
     .att-num { font-size: 1.5rem; font-weight: 900; }
     .att-lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-top: 0.2rem; }
 
-    /* Redesigned Search & Top Controls */
+    /* Search & Top Controls */
     .controls-bar {
       display: flex;
       justify-content: space-between;
@@ -356,7 +353,6 @@
       pointer-events: none;
     }
 
-    /* Actions cluster next to search */
     .controls-actions-cluster {
       display: flex;
       align-items: center;
@@ -386,13 +382,16 @@
       background: var(--surface);
       border: 1.5px solid var(--table-border);
       border-radius: var(--radius);
-      overflow-x: auto;
       box-shadow: var(--shadow);
+      /* overflow visible so popovers are never clipped */
+      overflow-x: auto;
+      overflow-y: visible;
+      position: relative;
     }
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
     th {
       background: var(--table-header);
-      padding: 0.95rem 0.85rem;
+      padding: 0.85rem 0.75rem;
       color: var(--text-main);
       font-weight: 800;
       user-select: none;
@@ -409,7 +408,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
     .th-sort-title {
       cursor: pointer;
@@ -419,19 +418,20 @@
     }
     .th-sort-title:hover { color: var(--primary); }
 
-    /* Tiny In-Header Filter Trigger Button */
+    /* Tiny Elegant In-Header Filter Trigger Button */
     .btn-th-filter {
       background: var(--card-bg);
       color: var(--text-muted);
       border: 1px solid var(--card-border);
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: all 0.15s ease;
+      padding: 0;
     }
     .btn-th-filter:hover, .btn-th-filter.active-filter {
       background: var(--primary);
@@ -439,21 +439,23 @@
       border-color: var(--primary);
     }
 
-    /* Column Filter Popover */
+    /* Column Filter Popover Window */
     .filter-popover {
       position: absolute;
       top: 100%;
-      margin-top: 6px;
+      right: 50%;
+      transform: translateX(50%);
+      margin-top: 8px;
       background: var(--surface);
-      border: 1.5px solid var(--card-border);
+      border: 1.5px solid var(--primary);
       border-radius: 10px;
       padding: 0.85rem;
-      box-shadow: var(--shadow);
-      z-index: 80;
-      min-width: 190px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      min-width: 200px;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.5rem;
       text-align: start;
     }
     .filter-popover label {
@@ -474,11 +476,12 @@
       padding: 0.35rem 0.5rem;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       text-align: center;
       outline: none;
     }
+    .popover-input:focus { border-color: var(--primary); }
     .popover-select {
       width: 100%;
       background: var(--card-bg);
@@ -487,7 +490,7 @@
       padding: 0.4rem 0.5rem;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       outline: none;
       cursor: pointer;
@@ -611,7 +614,7 @@
     </button>
     
     <div class="nav-controls">
-      <!-- Sync / Refresh (Spins only during active update) -->
+      <!-- Sync / Refresh -->
       <button class="btn-tool" title="تحديث مباشر للبيانات" onclick="fetchSheetCentralData(true)">
         <i data-lucide="refresh-cw" size="16" id="icon-sync"></i>
         <span id="lbl-refresh">تحديث</span>
@@ -749,7 +752,7 @@
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 0)" id="th-emp">الموظف (SS) ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-emp')"><i data-lucide="filter" size="13"></i></button>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-emp')"><i data-lucide="filter" size="11"></i></button>
                     <div id="pop-exec-emp" class="filter-popover hidden" onclick="event.stopPropagation()">
                       <label>بحث باسم الموظف:</label>
                       <input type="text" id="fil-exec-emp" class="popover-input" placeholder="اسم الحساب..." oninput="filterExecTable()">
@@ -759,7 +762,7 @@
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 1)" id="th-total">إجمالي الطلاب ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-total')"><i data-lucide="filter" size="13"></i></button>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-total')"><i data-lucide="filter" size="11"></i></button>
                     <div id="pop-exec-total" class="filter-popover hidden" onclick="event.stopPropagation()">
                       <label>من - إلى (عدد الطلاب):</label>
                       <div class="popover-duo">
@@ -772,7 +775,7 @@
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 2)" id="th-fixed">معلم ثابت حالياً ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-fixed')"><i data-lucide="filter" size="13"></i></button>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-fixed')"><i data-lucide="filter" size="11"></i></button>
                     <div id="pop-exec-fixed" class="filter-popover hidden" onclick="event.stopPropagation()">
                       <label>من - إلى (معلم ثابت):</label>
                       <div class="popover-duo">
@@ -785,7 +788,7 @@
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 3)" id="th-pct">النسبة الحالية ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-pct')"><i data-lucide="filter" size="13"></i></button>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-pct')"><i data-lucide="filter" size="11"></i></button>
                     <div id="pop-exec-pct" class="filter-popover hidden" onclick="event.stopPropagation()">
                       <label>من - إلى (النسبة %):</label>
                       <div class="popover-duo">
@@ -798,7 +801,7 @@
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 4)" id="th-target">المطلوب (80%) ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-tgt')"><i data-lucide="filter" size="13"></i></button>
+                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-tgt')"><i data-lucide="filter" size="11"></i></button>
                     <div id="pop-exec-tgt" class="filter-popover hidden" onclick="event.stopPropagation()">
                       <label>من - إلى (المطلوب):</label>
                       <div class="popover-duo">
@@ -854,15 +857,11 @@
         <table id="consumption-table">
           <thead>
             <tr>
-              <th>
-                <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('consumption-table', 0)">Student ID ⇕</span>
-                </div>
-              </th>
+              <th><span class="th-sort-title" onclick="sortTable('consumption-table', 0)">Student ID ⇕</span></th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 1)" id="th-c-pace">حالة الوتيرة ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-pace')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-pace')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-c-pace" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>فلترة الوتيرة:</label>
                     <select id="fil-c-pace" class="popover-select" onchange="applyConsumptionFilters()">
@@ -877,7 +876,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 2)" id="th-c-this">تقدم الشهر ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-this')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-this')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-c-this" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>من - إلى (حصص الشهر):</label>
                     <div class="popover-duo">
@@ -890,7 +889,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 3)" id="th-c-last">الشهر السابق ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-last')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-last')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-c-last" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>من - إلى (الشهر السابق):</label>
                     <div class="popover-duo">
@@ -903,7 +902,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 4)" id="th-c-bal">الرصيد المتبقي ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-bal')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-bal')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-c-bal" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>من - إلى (الرصيد):</label>
                     <div class="popover-duo">
@@ -916,7 +915,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 5)">جدول ثابت (Fixed Teacher) ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-ft')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-ft')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-c-ft" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>حالة التثبيت:</label>
                     <select id="fil-c-ft" class="popover-select" onchange="applyConsumptionFilters()">
@@ -930,7 +929,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد (Leave) ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-leave')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-leave')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-c-leave" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>حالة التجميد:</label>
                     <select id="fil-c-leave" class="popover-select" onchange="applyConsumptionFilters()">
@@ -986,7 +985,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 1)" id="th-f-status">المعلم الثابت ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-status')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-status')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-f-status" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>حالة التثبيت:</label>
                     <select id="fil-f-status" class="popover-select" onchange="applyFixedTeacherFilters()">
@@ -1000,7 +999,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 2)" id="th-f-count">عدد المعلمين المثبتين ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-count')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-count')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-f-count" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>من - إلى (عدد المعلمين):</label>
                     <div class="popover-duo">
@@ -1013,7 +1012,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 3)" id="th-f-last">حضور الشهر الماضي ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-last')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-last')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-f-last" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>من - إلى (الشهر السابق):</label>
                     <div class="popover-duo">
@@ -1026,7 +1025,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 4)" id="th-f-stage">المرحلة (Stage) ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-stage')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-stage')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-f-stage" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>بحث بالمرحلة:</label>
                     <input type="text" id="fil-f-stage" class="popover-input" placeholder="Stage..." oninput="applyFixedTeacherFilters()">
@@ -1036,7 +1035,7 @@
               <th>
                 <div class="th-content">
                   <span id="th-f-refused">رفض التثبيت (Refused)</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-refused')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-refused')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-f-refused" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>حالة الرفض:</label>
                     <select id="fil-f-refused" class="popover-select" onchange="applyFixedTeacherFilters()">
@@ -1091,7 +1090,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('ec-table', 1)" id="th-e-order">تاريخ أول شراء ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-order')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-order')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-e-order" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>بحث بالتاريخ:</label>
                     <input type="text" id="fil-e-order" class="popover-input" placeholder="YYYY-MM..." oninput="applyEnglishClubFilters()">
@@ -1101,7 +1100,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('ec-table', 2)" id="th-e-task">EC SOP Task ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-task')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-task')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-e-task" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>بحث بالمهمة:</label>
                     <input type="text" id="fil-e-task" class="popover-input" placeholder="EC Task..." oninput="applyEnglishClubFilters()">
@@ -1111,7 +1110,7 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('ec-table', 3)" id="th-e-due">EC SOP Due ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-due')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-due')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-e-due" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>بحث بالموعد:</label>
                     <input type="text" id="fil-e-due" class="popover-input" placeholder="Due..." oninput="applyEnglishClubFilters()">
@@ -1121,7 +1120,7 @@
               <th>
                 <div class="th-content">
                   <span id="th-e-attended">حضر هذا الشهر (Attended)</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-att')"><i data-lucide="filter" size="13"></i></button>
+                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-att')"><i data-lucide="filter" size="11"></i></button>
                   <div id="pop-e-att" class="filter-popover hidden" onclick="event.stopPropagation()">
                     <label>حالة الحضور:</label>
                     <select id="fil-e-att" class="popover-select" onchange="applyEnglishClubFilters()">
@@ -1324,7 +1323,7 @@
       document.getElementById("search-ec").addEventListener("input", applyEnglishClubFilters);
     }
 
-    // Popover Toggler
+    // Popover Toggler with event isolation
     function togglePopover(event, popoverId) {
       event.stopPropagation();
       const popover = document.getElementById(popoverId);
@@ -1728,7 +1727,6 @@
       const textColor = isDark ? "#f8fafc" : "#0f172a";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
 
-      // Chart 1: Fixed Teacher Bar
       const empKeys = Object.keys(empStats).sort((a,b) => (empStats[b].fixed / empStats[b].total) - (empStats[a].fixed / empStats[a].total));
       const ftPercentages = empKeys.map(k => Math.round((empStats[k].fixed / empStats[k].total) * 100));
 
@@ -1768,7 +1766,6 @@
         });
       }
 
-      // Chart 2: Consumption Attendance Pie
       destroyChart("chart-cons-pie");
       const ctxPie = document.getElementById("chart-cons-pie");
       if (ctxPie) {
@@ -1802,7 +1799,6 @@
         });
       }
 
-      // Chart 3: Pacing Status Bar
       destroyChart("chart-pace-bar");
       const ctxPace = document.getElementById("chart-pace-bar");
       if (ctxPace) {
