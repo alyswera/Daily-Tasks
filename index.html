@@ -377,21 +377,19 @@
       color: #fff;
     }
 
-    /* Tables */
+    /* Table & In-Header Triggers */
     .table-container {
       background: var(--surface);
       border: 1.5px solid var(--table-border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      /* overflow visible so popovers are never clipped */
       overflow-x: auto;
-      overflow-y: visible;
       position: relative;
     }
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
     th {
       background: var(--table-header);
-      padding: 0.85rem 0.75rem;
+      padding: 0.95rem 0.85rem;
       color: var(--text-main);
       font-weight: 800;
       user-select: none;
@@ -400,7 +398,6 @@
       vertical-align: middle;
       border-bottom: 2px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
-      position: relative;
     }
     th:last-child { border-inline-end: none; }
     
@@ -418,82 +415,30 @@
     }
     .th-sort-title:hover { color: var(--primary); }
 
-    /* Tiny Elegant In-Header Filter Trigger Button */
-    .btn-th-filter {
-      background: var(--card-bg);
+    /* Tiny Compact Filter Button */
+    .btn-th-filter-mini {
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text-muted);
       border: 1px solid var(--card-border);
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.15s ease;
       padding: 0;
+      vertical-align: middle;
     }
-    .btn-th-filter:hover, .btn-th-filter.active-filter {
+    .btn-th-filter-mini:hover, .btn-th-filter-mini.has-value {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
     }
-
-    /* Column Filter Popover Window */
-    .filter-popover {
-      position: absolute;
-      top: 100%;
-      right: 50%;
-      transform: translateX(50%);
-      margin-top: 8px;
-      background: var(--surface);
-      border: 1.5px solid var(--primary);
-      border-radius: 10px;
-      padding: 0.85rem;
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
-      z-index: 1000;
-      min-width: 200px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      text-align: start;
-    }
-    .filter-popover label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 800;
-    }
-    .popover-duo {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .popover-input {
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 6px;
-      padding: 0.35rem 0.5rem;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-    }
-    .popover-input:focus { border-color: var(--primary); }
-    .popover-select {
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 6px;
-      padding: 0.4rem 0.5rem;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      outline: none;
-      cursor: pointer;
+    .btn-th-filter-mini svg {
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
     }
 
     td {
@@ -509,7 +454,7 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--table-stripe); }
 
-    /* Visited / Clicked Lead Row Visual Feedback */
+    /* Visited Row Feedback */
     tr.lead-visited-active td {
       background-color: var(--highlight-row) !important;
     }
@@ -572,6 +517,31 @@
       font-weight: 800;
     }
 
+    /* Dedicated Global Filter Modal (100% Reliable & Unclipped) */
+    .filter-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center; z-index: 500;
+    }
+    .filter-dialog {
+      background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius);
+      padding: 1.5rem; width: 90%; max-width: 320px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 1rem; text-align: start;
+    }
+    .filter-dialog h4 { font-size: 1rem; font-weight: 900; color: var(--text-main); }
+    .dialog-inputs-duo { display: flex; align-items: center; gap: 0.5rem; }
+    .dialog-input {
+      width: 100%; background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 8px; padding: 0.5rem; color: var(--text-main); font-family: inherit;
+      font-size: 0.9rem; font-weight: 700; text-align: center; outline: none;
+    }
+    .dialog-input:focus { border-color: var(--primary); }
+    .dialog-select {
+      width: 100%; background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 8px; padding: 0.5rem; color: var(--text-main); font-family: inherit;
+      font-size: 0.9rem; font-weight: 700; outline: none; cursor: pointer;
+    }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; z-index: 200;
@@ -614,7 +584,7 @@
     </button>
     
     <div class="nav-controls">
-      <!-- Sync / Refresh -->
+      <!-- Sync Button -->
       <button class="btn-tool" title="تحديث مباشر للبيانات" onclick="fetchSheetCentralData(true)">
         <i data-lucide="refresh-cw" size="16" id="icon-sync"></i>
         <span id="lbl-refresh">تحديث</span>
@@ -752,63 +722,31 @@
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 0)" id="th-emp">الموظف (SS) ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-emp')"><i data-lucide="filter" size="11"></i></button>
-                    <div id="pop-exec-emp" class="filter-popover hidden" onclick="event.stopPropagation()">
-                      <label>بحث باسم الموظف:</label>
-                      <input type="text" id="fil-exec-emp" class="popover-input" placeholder="اسم الحساب..." oninput="filterExecTable()">
-                    </div>
+                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_emp', 'text', 'الموظف (SS)')"><i data-lucide="filter"></i></button>
                   </div>
                 </th>
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 1)" id="th-total">إجمالي الطلاب ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-total')"><i data-lucide="filter" size="11"></i></button>
-                    <div id="pop-exec-total" class="filter-popover hidden" onclick="event.stopPropagation()">
-                      <label>من - إلى (عدد الطلاب):</label>
-                      <div class="popover-duo">
-                        <input type="number" id="fil-exec-total-min" class="popover-input" placeholder="من" oninput="filterExecTable()">
-                        <input type="number" id="fil-exec-total-max" class="popover-input" placeholder="إلى" oninput="filterExecTable()">
-                      </div>
-                    </div>
+                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_total', 'range', 'إجمالي الطلاب')"><i data-lucide="filter"></i></button>
                   </div>
                 </th>
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 2)" id="th-fixed">معلم ثابت حالياً ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-fixed')"><i data-lucide="filter" size="11"></i></button>
-                    <div id="pop-exec-fixed" class="filter-popover hidden" onclick="event.stopPropagation()">
-                      <label>من - إلى (معلم ثابت):</label>
-                      <div class="popover-duo">
-                        <input type="number" id="fil-exec-fixed-min" class="popover-input" placeholder="من" oninput="filterExecTable()">
-                        <input type="number" id="fil-exec-fixed-max" class="popover-input" placeholder="إلى" oninput="filterExecTable()">
-                      </div>
-                    </div>
+                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_fixed', 'range', 'معلم ثابت')"><i data-lucide="filter"></i></button>
                   </div>
                 </th>
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 3)" id="th-pct">النسبة الحالية ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-pct')"><i data-lucide="filter" size="11"></i></button>
-                    <div id="pop-exec-pct" class="filter-popover hidden" onclick="event.stopPropagation()">
-                      <label>من - إلى (النسبة %):</label>
-                      <div class="popover-duo">
-                        <input type="number" id="fil-exec-pct-min" class="popover-input" placeholder="%" oninput="filterExecTable()">
-                        <input type="number" id="fil-exec-pct-max" class="popover-input" placeholder="%" oninput="filterExecTable()">
-                      </div>
-                    </div>
+                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_pct', 'range', 'النسبة الحالية %')"><i data-lucide="filter"></i></button>
                   </div>
                 </th>
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 4)" id="th-target">المطلوب (80%) ⇕</span>
-                    <button class="btn-th-filter" onclick="togglePopover(event, 'pop-exec-tgt')"><i data-lucide="filter" size="11"></i></button>
-                    <div id="pop-exec-tgt" class="filter-popover hidden" onclick="event.stopPropagation()">
-                      <label>من - إلى (المطلوب):</label>
-                      <div class="popover-duo">
-                        <input type="number" id="fil-exec-tgt-min" class="popover-input" placeholder="من" oninput="filterExecTable()">
-                        <input type="number" id="fil-exec-tgt-max" class="popover-input" placeholder="إلى" oninput="filterExecTable()">
-                      </div>
-                    </div>
+                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_tgt', 'range', 'المطلوب لتحقيق 80%')"><i data-lucide="filter"></i></button>
                   </div>
                 </th>
                 <th><span class="th-sort-title" onclick="sortTable('exec-table', 5)" id="th-gap">الفجوة المتبقية ⇕</span></th>
@@ -857,87 +795,45 @@
         <table id="consumption-table">
           <thead>
             <tr>
-              <th><span class="th-sort-title" onclick="sortTable('consumption-table', 0)">Student ID ⇕</span></th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 0)">Student ID ⇕</span>
+                </div>
+              </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 1)" id="th-c-pace">حالة الوتيرة ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-pace')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-c-pace" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>فلترة الوتيرة:</label>
-                    <select id="fil-c-pace" class="popover-select" onchange="applyConsumptionFilters()">
-                      <option value="ALL">الكل</option>
-                      <option value="ON_TRACK">ملتزم</option>
-                      <option value="BEHIND">متأخر</option>
-                      <option value="FROZEN">مجمد</option>
-                    </select>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_pace', 'select_pace', 'حالة الوتيرة')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 2)" id="th-c-this">تقدم الشهر ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-this')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-c-this" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>من - إلى (حصص الشهر):</label>
-                    <div class="popover-duo">
-                      <input type="number" id="fil-c-this-min" class="popover-input" placeholder="من" oninput="applyConsumptionFilters()">
-                      <input type="number" id="fil-c-this-max" class="popover-input" placeholder="إلى" oninput="applyConsumptionFilters()">
-                    </div>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_this', 'range', 'تقدم الشهر الحالي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 3)" id="th-c-last">الشهر السابق ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-last')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-c-last" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>من - إلى (الشهر السابق):</label>
-                    <div class="popover-duo">
-                      <input type="number" id="fil-c-last-min" class="popover-input" placeholder="من" oninput="applyConsumptionFilters()">
-                      <input type="number" id="fil-c-last-max" class="popover-input" placeholder="إلى" oninput="applyConsumptionFilters()">
-                    </div>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_last', 'range', 'حصص الشهر السابق')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 4)" id="th-c-bal">الرصيد المتبقي ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-bal')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-c-bal" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>من - إلى (الرصيد):</label>
-                    <div class="popover-duo">
-                      <input type="number" id="fil-c-bal-min" class="popover-input" placeholder="من" oninput="applyConsumptionFilters()">
-                      <input type="number" id="fil-c-bal-max" class="popover-input" placeholder="إلى" oninput="applyConsumptionFilters()">
-                    </div>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_bal', 'range', 'الرصيد المتبقي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 5)">جدول ثابت (Fixed Teacher) ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-ft')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-c-ft" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>حالة التثبيت:</label>
-                    <select id="fil-c-ft" class="popover-select" onchange="applyConsumptionFilters()">
-                      <option value="ALL">الكل</option>
-                      <option value="YES">مثبت (Yes)</option>
-                      <option value="NO">غير مثبت (No)</option>
-                    </select>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_ft', 'select_yesno', 'جدول ثابت')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد (Leave) ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-c-leave')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-c-leave" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>حالة التجميد:</label>
-                    <select id="fil-c-leave" class="popover-select" onchange="applyConsumptionFilters()">
-                      <option value="ALL">الكل</option>
-                      <option value="FROZEN">مجمد</option>
-                      <option value="ACTIVE">نشط</option>
-                    </select>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_leave', 'select_leave', 'حالة التجميد')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
             </tr>
@@ -985,65 +881,31 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 1)" id="th-f-status">المعلم الثابت ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-status')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-f-status" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>حالة التثبيت:</label>
-                    <select id="fil-f-status" class="popover-select" onchange="applyFixedTeacherFilters()">
-                      <option value="ALL">الكل</option>
-                      <option value="YES">Yes</option>
-                      <option value="NO">No</option>
-                    </select>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_status', 'select_yesno', 'المعلم الثابت')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 2)" id="th-f-count">عدد المعلمين المثبتين ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-count')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-f-count" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>من - إلى (عدد المعلمين):</label>
-                    <div class="popover-duo">
-                      <input type="number" id="fil-f-count-min" class="popover-input" placeholder="من" oninput="applyFixedTeacherFilters()">
-                      <input type="number" id="fil-f-count-max" class="popover-input" placeholder="إلى" oninput="applyFixedTeacherFilters()">
-                    </div>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_count', 'range', 'عدد المعلمين')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 3)" id="th-f-last">حضور الشهر الماضي ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-last')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-f-last" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>من - إلى (الشهر السابق):</label>
-                    <div class="popover-duo">
-                      <input type="number" id="fil-f-last-min" class="popover-input" placeholder="من" oninput="applyFixedTeacherFilters()">
-                      <input type="number" id="fil-f-last-max" class="popover-input" placeholder="إلى" oninput="applyFixedTeacherFilters()">
-                    </div>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_last', 'range', 'حضور الشهر الماضي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('fixed-table', 4)" id="th-f-stage">المرحلة (Stage) ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-stage')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-f-stage" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>بحث بالمرحلة:</label>
-                    <input type="text" id="fil-f-stage" class="popover-input" placeholder="Stage..." oninput="applyFixedTeacherFilters()">
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_stage', 'text', 'المرحلة (Stage)')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span id="th-f-refused">رفض التثبيت (Refused)</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-f-refused')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-f-refused" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>حالة الرفض:</label>
-                    <select id="fil-f-refused" class="popover-select" onchange="applyFixedTeacherFilters()">
-                      <option value="ALL">الكل</option>
-                      <option value="REFUSED">رافض للتثبيت</option>
-                      <option value="NOT_REFUSED">غير رافض</option>
-                    </select>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_refused', 'select_refused', 'حالة الرفض')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
             </tr>
@@ -1090,45 +952,25 @@
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('ec-table', 1)" id="th-e-order">تاريخ أول شراء ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-order')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-e-order" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>بحث بالتاريخ:</label>
-                    <input type="text" id="fil-e-order" class="popover-input" placeholder="YYYY-MM..." oninput="applyEnglishClubFilters()">
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('e_order', 'text', 'تاريخ الشراء')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('ec-table', 2)" id="th-e-task">EC SOP Task ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-task')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-e-task" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>بحث بالمهمة:</label>
-                    <input type="text" id="fil-e-task" class="popover-input" placeholder="EC Task..." oninput="applyEnglishClubFilters()">
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('e_task', 'text', 'مهمة النادي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span class="th-sort-title" onclick="sortTable('ec-table', 3)" id="th-e-due">EC SOP Due ⇕</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-due')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-e-due" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>بحث بالموعد:</label>
-                    <input type="text" id="fil-e-due" class="popover-input" placeholder="Due..." oninput="applyEnglishClubFilters()">
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('e_due', 'text', 'الموعد')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
                   <span id="th-e-attended">حضر هذا الشهر (Attended)</span>
-                  <button class="btn-th-filter" onclick="togglePopover(event, 'pop-e-att')"><i data-lucide="filter" size="11"></i></button>
-                  <div id="pop-e-att" class="filter-popover hidden" onclick="event.stopPropagation()">
-                    <label>حالة الحضور:</label>
-                    <select id="fil-e-att" class="popover-select" onchange="applyEnglishClubFilters()">
-                      <option value="ALL">الكل</option>
-                      <option value="ATTENDED">حضروا</option>
-                      <option value="NOT_ATTENDED">لم يحضروا بعد</option>
-                    </select>
-                  </div>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('e_att', 'select_att', 'حالة الحضور')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
             </tr>
@@ -1144,6 +986,18 @@
       <p id="txt-loading">جاري معالجة البيانات...</p>
     </div>
 
+  </div>
+
+  <!-- Dedicated Global Filter Popover Dialog (100% Reliable & Non-Clipped) -->
+  <div id="filter-modal" class="filter-modal-backdrop hidden" onclick="closeFilterDialog()">
+    <div class="filter-dialog" onclick="event.stopPropagation()">
+      <h4 id="filter-dialog-title">فلترة العمود</h4>
+      <div id="filter-dialog-body"></div>
+      <div class="dialog-actions">
+        <button class="btn-tool" style="background:var(--primary); color:#fff;" onclick="applyActiveDialogFilter()">تطبيق</button>
+        <button class="btn-tool" onclick="clearActiveDialogFilter()">مسح</button>
+      </div>
+    </div>
   </div>
 
   <!-- Admin Modal -->
@@ -1186,6 +1040,23 @@
     const currentDay = new Date().getDate();
     const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
     let chartInstances = {};
+
+    // Filter Global States
+    const activeFilters = {
+      // Consumption
+      c_pace: "ALL", c_this_min: "", c_this_max: "", c_last_min: "", c_last_max: "",
+      c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_leave: "ALL",
+      // Fixed
+      f_status: "ALL", f_count_min: "", f_count_max: "", f_last_min: "", f_last_max: "",
+      f_stage: "", f_refused: "ALL",
+      // EC
+      e_order: "", e_task: "", e_due: "", e_att: "ALL",
+      // Exec
+      exec_emp: "", exec_total_min: "", exec_total_max: "", exec_fixed_min: "", exec_fixed_max: "",
+      exec_pct_min: "", exec_pct_max: "", exec_tgt_min: "", exec_tgt_max: ""
+    };
+
+    let currentDialogTarget = null;
 
     const translations = {
       ar: {
@@ -1271,12 +1142,6 @@
       applyLanguage(currentLang);
       setupEventListeners();
 
-      // Close open popovers when clicking outside
-      document.addEventListener("click", () => {
-        document.querySelectorAll(".filter-popover").forEach(p => p.classList.add("hidden"));
-        document.querySelectorAll(".btn-th-filter").forEach(b => b.classList.remove("active-filter"));
-      });
-
       const cached = localStorage.getItem("cached_app_data");
       const cachedEmps = localStorage.getItem("cached_employees");
       if (cached && cachedEmps) {
@@ -1323,19 +1188,129 @@
       document.getElementById("search-ec").addEventListener("input", applyEnglishClubFilters);
     }
 
-    // Popover Toggler with event isolation
-    function togglePopover(event, popoverId) {
-      event.stopPropagation();
-      const popover = document.getElementById(popoverId);
-      const isAlreadyOpen = !popover.classList.contains("hidden");
+    // -------------------------------------------------------------
+    // Global Filter Modal Engine (100% Guaranteed to open & work)
+    // -------------------------------------------------------------
+    function openFilterDialog(fieldKey, type, title) {
+      currentDialogTarget = { fieldKey, type };
+      document.getElementById("filter-dialog-title").innerText = `فلترة: ${title}`;
+      const body = document.getElementById("filter-dialog-body");
+      body.innerHTML = "";
 
-      document.querySelectorAll(".filter-popover").forEach(p => p.classList.add("hidden"));
-      document.querySelectorAll(".btn-th-filter").forEach(b => b.classList.remove("active-filter"));
-
-      if (!isAlreadyOpen) {
-        popover.classList.remove("hidden");
-        event.currentTarget.classList.add("active-filter");
+      if (type === "range") {
+        const valMin = activeFilters[`${fieldKey}_min`] || "";
+        const valMax = activeFilters[`${fieldKey}_max`] || "";
+        body.innerHTML = `
+          <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-bottom:0.4rem;">تحديد النطاق (من - إلى):</div>
+          <div class="dialog-inputs-duo">
+            <input type="number" id="dlg-val-min" class="dialog-input" placeholder="من" value="${valMin}">
+            <span>-</span>
+            <input type="number" id="dlg-val-max" class="dialog-input" placeholder="إلى" value="${valMax}">
+          </div>
+        `;
+      } else if (type === "text") {
+        const val = activeFilters[fieldKey] || "";
+        body.innerHTML = `
+          <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-bottom:0.4rem;">بحث بالنص:</div>
+          <input type="text" id="dlg-val-text" class="dialog-input" placeholder="اكتب للبحث..." value="${val}">
+        `;
+      } else if (type === "select_pace") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="ON_TRACK" ${val==='ON_TRACK'?'selected':''}>ملتزم بالوتيرة</option>
+            <option value="BEHIND" ${val==='BEHIND'?'selected':''}>متأخر عن الوتيرة</option>
+            <option value="FROZEN" ${val==='FROZEN'?'selected':''}>مجمد (Leave)</option>
+          </select>
+        `;
+      } else if (type === "select_yesno") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="YES" ${val==='YES'?'selected':''}>نعم (Yes)</option>
+            <option value="NO" ${val==='NO'?'selected':''}>لا (No)</option>
+          </select>
+        `;
+      } else if (type === "select_leave") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="FROZEN" ${val==='FROZEN'?'selected':''}>مجمد</option>
+            <option value="ACTIVE" ${val==='ACTIVE'?'selected':''}>نشط</option>
+          </select>
+        `;
+      } else if (type === "select_refused") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="REFUSED" ${val==='REFUSED'?'selected':''}>رافض للتثبيت</option>
+            <option value="NOT_REFUSED" ${val==='NOT_REFUSED'?'selected':''}>غير رافض</option>
+          </select>
+        `;
+      } else if (type === "select_att") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="ATTENDED" ${val==='ATTENDED'?'selected':''}>حضروا هذا الشهر</option>
+            <option value="NOT_ATTENDED" ${val==='NOT_ATTENDED'?'selected':''}>لم يحضروا بعد</option>
+          </select>
+        `;
       }
+
+      document.getElementById("filter-modal").classList.remove("hidden");
+    }
+
+    function closeFilterDialog() {
+      document.getElementById("filter-modal").classList.add("hidden");
+      currentDialogTarget = null;
+    }
+
+    function applyActiveDialogFilter() {
+      if (!currentDialogTarget) return;
+      const { fieldKey, type } = currentDialogTarget;
+
+      if (type === "range") {
+        activeFilters[`${fieldKey}_min`] = document.getElementById("dlg-val-min").value;
+        activeFilters[`${fieldKey}_max`] = document.getElementById("dlg-val-max").value;
+      } else if (type === "text") {
+        activeFilters[fieldKey] = document.getElementById("dlg-val-text").value;
+      } else {
+        activeFilters[fieldKey] = document.getElementById("dlg-val-select").value;
+      }
+
+      closeFilterDialog();
+      reapplyAllTableViews();
+      showToast(currentLang === "ar" ? "تم تطبيق الفلتر" : "Filter applied");
+    }
+
+    function clearActiveDialogFilter() {
+      if (!currentDialogTarget) return;
+      const { fieldKey, type } = currentDialogTarget;
+
+      if (type === "range") {
+        activeFilters[`${fieldKey}_min`] = "";
+        activeFilters[`${fieldKey}_max`] = "";
+      } else if (type === "text") {
+        activeFilters[fieldKey] = "";
+      } else {
+        activeFilters[fieldKey] = "ALL";
+      }
+
+      closeFilterDialog();
+      reapplyAllTableViews();
+      showToast(currentLang === "ar" ? "تم مسح الفلتر" : "Filter cleared");
+    }
+
+    function reapplyAllTableViews() {
+      if (!document.getElementById("view-executive").classList.contains("hidden")) filterExecTable();
+      if (!document.getElementById("view-consumption").classList.contains("hidden")) applyConsumptionFilters();
+      if (!document.getElementById("view-fixed").classList.contains("hidden")) applyFixedTeacherFilters();
+      if (!document.getElementById("view-ec").classList.contains("hidden")) applyEnglishClubFilters();
     }
 
     // Live Sync (Rotates only when syncing)
@@ -1844,15 +1819,15 @@
         if (s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes") st.fixed++;
       });
 
-      const empFilter = document.getElementById("fil-exec-emp").value.trim().toLowerCase();
-      const totalMin = parseFloat(document.getElementById("fil-exec-total-min").value);
-      const totalMax = parseFloat(document.getElementById("fil-exec-total-max").value);
-      const fixedMin = parseFloat(document.getElementById("fil-exec-fixed-min").value);
-      const fixedMax = parseFloat(document.getElementById("fil-exec-fixed-max").value);
-      const pctMin = parseFloat(document.getElementById("fil-exec-pct-min").value);
-      const pctMax = parseFloat(document.getElementById("fil-exec-pct-max").value);
-      const tgtMin = parseFloat(document.getElementById("fil-exec-tgt-min").value);
-      const tgtMax = parseFloat(document.getElementById("fil-exec-tgt-max").value);
+      const empFilter = (activeFilters.exec_emp || "").trim().toLowerCase();
+      const totalMin = parseFloat(activeFilters.exec_total_min);
+      const totalMax = parseFloat(activeFilters.exec_total_max);
+      const fixedMin = parseFloat(activeFilters.exec_fixed_min);
+      const fixedMax = parseFloat(activeFilters.exec_fixed_max);
+      const pctMin = parseFloat(activeFilters.exec_pct_min);
+      const pctMax = parseFloat(activeFilters.exec_pct_max);
+      const tgtMin = parseFloat(activeFilters.exec_tgt_min);
+      const tgtMax = parseFloat(activeFilters.exec_tgt_max);
 
       const tbody = document.getElementById("tbody-exec");
       tbody.innerHTML = "";
@@ -1886,18 +1861,15 @@
         `;
         tbody.appendChild(tr);
       });
+      lucide.createIcons();
     }
 
     function resetExecTableFilters() {
-      document.getElementById("fil-exec-emp").value = "";
-      document.getElementById("fil-exec-total-min").value = "";
-      document.getElementById("fil-exec-total-max").value = "";
-      document.getElementById("fil-exec-fixed-min").value = "";
-      document.getElementById("fil-exec-fixed-max").value = "";
-      document.getElementById("fil-exec-pct-min").value = "";
-      document.getElementById("fil-exec-pct-max").value = "";
-      document.getElementById("fil-exec-tgt-min").value = "";
-      document.getElementById("fil-exec-tgt-max").value = "";
+      activeFilters.exec_emp = "";
+      activeFilters.exec_total_min = ""; activeFilters.exec_total_max = "";
+      activeFilters.exec_fixed_min = ""; activeFilters.exec_fixed_max = "";
+      activeFilters.exec_pct_min = ""; activeFilters.exec_pct_max = "";
+      activeFilters.exec_tgt_min = ""; activeFilters.exec_tgt_max = "";
       filterExecTable();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
@@ -1910,7 +1882,7 @@
     }
 
     // -------------------------------------------------------------
-    // Subpages Rendering with In-Header Popover Filters
+    // Subpages Rendering
     // -------------------------------------------------------------
     function renderConsumptionPage() {
       applyConsumptionFilters();
@@ -1922,15 +1894,15 @@
       tbody.innerHTML = "";
 
       const query = document.getElementById("search-cons").value.trim().toLowerCase();
-      const paceFilter = document.getElementById("fil-c-pace").value;
-      const thisMin = parseFloat(document.getElementById("fil-c-this-min").value);
-      const thisMax = parseFloat(document.getElementById("fil-c-this-max").value);
-      const lastMin = parseFloat(document.getElementById("fil-c-last-min").value);
-      const lastMax = parseFloat(document.getElementById("fil-c-last-max").value);
-      const balMin = parseFloat(document.getElementById("fil-c-bal-min").value);
-      const balMax = parseFloat(document.getElementById("fil-c-bal-max").value);
-      const ftFilter = document.getElementById("fil-c-ft").value;
-      const leaveFilter = document.getElementById("fil-c-leave").value;
+      const paceFilter = activeFilters.c_pace;
+      const thisMin = parseFloat(activeFilters.c_this_min);
+      const thisMax = parseFloat(activeFilters.c_this_max);
+      const lastMin = parseFloat(activeFilters.c_last_min);
+      const lastMax = parseFloat(activeFilters.c_last_max);
+      const balMin = parseFloat(activeFilters.c_bal_min);
+      const balMax = parseFloat(activeFilters.c_bal_max);
+      const ftFilter = activeFilters.c_ft;
+      const leaveFilter = activeFilters.c_leave;
 
       let onTrack = 0, behind = 0, frozen = 0;
 
@@ -2007,15 +1979,11 @@
 
     function resetConsumptionFilters() {
       document.getElementById("search-cons").value = "";
-      document.getElementById("fil-c-pace").value = "ALL";
-      document.getElementById("fil-c-this-min").value = "";
-      document.getElementById("fil-c-this-max").value = "";
-      document.getElementById("fil-c-last-min").value = "";
-      document.getElementById("fil-c-last-max").value = "";
-      document.getElementById("fil-c-bal-min").value = "";
-      document.getElementById("fil-c-bal-max").value = "";
-      document.getElementById("fil-c-ft").value = "ALL";
-      document.getElementById("fil-c-leave").value = "ALL";
+      activeFilters.c_pace = "ALL";
+      activeFilters.c_this_min = ""; activeFilters.c_this_max = "";
+      activeFilters.c_last_min = ""; activeFilters.c_last_max = "";
+      activeFilters.c_bal_min = ""; activeFilters.c_bal_max = "";
+      activeFilters.c_ft = "ALL"; activeFilters.c_leave = "ALL";
       applyConsumptionFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
@@ -2030,13 +1998,13 @@
       tbody.innerHTML = "";
 
       const query = document.getElementById("search-fixed").value.trim().toLowerCase();
-      const statusFilter = document.getElementById("fil-f-status").value;
-      const countMin = parseFloat(document.getElementById("fil-f-count-min").value);
-      const countMax = parseFloat(document.getElementById("fil-f-count-max").value);
-      const lastMin = parseFloat(document.getElementById("fil-f-last-min").value);
-      const lastMax = parseFloat(document.getElementById("fil-f-last-max").value);
-      const stageFilter = document.getElementById("fil-f-stage").value.trim().toLowerCase();
-      const refusedFilter = document.getElementById("fil-f-refused").value;
+      const statusFilter = activeFilters.f_status;
+      const countMin = parseFloat(activeFilters.f_count_min);
+      const countMax = parseFloat(activeFilters.f_count_max);
+      const lastMin = parseFloat(activeFilters.f_last_min);
+      const lastMax = parseFloat(activeFilters.f_last_max);
+      const stageFilter = (activeFilters.f_stage || "").trim().toLowerCase();
+      const refusedFilter = activeFilters.f_refused;
 
       let noFt = 0, hasFt = 0, refusedCount = 0;
 
@@ -2088,13 +2056,10 @@
 
     function resetFixedTeacherFilters() {
       document.getElementById("search-fixed").value = "";
-      document.getElementById("fil-f-status").value = "ALL";
-      document.getElementById("fil-f-count-min").value = "";
-      document.getElementById("fil-f-count-max").value = "";
-      document.getElementById("fil-f-last-min").value = "";
-      document.getElementById("fil-f-last-max").value = "";
-      document.getElementById("fil-f-stage").value = "";
-      document.getElementById("fil-f-refused").value = "ALL";
+      activeFilters.f_status = "ALL";
+      activeFilters.f_count_min = ""; activeFilters.f_count_max = "";
+      activeFilters.f_last_min = ""; activeFilters.f_last_max = "";
+      activeFilters.f_stage = ""; activeFilters.f_refused = "ALL";
       applyFixedTeacherFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
@@ -2109,10 +2074,10 @@
       tbody.innerHTML = "";
 
       const query = document.getElementById("search-ec").value.trim().toLowerCase();
-      const orderFilter = document.getElementById("fil-e-order").value.trim().toLowerCase();
-      const taskFilter = document.getElementById("fil-e-task").value.trim().toLowerCase();
-      const dueFilter = document.getElementById("fil-e-due").value.trim().toLowerCase();
-      const attFilter = document.getElementById("fil-e-att").value;
+      const orderFilter = (activeFilters.e_order || "").trim().toLowerCase();
+      const taskFilter = (activeFilters.e_task || "").trim().toLowerCase();
+      const dueFilter = (activeFilters.e_due || "").trim().toLowerCase();
+      const attFilter = activeFilters.e_att;
 
       const now = new Date();
       const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -2166,10 +2131,10 @@
 
     function resetEnglishClubFilters() {
       document.getElementById("search-ec").value = "";
-      document.getElementById("fil-e-order").value = "";
-      document.getElementById("fil-e-task").value = "";
-      document.getElementById("fil-e-due").value = "";
-      document.getElementById("fil-e-att").value = "ALL";
+      activeFilters.e_order = "";
+      activeFilters.e_task = "";
+      activeFilters.e_due = "";
+      activeFilters.e_att = "ALL";
       applyEnglishClubFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
