@@ -383,8 +383,9 @@
       border: 1.5px solid var(--table-border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      overflow-x: auto;
+      overflow: auto;
       position: relative;
+      max-height: 65vh;
     }
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
     th {
@@ -398,6 +399,9 @@
       vertical-align: middle;
       border-bottom: 2px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
     th:last-child { border-inline-end: none; }
     
