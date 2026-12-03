@@ -377,55 +377,64 @@
       color: #fff;
     }
 
-    /* Table & In-Header Triggers */
+    /* Table Styling: Pure Horizontal Fit without Horizontal Scroll */
     .table-container {
       background: var(--surface);
       border: 1.5px solid var(--table-border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      overflow: auto;
-      position: relative;
-      max-height: 65vh;
+      width: 100%;
+      overflow: visible; /* Cancels internal scrollbars completely */
     }
-    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+    table {
+      width: 100%;
+      table-layout: fixed; /* Ensures strict fit to window width */
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+    }
     th {
       background: var(--table-header);
-      padding: 0.95rem 0.85rem;
+      padding: 0.75rem 0.3rem;
       color: var(--text-main);
       font-weight: 800;
       user-select: none;
-      white-space: nowrap;
       text-align: center;
       vertical-align: middle;
       border-bottom: 2px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
+      white-space: normal;
+      word-break: break-word;
+      
+      /* Sticky Table Header under main navigation bar */
       position: sticky;
-      top: 0;
-      z-index: 20;
+      top: 64px;
+      z-index: 25;
     }
     th:last-child { border-inline-end: none; }
     
     .th-content {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.25rem;
+      flex-wrap: wrap;
     }
     .th-sort-title {
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
     .th-sort-title:hover { color: var(--primary); }
 
-    /* Tiny Compact Filter Button */
+    /* Compact Filter Trigger Button */
     .btn-th-filter-mini {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
       border: 1px solid var(--card-border);
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       border-radius: 4px;
       display: inline-flex;
       align-items: center;
@@ -446,13 +455,14 @@
     }
 
     td {
-      padding: 0.85rem 1rem;
-      white-space: nowrap;
+      padding: 0.7rem 0.35rem;
       text-align: center;
       vertical-align: middle;
       border-bottom: 1px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
       font-weight: 600;
+      white-space: normal;
+      word-break: break-word;
     }
     td:last-child { border-inline-end: none; }
     tr:last-child td { border-bottom: none; }
@@ -471,17 +481,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.35rem;
       direction: ltr;
     }
-    .lead-id-num { font-weight: 800; letter-spacing: 0.5px; color: var(--text-main); }
+    .lead-id-num { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.2px; color: var(--text-main); }
     .btn-lead-action {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
       border: 1px solid rgba(2, 132, 199, 0.35);
       background: var(--primary-light);
       color: var(--primary);
@@ -497,22 +507,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
+      gap: 0.25rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 20px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
+      white-space: nowrap;
     }
     .badge-on-track { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid var(--success); }
     .badge-behind { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
     .badge-frozen { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
     .badge-neutral { background: var(--card-border); color: var(--text-main); }
 
-    .progress-cell { display: inline-flex; align-items: center; gap: 0.5rem; width: 140px; margin: 0 auto; }
-    .bar-bg { flex: 1; height: 6px; background: var(--card-border); border-radius: 3px; overflow: hidden; }
+    .progress-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      width: 100%;
+      max-width: 95px;
+      margin: 0 auto;
+    }
+    .bar-bg { flex: 1; height: 5px; background: var(--card-border); border-radius: 3px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 3px; }
 
-    .sync-check { cursor: pointer; width: 18px; height: 18px; accent-color: var(--primary); }
+    .sync-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--primary); }
     
     .toast {
       position: fixed; bottom: 20px; left: 20px; background: var(--surface); color: var(--text-main);
@@ -521,7 +539,7 @@
       font-weight: 800;
     }
 
-    /* Dedicated Global Filter Modal (100% Reliable & Unclipped) */
+    /* Dedicated Global Filter Popover Dialog */
     .filter-modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px);
       display: flex; align-items: center; justify-content: center; z-index: 500;
@@ -721,6 +739,14 @@
         </div>
         <div class="table-container" style="margin-top:1rem;">
           <table id="exec-table">
+            <colgroup>
+              <col style="width: 25%;">
+              <col style="width: 15%;">
+              <col style="width: 15%;">
+              <col style="width: 15%;">
+              <col style="width: 15%;">
+              <col style="width: 15%;">
+            </colgroup>
             <thead>
               <tr>
                 <th>
@@ -797,6 +823,15 @@
 
       <div class="table-container">
         <table id="consumption-table">
+          <colgroup>
+            <col style="width: 22%;">
+            <col style="width: 13%;">
+            <col style="width: 15%;">
+            <col style="width: 12%;">
+            <col style="width: 12%;">
+            <col style="width: 14%;">
+            <col style="width: 12%;">
+          </colgroup>
           <thead>
             <tr>
               <th>
@@ -830,13 +865,13 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('consumption-table', 5)">جدول ثابت (Fixed Teacher) ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 5)">جدول ثابت ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_ft', 'select_yesno', 'جدول ثابت')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد (Leave) ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_leave', 'select_leave', 'حالة التجميد')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -879,6 +914,14 @@
 
       <div class="table-container">
         <table id="fixed-table">
+          <colgroup>
+            <col style="width: 25%;">
+            <col style="width: 15%;">
+            <col style="width: 15%;">
+            <col style="width: 15%;">
+            <col style="width: 15%;">
+            <col style="width: 15%;">
+          </colgroup>
           <thead>
             <tr>
               <th><span class="th-sort-title" onclick="sortTable('fixed-table', 0)">Student ID ⇕</span></th>
@@ -890,25 +933,25 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 2)" id="th-f-count">عدد المعلمين المثبتين ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 2)" id="th-f-count">المثبتين (#) ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_count', 'range', 'عدد المعلمين')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 3)" id="th-f-last">حضور الشهر الماضي ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 3)" id="th-f-last">الشهر الماضي ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_last', 'range', 'حضور الشهر الماضي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 4)" id="th-f-stage">المرحلة (Stage) ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 4)" id="th-f-stage">المرحلة ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_stage', 'text', 'المرحلة (Stage)')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span id="th-f-refused">رفض التثبيت (Refused)</span>
+                  <span id="th-f-refused">رفض التثبيت</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_refused', 'select_refused', 'حالة الرفض')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -950,12 +993,19 @@
 
       <div class="table-container">
         <table id="ec-table">
+          <colgroup>
+            <col style="width: 25%;">
+            <col style="width: 20%;">
+            <col style="width: 20%;">
+            <col style="width: 20%;">
+            <col style="width: 15%;">
+          </colgroup>
           <thead>
             <tr>
               <th><span class="th-sort-title" onclick="sortTable('ec-table', 0)">Student ID ⇕</span></th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('ec-table', 1)" id="th-e-order">تاريخ أول شراء ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 1)" id="th-e-order">أول شراء ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('e_order', 'text', 'تاريخ الشراء')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -973,7 +1023,7 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span id="th-e-attended">حضر هذا الشهر (Attended)</span>
+                  <span id="th-e-attended">حضور الشهر</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('e_att', 'select_att', 'حالة الحضور')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -992,7 +1042,7 @@
 
   </div>
 
-  <!-- Dedicated Global Filter Popover Dialog (100% Reliable & Non-Clipped) -->
+  <!-- Dedicated Global Filter Popover Dialog -->
   <div id="filter-modal" class="filter-modal-backdrop hidden" onclick="closeFilterDialog()">
     <div class="filter-dialog" onclick="event.stopPropagation()">
       <h4 id="filter-dialog-title">فلترة العمود</h4>
@@ -1045,17 +1095,12 @@
     const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
     let chartInstances = {};
 
-    // Filter Global States
     const activeFilters = {
-      // Consumption
       c_pace: "ALL", c_this_min: "", c_this_max: "", c_last_min: "", c_last_max: "",
       c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_leave: "ALL",
-      // Fixed
       f_status: "ALL", f_count_min: "", f_count_max: "", f_last_min: "", f_last_max: "",
       f_stage: "", f_refused: "ALL",
-      // EC
       e_order: "", e_task: "", e_due: "", e_att: "ALL",
-      // Exec
       exec_emp: "", exec_total_min: "", exec_total_max: "", exec_fixed_min: "", exec_fixed_max: "",
       exec_pct_min: "", exec_pct_max: "", exec_tgt_min: "", exec_tgt_max: ""
     };
@@ -1192,9 +1237,7 @@
       document.getElementById("search-ec").addEventListener("input", applyEnglishClubFilters);
     }
 
-    // -------------------------------------------------------------
-    // Global Filter Modal Engine (100% Guaranteed to open & work)
-    // -------------------------------------------------------------
+    // Modal Filters Engine
     function openFilterDialog(fieldKey, type, title) {
       currentDialogTarget = { fieldKey, type };
       document.getElementById("filter-dialog-title").innerText = `فلترة: ${title}`;
@@ -1317,7 +1360,7 @@
       if (!document.getElementById("view-ec").classList.contains("hidden")) applyEnglishClubFilters();
     }
 
-    // Live Sync (Rotates only when syncing)
+    // Live Sync Function
     async function fetchSheetCentralData(isManual = false) {
       const syncIcon = document.getElementById("icon-sync");
       if (syncIcon) syncIcon.classList.add("rotating-sync");
@@ -1562,10 +1605,10 @@
       return `
         <div class="lead-id-container">
           <button class="btn-lead-action" title="فتح البروفايل ونسخ الرقم" onclick="openLeadProfile('${studentId}', event)">
-            <i data-lucide="external-link" size="15"></i>
+            <i data-lucide="external-link" size="13"></i>
           </button>
           <button class="btn-lead-action" title="نسخ رقم الطالب" onclick="copyLeadId('${studentId}', event)">
-            <i data-lucide="copy" size="15"></i>
+            <i data-lucide="copy" size="13"></i>
           </button>
           <span class="lead-id-num">${studentId}</span>
         </div>
@@ -1706,6 +1749,7 @@
       const textColor = isDark ? "#f8fafc" : "#0f172a";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
 
+      // Chart 1: Fixed Teacher Bar
       const empKeys = Object.keys(empStats).sort((a,b) => (empStats[b].fixed / empStats[b].total) - (empStats[a].fixed / empStats[a].total));
       const ftPercentages = empKeys.map(k => Math.round((empStats[k].fixed / empStats[k].total) * 100));
 
