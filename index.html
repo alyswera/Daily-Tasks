@@ -94,6 +94,7 @@
       z-index: 50;
       box-shadow: var(--shadow);
       gap: 1rem;
+      min-height: 68px;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.25rem; color: var(--text-main); cursor: pointer; }
     .brand-mark {
@@ -142,7 +143,7 @@
     }
     .btn-tool:hover { border-color: var(--primary); color: var(--primary); }
 
-    .rotating-sync { animation: spin-once 0.8s linear infinite; }
+    .rotating-sync { animation: spin-once 0.8s linear infinite !important; }
     @keyframes spin-once { to { transform: rotate(360deg); } }
 
     .container { max-width: 1300px; margin: 1.75rem auto; padding: 0 1rem; }
@@ -377,18 +378,18 @@
       color: #fff;
     }
 
-    /* Table Styling: Pure Horizontal Fit without Horizontal Scroll */
+    /* Fixed Table Layout & Sticky Header */
     .table-container {
       background: var(--surface);
       border: 1.5px solid var(--table-border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       width: 100%;
-      overflow: visible; /* Cancels internal scrollbars completely */
+      overflow: visible;
     }
     table {
       width: 100%;
-      table-layout: fixed; /* Ensures strict fit to window width */
+      table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 0.83rem;
@@ -406,10 +407,11 @@
       white-space: normal;
       word-break: break-word;
       
-      /* Sticky Table Header under main navigation bar */
+      /* Sticky Header adjusted below top header */
       position: sticky;
-      top: 64px;
+      top: 73px;
       z-index: 25;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
     }
     th:last-child { border-inline-end: none; }
     
@@ -428,7 +430,6 @@
     }
     .th-sort-title:hover { color: var(--primary); }
 
-    /* Compact Filter Trigger Button */
     .btn-th-filter-mini {
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
@@ -475,6 +476,16 @@
     tr.lead-visited-active td:first-child {
       border-inline-start: 4px solid var(--highlight-border);
       font-weight: 900;
+    }
+
+    /* Dead / Inactive Row Dimmed Style */
+    tr.row-dead-case {
+      opacity: 0.42;
+      filter: grayscale(0.5);
+      background: rgba(0, 0, 0, 0.2);
+    }
+    tr.row-dead-case:hover {
+      opacity: 0.75;
     }
 
     .lead-id-container {
@@ -531,6 +542,7 @@
     .bar-fill { height: 100%; border-radius: 3px; }
 
     .sync-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--primary); }
+    .dead-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--danger); }
     
     .toast {
       position: fixed; bottom: 20px; left: 20px; background: var(--surface); color: var(--text-main);
@@ -606,8 +618,8 @@
     </button>
     
     <div class="nav-controls">
-      <!-- Sync Button -->
-      <button class="btn-tool" title="تحديث مباشر للبيانات" onclick="fetchSheetCentralData(true)">
+      <!-- Sync Button (Clean and idle by default) -->
+      <button class="btn-tool" id="btn-sync-action" title="تحديث مباشر للبيانات" onclick="fetchSheetCentralData(true)">
         <i data-lucide="refresh-cw" size="16" id="icon-sync"></i>
         <span id="lbl-refresh">تحديث</span>
       </button>
@@ -824,13 +836,14 @@
       <div class="table-container">
         <table id="consumption-table">
           <colgroup>
-            <col style="width: 22%;">
-            <col style="width: 13%;">
-            <col style="width: 15%;">
-            <col style="width: 12%;">
+            <col style="width: 20%;">
             <col style="width: 12%;">
             <col style="width: 14%;">
+            <col style="width: 11%;">
+            <col style="width: 11%;">
             <col style="width: 12%;">
+            <col style="width: 10%;">
+            <col style="width: 10%;">
           </colgroup>
           <thead>
             <tr>
@@ -875,6 +888,7 @@
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_leave', 'select_leave', 'حالة التجميد')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
+              <th>حالة خاملة (Inactive)</th>
             </tr>
           </thead>
           <tbody id="tbody-consumption"></tbody>
@@ -915,12 +929,13 @@
       <div class="table-container">
         <table id="fixed-table">
           <colgroup>
-            <col style="width: 25%;">
-            <col style="width: 15%;">
-            <col style="width: 15%;">
-            <col style="width: 15%;">
-            <col style="width: 15%;">
-            <col style="width: 15%;">
+            <col style="width: 22%;">
+            <col style="width: 13%;">
+            <col style="width: 13%;">
+            <col style="width: 13%;">
+            <col style="width: 13%;">
+            <col style="width: 13%;">
+            <col style="width: 13%;">
           </colgroup>
           <thead>
             <tr>
@@ -955,6 +970,7 @@
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_refused', 'select_refused', 'حالة الرفض')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
+              <th>حالة خاملة (Inactive)</th>
             </tr>
           </thead>
           <tbody id="tbody-fixed"></tbody>
@@ -1191,6 +1207,10 @@
       applyLanguage(currentLang);
       setupEventListeners();
 
+      // Ensure sync icon is totally static initially
+      const syncIcon = document.getElementById("icon-sync");
+      if (syncIcon) syncIcon.classList.remove("rotating-sync");
+
       const cached = localStorage.getItem("cached_app_data");
       const cachedEmps = localStorage.getItem("cached_employees");
       if (cached && cachedEmps) {
@@ -1360,14 +1380,17 @@
       if (!document.getElementById("view-ec").classList.contains("hidden")) applyEnglishClubFilters();
     }
 
-    // Live Sync Function
+    // Live Sync Function with guaranteed animation stop
     async function fetchSheetCentralData(isManual = false) {
       const syncIcon = document.getElementById("icon-sync");
-      if (syncIcon) syncIcon.classList.add("rotating-sync");
-
-      if (isManual) {
+      if (isManual && syncIcon) {
+        syncIcon.classList.add("rotating-sync");
         showToast(currentLang === "ar" ? "جاري مزامنة أحدث البيانات من السيرفر..." : "Syncing fresh data from server...");
       }
+
+      const syncSafetyTimer = setTimeout(() => {
+        if (syncIcon) syncIcon.classList.remove("rotating-sync");
+      }, 7000);
 
       try {
         const res = await fetch(API_URL);
@@ -1376,8 +1399,12 @@
         if (json && json.success && json.data && json.data.length > 0) {
           appData = json.data;
           appData.forEach(d => {
-            if (d.refusedToFix || d.attendedEC) {
-              savedOverrides[d.studentId] = { refused: d.refusedToFix, attended: d.attendedEC };
+            if (d.refusedToFix || d.attendedEC || d.deadCase) {
+              savedOverrides[d.studentId] = {
+                refused: d.refusedToFix,
+                attended: d.attendedEC,
+                deadCase: d.deadCase
+              };
             }
           });
           localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
@@ -1396,6 +1423,7 @@
       } catch (e) {
         console.warn("Could not sync with Google Sheet, using local cache.", e);
       } finally {
+        clearTimeout(syncSafetyTimer);
         if (syncIcon) syncIcon.classList.remove("rotating-sync");
         showLoader(false);
       }
@@ -1524,7 +1552,8 @@
                 ecSopDue: formatDateSafe(row[idxECDUE]),
                 actionToday: row[idxAction] || "",
                 refusedToFix: ov.refused !== undefined ? ov.refused : false,
-                attendedEC: ov.attended !== undefined ? ov.attended : false
+                attendedEC: ov.attended !== undefined ? ov.attended : false,
+                deadCase: ov.deadCase !== undefined ? ov.deadCase : false
               });
             }
 
@@ -1615,20 +1644,30 @@
       `;
     }
 
+    // Two-Way Sync (Supports Inactive/Dead Case flag)
     async function syncFieldUpdate(studentId, action, value) {
       try {
         const item = appData.find(d => d.studentId === studentId);
         if (item) {
           if (action === "updateRefused") item.refusedToFix = value;
           if (action === "updateAttended") item.attendedEC = value;
+          if (action === "updateDeadCase") item.deadCase = value;
         }
 
         if (!savedOverrides[studentId]) savedOverrides[studentId] = {};
         if (action === "updateRefused") savedOverrides[studentId].refused = value;
         if (action === "updateAttended") savedOverrides[studentId].attended = value;
+        if (action === "updateDeadCase") savedOverrides[studentId].deadCase = value;
 
         localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
         localStorage.setItem("cached_app_data", JSON.stringify(appData));
+
+        // Dimming effect immediate toggle
+        const row = document.getElementById(`row-lead-${studentId}`);
+        if (row && action === "updateDeadCase") {
+          if (value) row.classList.add("row-dead-case");
+          else row.classList.remove("row-dead-case");
+        }
 
         showToast(currentLang === "ar" ? "تم حفظ التعديل" : "Change saved");
 
@@ -1749,7 +1788,6 @@
       const textColor = isDark ? "#f8fafc" : "#0f172a";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
 
-      // Chart 1: Fixed Teacher Bar
       const empKeys = Object.keys(empStats).sort((a,b) => (empStats[b].fixed / empStats[b].total) - (empStats[a].fixed / empStats[a].total));
       const ftPercentages = empKeys.map(k => Math.round((empStats[k].fixed / empStats[k].total) * 100));
 
@@ -1930,7 +1968,7 @@
     }
 
     // -------------------------------------------------------------
-    // Subpages Rendering
+    // Subpages Rendering with Inactive (Dead Case) Support
     // -------------------------------------------------------------
     function renderConsumptionPage() {
       applyConsumptionFilters();
@@ -1992,10 +2030,15 @@
         const barColor = isFrozen ? "var(--warning)" : (isOnTrack ? "var(--success)" : "var(--danger)");
 
         const isVisited = s.studentId === activeOpenedLeadId;
+        const isDead = s.deadCase;
 
         const tr = document.createElement("tr");
         tr.id = `row-lead-${s.studentId}`;
-        if (isVisited) tr.className = "lead-visited-active";
+        
+        let rowClasses = [];
+        if (isVisited) rowClasses.push("lead-visited-active");
+        if (isDead) rowClasses.push("row-dead-case");
+        tr.className = rowClasses.join(" ");
 
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
@@ -2014,6 +2057,11 @@
             </span>
           </td>
           <td>${isFrozen ? '<span class="badge badge-frozen">Frozen</span>' : 'No'}</td>
+          <td>
+            <input type="checkbox" class="dead-check" ${isDead ? 'checked' : ''} 
+                   title="تحديد كحالة خاملة / ميؤوس منها"
+                   onchange="syncFieldUpdate('${s.studentId}', 'updateDeadCase', this.checked)">
+          </td>
         `;
         tbody.appendChild(tr);
       });
@@ -2077,10 +2125,15 @@
         if (refusedFilter === "NOT_REFUSED" && s.refusedToFix) return;
 
         const isVisited = s.studentId === activeOpenedLeadId;
+        const isDead = s.deadCase;
 
         const tr = document.createElement("tr");
         tr.id = `row-lead-${s.studentId}`;
-        if (isVisited) tr.className = "lead-visited-active";
+        
+        let rowClasses = [];
+        if (isVisited) rowClasses.push("lead-visited-active");
+        if (isDead) rowClasses.push("row-dead-case");
+        tr.className = rowClasses.join(" ");
 
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
@@ -2091,6 +2144,11 @@
           <td>
             <input type="checkbox" class="sync-check" ${s.refusedToFix ? 'checked' : ''} 
                    onchange="syncFieldUpdate('${s.studentId}', 'updateRefused', this.checked)">
+          </td>
+          <td>
+            <input type="checkbox" class="dead-check" ${isDead ? 'checked' : ''} 
+                   title="تحديد كحالة خاملة / ميؤوس منها"
+                   onchange="syncFieldUpdate('${s.studentId}', 'updateDeadCase', this.checked)">
           </td>
         `;
         tbody.appendChild(tr);
