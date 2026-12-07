@@ -265,7 +265,7 @@
     .exec-section-title { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
     .exec-section-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; }
 
-    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .kpi-card {
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
@@ -310,7 +310,7 @@
     .att-num { font-size: 1.5rem; font-weight: 900; }
     .att-lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-top: 0.2rem; }
 
-    /* Search & Top Controls */
+    /* Controls Bar */
     .controls-bar {
       display: flex;
       justify-content: space-between;
@@ -482,10 +482,10 @@
     tr.row-dead-case {
       opacity: 0.42;
       filter: grayscale(0.5);
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.2) !important;
     }
     tr.row-dead-case:hover {
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .lead-id-container {
@@ -551,7 +551,7 @@
       font-weight: 800;
     }
 
-    /* Dedicated Global Filter Popover Dialog */
+    /* Filter Popover Dialog */
     .filter-modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px);
       display: flex; align-items: center; justify-content: center; z-index: 500;
@@ -643,7 +643,7 @@
     <!-- View 0: Select Employee & Hub -->
     <section id="view-home">
       <div class="portal-hub">
-        <h1 id="txt-workspace-title">متابعة المهام اليومية</h1>
+        <h1 id="txt-workspace-title">بوابة إدارة العمليات التشغيلية</h1>
         <p id="txt-workspace-desc">اختر اسم الموظف من القائمة للبدء في استعراض الحسابات ومتابعة المهام اليومية</p>
 
         <select id="employee-select" class="select-ss">
@@ -717,7 +717,7 @@
           <i data-lucide="award" size="20" style="color:var(--success)"></i>
           <span id="txt-sec-ft-title">تحليل المعلم الثابت والمستهدف (Fixed Teacher & 80% Benchmark)</span>
         </div>
-        <p class="exec-section-sub" id="txt-sec-ft-sub">مقارنة نسبة تثبيت المعلمين الحالية لكل حساب بالهدف الاستراتيجي للفريق (80%)</p>
+        <p class="exec-section-sub" id="txt-sec-ft-sub">مقارنة نسبة تثبيت المعلمين الحالية لكل حساب بالهدف الاستراتيجي (80% من الطلاب ذوي الرصيد >= 12 حصة)</p>
         <div class="chart-container-rel"><canvas id="chart-ft-analytics"></canvas></div>
       </div>
 
@@ -769,8 +769,8 @@
                 </th>
                 <th>
                   <div class="th-content">
-                    <span class="th-sort-title" onclick="sortTable('exec-table', 1)" id="th-total">إجمالي الطلاب ⇕</span>
-                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_total', 'range', 'إجمالي الطلاب')"><i data-lucide="filter"></i></button>
+                    <span class="th-sort-title" onclick="sortTable('exec-table', 1)" id="th-total">المستحقين (>=12) ⇕</span>
+                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_total', 'range', 'مؤهلين لتثبيت معلم (>=12)')"><i data-lucide="filter"></i></button>
                   </div>
                 </th>
                 <th>
@@ -810,11 +810,13 @@
         <div id="target-indicator" class="badge badge-neutral"></div>
       </div>
 
+      <!-- Updated KPI Row with Dead Cases -->
       <div class="kpi-row">
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-total">إجمالي الطلاب</span><span class="kpi-value" id="kpi-cons-total">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-ontrack">ملتزم بالوتيرة</span><span class="kpi-value" style="color:var(--success)" id="kpi-cons-ontrack">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-behind">متأخر عن الوتيرة</span><span class="kpi-value" style="color:var(--danger)" id="kpi-cons-behind">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-frozen">حسابات مجمدة</span><span class="kpi-value" style="color:var(--warning)" id="kpi-cons-frozen">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="kpi-c-dead">حالات خاملة (Dead)</span><span class="kpi-value" style="color:#a855f7" id="kpi-cons-dead">0</span></div>
       </div>
 
       <!-- Controls Bar -->
@@ -836,14 +838,14 @@
       <div class="table-container">
         <table id="consumption-table">
           <colgroup>
-            <col style="width: 20%;">
+            <col style="width: 18%;">
             <col style="width: 12%;">
-            <col style="width: 14%;">
+            <col style="width: 13%;">
             <col style="width: 11%;">
             <col style="width: 11%;">
             <col style="width: 12%;">
             <col style="width: 10%;">
-            <col style="width: 10%;">
+            <col style="width: 13%;">
           </colgroup>
           <thead>
             <tr>
@@ -888,7 +890,12 @@
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_leave', 'select_leave', 'حالة التجميد')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
-              <th>حالة خاملة (Inactive)</th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 7)">حالة خاملة ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_dead', 'select_dead', 'حالة خاملة')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody id="tbody-consumption"></tbody>
@@ -901,7 +908,7 @@
       <div class="subpage-header">
         <div class="subpage-title">
           <button class="btn-back" onclick="switchPage('home')"><i data-lucide="arrow-right"></i> <span class="txt-back">رجوع</span></button>
-          <h2 id="txt-ft-page-title">إدارة المعلم الثابت (Fixed Teacher - Target: 80%)</h2>
+          <h2 id="txt-ft-page-title">إدارة المعلم الثابت (Fixed Teacher - Target: 80% من ذوي 12+ حصة)</h2>
         </div>
       </div>
 
@@ -929,13 +936,13 @@
       <div class="table-container">
         <table id="fixed-table">
           <colgroup>
-            <col style="width: 22%;">
+            <col style="width: 20%;">
             <col style="width: 13%;">
             <col style="width: 13%;">
             <col style="width: 13%;">
             <col style="width: 13%;">
             <col style="width: 13%;">
-            <col style="width: 13%;">
+            <col style="width: 15%;">
           </colgroup>
           <thead>
             <tr>
@@ -970,7 +977,12 @@
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_refused', 'select_refused', 'حالة الرفض')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
-              <th>حالة خاملة (Inactive)</th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 6)">حالة خاملة ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_dead', 'select_dead', 'حالة خاملة')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody id="tbody-fixed"></tbody>
@@ -1113,9 +1125,9 @@
 
     const activeFilters = {
       c_pace: "ALL", c_this_min: "", c_this_max: "", c_last_min: "", c_last_max: "",
-      c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_leave: "ALL",
+      c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_leave: "ALL", c_dead: "ALL",
       f_status: "ALL", f_count_min: "", f_count_max: "", f_last_min: "", f_last_max: "",
-      f_stage: "", f_refused: "ALL",
+      f_stage: "", f_refused: "ALL", f_dead: "ALL",
       e_order: "", e_task: "", e_due: "", e_att: "ALL",
       exec_emp: "", exec_total_min: "", exec_total_max: "", exec_fixed_min: "", exec_fixed_max: "",
       exec_pct_min: "", exec_pct_max: "", exec_tgt_min: "", exec_tgt_max: ""
@@ -1125,12 +1137,12 @@
 
     const translations = {
       ar: {
-        appTitle: "متابعة المهام اليومية",
+        appTitle: "بوابة العمليات التشغيلية",
         execBtnHeader: "الملخص التنفيذي (Executive Summary)",
         refreshBtn: "تحديث",
         uploadAdmin: "Admin",
         resetFilters: "إعادة ضبط الفلاتر",
-        workspaceTitle: "متابعة المهام اليومية",
+        workspaceTitle: "بوابة إدارة العمليات التشغيلية",
         workspaceDesc: "اختر اسم الموظف من القائمة للبدء في استعراض الحسابات ومتابعة المهام اليومية",
         selectDefault: "-- اختر حساب الموظف (SS Account) --",
         tagCons: "المستهدف: 12 حصة/شهر",
@@ -1151,24 +1163,24 @@
         kpiGap: "فجوة المعلم الثابت (Gap to 80%)",
         kpiEc: "مؤهلين النادي الإنجليزي",
         secFtTitle: "تحليل المعلم الثابت والمستهدف (Fixed Teacher & 80% Benchmark)",
-        secFtSub: "مقارنة نسبة تثبيت المعلمين الحالية لكل حساب بالهدف الاستراتيجي للفريق (80%)",
+        secFtSub: "مقارنة نسبة تثبيت المعلمين الحالية لكل حساب بالهدف الاستراتيجي (80% من الطلاب ذوي الرصيد >= 12 حصة)",
         secConsTitle: "تحليل استهلاك الحصص (Attendance & Consumption Distribution)",
         secConsSub: "توزيع عدد الطلاب حسب الحصص المنفذة خلال الشهر لتحديد الحسابات التي تحتاج لتنشيط",
         secTableTitle: "جدول متابعة الأداء والفجوة لمستهدف الـ 80%",
         thEmp: "الموظف (SS) ⇕",
-        thTotal: "إجمالي الطلاب ⇕",
+        thTotal: "المستحقين (>=12) ⇕",
         thFixed: "معلم ثابت حالياً ⇕",
         thPct: "النسبة الحالية ⇕",
         thTarget: "المطلوب (80%) ⇕",
         thGap: "الفجوة المتبقية ⇕"
       },
       en: {
-        appTitle: "Daily Tasks",
+        appTitle: "Operations Intelligence Portal",
         execBtnHeader: "Executive Summary",
         refreshBtn: "Sync Data",
         uploadAdmin: "Admin",
         resetFilters: "Reset Filters",
-        workspaceTitle: "Daily Tasks",
+        workspaceTitle: "Operations Workspace",
         workspaceDesc: "Select an employee account from the list to start reviewing accounts and daily tasks",
         selectDefault: "-- Select SS Account --",
         tagCons: "Target: 12 classes/mo",
@@ -1189,12 +1201,12 @@
         kpiGap: "Target Gap (to 80%)",
         kpiEc: "English Club Eligible",
         secFtTitle: "Fixed Teacher & 80% Benchmark Analytics",
-        secFtSub: "Comparing current teacher fixation rates against the team 80% strategic target",
+        secFtSub: "Comparing current teacher fixation rates against the team 80% strategic target (>=12 balance)",
         secConsTitle: "Attendance & Class Consumption Distribution",
         secConsSub: "Student distribution by classes taken this month to pinpoint inactive accounts",
         secTableTitle: "Team Performance & Target Gap Leaderboard",
         thEmp: "Employee (SS) ⇕",
-        thTotal: "Total Students ⇕",
+        thTotal: "Eligible (>=12) ⇕",
         thFixed: "Fixed Currently ⇕",
         thPct: "Current % ⇕",
         thTarget: "Target (80%) ⇕",
@@ -1207,7 +1219,6 @@
       applyLanguage(currentLang);
       setupEventListeners();
 
-      // Ensure sync icon is totally static initially
       const syncIcon = document.getElementById("icon-sync");
       if (syncIcon) syncIcon.classList.remove("rotating-sync");
 
@@ -1216,12 +1227,25 @@
       if (cached && cachedEmps) {
         try {
           appData = JSON.parse(cached);
+          applySavedOverridesToData();
           populateEmployeeDropdown(JSON.parse(cachedEmps));
         } catch(e) {}
       }
 
       fetchSheetCentralData(false);
     });
+
+    function applySavedOverridesToData() {
+      if (!appData || !savedOverrides) return;
+      appData.forEach(d => {
+        const ov = savedOverrides[d.studentId];
+        if (ov) {
+          if (ov.refused !== undefined) d.refusedToFix = ov.refused;
+          if (ov.attended !== undefined) d.attendedEC = ov.attended;
+          if (ov.deadCase !== undefined) d.deadCase = ov.deadCase;
+        }
+      });
+    }
 
     function setupEventListeners() {
       document.getElementById("btn-theme").addEventListener("click", () => {
@@ -1298,6 +1322,15 @@
             <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
             <option value="YES" ${val==='YES'?'selected':''}>نعم (Yes)</option>
             <option value="NO" ${val==='NO'?'selected':''}>لا (No)</option>
+          </select>
+        `;
+      } else if (type === "select_dead") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="DEAD" ${val==='DEAD'?'selected':''}>حالة خاملة فقط</option>
+            <option value="ACTIVE" ${val==='ACTIVE'?'selected':''}>نشط فقط (غير خامل)</option>
           </select>
         `;
       } else if (type === "select_leave") {
@@ -1398,6 +1431,8 @@
         
         if (json && json.success && json.data && json.data.length > 0) {
           appData = json.data;
+          applySavedOverridesToData();
+
           appData.forEach(d => {
             if (d.refusedToFix || d.attendedEC || d.deadCase) {
               savedOverrides[d.studentId] = {
@@ -1603,7 +1638,6 @@
       return String(val).slice(0, 10);
     }
 
-    // Active Visited Lead Highlighter
     function highlightRowForStudent(studentId) {
       activeOpenedLeadId = studentId;
       localStorage.setItem("active_lead_id", studentId);
@@ -1644,7 +1678,7 @@
       `;
     }
 
-    // Two-Way Sync (Supports Inactive/Dead Case flag)
+    // Fixed & Reliable Two-Way Sync for Dead Cases and Overrides
     async function syncFieldUpdate(studentId, action, value) {
       try {
         const item = appData.find(d => d.studentId === studentId);
@@ -1662,7 +1696,6 @@
         localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
         localStorage.setItem("cached_app_data", JSON.stringify(appData));
 
-        // Dimming effect immediate toggle
         const row = document.getElementById(`row-lead-${studentId}`);
         if (row && action === "updateDeadCase") {
           if (value) row.classList.add("row-dead-case");
@@ -1702,7 +1735,7 @@
     }
 
     // -------------------------------------------------------------
-    // Executive Top View & Analytics
+    // Executive Top View & Analytics (Excludes Balance < 12 from Fixed Target)
     // -------------------------------------------------------------
     function renderExecutiveTopView() {
       if (!appData || appData.length === 0) return;
@@ -1711,6 +1744,7 @@
       const targetDataset = selectedEmp === "ALL" ? appData : appData.filter(s => s.ss === selectedEmp);
 
       const totalStudents = targetDataset.length;
+      let eligibleForFTTotal = 0; // Balance >= 12
       let fixedYes = 0, onTrackCount = 0, behindCount = 0, frozenCount = 0, ecEligible = 0;
       const cutoffEC = new Date("2026-05-01");
       const currentYM = `${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}`;
@@ -1719,9 +1753,15 @@
       const empStats = {};
 
       targetDataset.forEach(s => {
-        if (!empStats[s.ss]) empStats[s.ss] = { total: 0, fixed: 0, onTrack: 0, behind: 0, frozen: 0 };
+        if (!empStats[s.ss]) empStats[s.ss] = { total: 0, eligibleFT: 0, fixed: 0, onTrack: 0, behind: 0, frozen: 0 };
         const st = empStats[s.ss];
         st.total++;
+
+        const isEligibleForFT = (s.balance >= 12);
+        if (isEligibleForFT) {
+          eligibleForFTTotal++;
+          st.eligibleFT++;
+        }
 
         const isFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
         if (isFixed) { fixedYes++; st.fixed++; }
@@ -1743,12 +1783,13 @@
         else classBins["4+"]++;
       });
 
-      const teamTarget80 = Math.round(totalStudents * 0.8);
+      // Target 80% is calculated strictly on students with Balance >= 12
+      const teamTarget80 = Math.round(eligibleForFTTotal * 0.8);
       const teamGap = Math.max(0, teamTarget80 - fixedYes);
-      const currentFtPct = totalStudents > 0 ? Math.round((fixedYes / totalStudents) * 100) : 0;
+      const currentFtPct = eligibleForFTTotal > 0 ? Math.round((fixedYes / eligibleForFTTotal) * 100) : 0;
 
       document.getElementById("exec-kpi-total").innerText = totalStudents.toLocaleString();
-      document.getElementById("exec-kpi-ft-pct").innerText = `${currentFtPct}% (${fixedYes})`;
+      document.getElementById("exec-kpi-ft-pct").innerText = `${currentFtPct}% (${fixedYes}/${eligibleForFTTotal})`;
       document.getElementById("exec-kpi-gap").innerText = `${teamGap} ${currentLang === 'ar' ? 'طالب' : 'students'}`;
       document.getElementById("exec-kpi-ec").innerText = ecEligible.toLocaleString();
 
@@ -1788,8 +1829,13 @@
       const textColor = isDark ? "#f8fafc" : "#0f172a";
       const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
 
-      const empKeys = Object.keys(empStats).sort((a,b) => (empStats[b].fixed / empStats[b].total) - (empStats[a].fixed / empStats[a].total));
-      const ftPercentages = empKeys.map(k => Math.round((empStats[k].fixed / empStats[k].total) * 100));
+      const empKeys = Object.keys(empStats).sort((a,b) => {
+        const pctB = empStats[b].eligibleFT > 0 ? (empStats[b].fixed / empStats[b].eligibleFT) : 0;
+        const pctA = empStats[a].eligibleFT > 0 ? (empStats[a].fixed / empStats[a].eligibleFT) : 0;
+        return pctB - pctA;
+      });
+      
+      const ftPercentages = empKeys.map(k => empStats[k].eligibleFT > 0 ? Math.round((empStats[k].fixed / empStats[k].eligibleFT) * 100) : 0);
 
       destroyChart("chart-ft-analytics");
       const ctxFT = document.getElementById("chart-ft-analytics");
@@ -1799,7 +1845,7 @@
           data: {
             labels: empKeys.map(k => k.replace("EGSS-", "").replace("EGCC-", "")),
             datasets: [{
-              label: 'Fixed Teacher %',
+              label: 'Fixed Teacher % (Eligible >= 12)',
               data: ftPercentages,
               backgroundColor: ftPercentages.map(p => p >= 80 ? '#10b981' : (p >= 62 ? '#0284c7' : '#f59e0b')),
               borderRadius: 6,
@@ -1899,9 +1945,10 @@
 
       const empStats = {};
       targetDataset.forEach(s => {
-        if (!empStats[s.ss]) empStats[s.ss] = { total: 0, fixed: 0 };
+        if (!empStats[s.ss]) empStats[s.ss] = { total: 0, eligibleFT: 0, fixed: 0 };
         const st = empStats[s.ss];
         st.total++;
+        if (s.balance >= 12) st.eligibleFT++;
         if (s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes") st.fixed++;
       });
 
@@ -1918,17 +1965,21 @@
       const tbody = document.getElementById("tbody-exec");
       tbody.innerHTML = "";
 
-      const sortedEmps = Object.keys(empStats).sort((a,b) => (empStats[b].fixed / empStats[b].total) - (empStats[a].fixed / empStats[a].total));
+      const sortedEmps = Object.keys(empStats).sort((a,b) => {
+        const pctB = empStats[b].eligibleFT > 0 ? (empStats[b].fixed / empStats[b].eligibleFT) : 0;
+        const pctA = empStats[a].eligibleFT > 0 ? (empStats[a].fixed / empStats[a].eligibleFT) : 0;
+        return pctB - pctA;
+      });
 
       sortedEmps.forEach(emp => {
         const st = empStats[emp];
-        const ftPct = Math.round((st.fixed / st.total) * 100);
-        const target80Count = Math.round(st.total * 0.8);
+        const ftPct = st.eligibleFT > 0 ? Math.round((st.fixed / st.eligibleFT) * 100) : 0;
+        const target80Count = Math.round(st.eligibleFT * 0.8);
         const gap = Math.max(0, target80Count - st.fixed);
 
         if (empFilter && !emp.toLowerCase().includes(empFilter)) return;
-        if (!isNaN(totalMin) && st.total < totalMin) return;
-        if (!isNaN(totalMax) && st.total > totalMax) return;
+        if (!isNaN(totalMin) && st.eligibleFT < totalMin) return;
+        if (!isNaN(totalMax) && st.eligibleFT > totalMax) return;
         if (!isNaN(fixedMin) && st.fixed < fixedMin) return;
         if (!isNaN(fixedMax) && st.fixed > fixedMax) return;
         if (!isNaN(pctMin) && ftPct < pctMin) return;
@@ -1939,7 +1990,7 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${emp}</strong></td>
-          <td>${st.total}</td>
+          <td>${st.eligibleFT} <span style="font-size:0.75rem; color:var(--text-muted);">(${st.total})</span></td>
           <td><strong style="color:var(--primary)">${st.fixed}</strong></td>
           <td><span class="badge ${ftPct >= 80 ? 'badge-on-track' : (ftPct >= 62 ? 'badge-neutral' : 'badge-behind')}">${ftPct}%</span></td>
           <td>${target80Count}</td>
@@ -1968,7 +2019,7 @@
     }
 
     // -------------------------------------------------------------
-    // Subpages Rendering with Inactive (Dead Case) Support
+    // Subpages Rendering with Filters & Inactive Support
     // -------------------------------------------------------------
     function renderConsumptionPage() {
       applyConsumptionFilters();
@@ -1989,8 +2040,9 @@
       const balMax = parseFloat(activeFilters.c_bal_max);
       const ftFilter = activeFilters.c_ft;
       const leaveFilter = activeFilters.c_leave;
+      const deadFilter = activeFilters.c_dead;
 
-      let onTrack = 0, behind = 0, frozen = 0;
+      let onTrack = 0, behind = 0, frozen = 0, deadCount = 0;
 
       document.getElementById("target-indicator").innerText = 
         currentLang === "ar"
@@ -2000,6 +2052,7 @@
       students.forEach(s => {
         const isFrozen = s.monthlyLeave;
         const isOnTrack = s.classesThisMonth >= targetBenchmark;
+        if (s.deadCase) deadCount++;
         if (isFrozen) frozen++;
         else if (isOnTrack) onTrack++;
         else behind++;
@@ -2023,6 +2076,9 @@
 
         if (leaveFilter === "FROZEN" && !isFrozen) return;
         if (leaveFilter === "ACTIVE" && isFrozen) return;
+
+        if (deadFilter === "DEAD" && !s.deadCase) return;
+        if (deadFilter === "ACTIVE" && s.deadCase) return;
 
         const pct = Math.min(100, Math.round((s.classesThisMonth / 12) * 100));
         const badgeClass = isFrozen ? "badge-frozen" : (isOnTrack ? "badge-on-track" : "badge-behind");
@@ -2070,6 +2126,7 @@
       document.getElementById("kpi-cons-ontrack").innerText = onTrack;
       document.getElementById("kpi-cons-behind").innerText = behind;
       document.getElementById("kpi-cons-frozen").innerText = frozen;
+      document.getElementById("kpi-cons-dead").innerText = deadCount;
       lucide.createIcons();
     }
 
@@ -2079,7 +2136,7 @@
       activeFilters.c_this_min = ""; activeFilters.c_this_max = "";
       activeFilters.c_last_min = ""; activeFilters.c_last_max = "";
       activeFilters.c_bal_min = ""; activeFilters.c_bal_max = "";
-      activeFilters.c_ft = "ALL"; activeFilters.c_leave = "ALL";
+      activeFilters.c_ft = "ALL"; activeFilters.c_leave = "ALL"; activeFilters.c_dead = "ALL";
       applyConsumptionFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
@@ -2101,6 +2158,7 @@
       const lastMax = parseFloat(activeFilters.f_last_max);
       const stageFilter = (activeFilters.f_stage || "").trim().toLowerCase();
       const refusedFilter = activeFilters.f_refused;
+      const deadFilter = activeFilters.f_dead;
 
       let noFt = 0, hasFt = 0, refusedCount = 0;
 
@@ -2123,6 +2181,9 @@
 
         if (refusedFilter === "REFUSED" && !s.refusedToFix) return;
         if (refusedFilter === "NOT_REFUSED" && s.refusedToFix) return;
+
+        if (deadFilter === "DEAD" && !s.deadCase) return;
+        if (deadFilter === "ACTIVE" && s.deadCase) return;
 
         const isVisited = s.studentId === activeOpenedLeadId;
         const isDead = s.deadCase;
@@ -2165,7 +2226,7 @@
       activeFilters.f_status = "ALL";
       activeFilters.f_count_min = ""; activeFilters.f_count_max = "";
       activeFilters.f_last_min = ""; activeFilters.f_last_max = "";
-      activeFilters.f_stage = ""; activeFilters.f_refused = "ALL";
+      activeFilters.f_stage = ""; activeFilters.f_refused = "ALL"; activeFilters.f_dead = "ALL";
       applyFixedTeacherFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
@@ -2252,8 +2313,17 @@
       const isAsc = table.getAttribute(`data-sort-${colIdx}`) !== "asc";
 
       rows.sort((a, b) => {
-        const valA = a.children[colIdx].innerText.trim();
-        const valB = b.children[colIdx].innerText.trim();
+        let valA = a.children[colIdx].innerText.trim();
+        let valB = b.children[colIdx].innerText.trim();
+
+        // Handle Checkbox values sorting for dead case / sync columns
+        const chkA = a.children[colIdx].querySelector("input[type='checkbox']");
+        const chkB = b.children[colIdx].querySelector("input[type='checkbox']");
+        if (chkA && chkB) {
+          valA = chkA.checked ? "1" : "0";
+          valB = chkB.checked ? "1" : "0";
+        }
+
         const numA = parseFloat(valA);
         const numB = parseFloat(valB);
 
