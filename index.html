@@ -454,10 +454,12 @@
       word-break: normal;
       min-width: 92px;
       
-      /* Sticky Header */
-      position: sticky;
-      top: 73px;
-      z-index: 25;
+      /* Keep table headings in normal flow to prevent overlap with the first data row.
+         The table sits inside a horizontal-scroll container, where vertical sticky
+         positioning can cause the heading to cover the first row. */
+      position: relative;
+      top: auto;
+      z-index: 1;
       box-shadow: 0 2px 4px rgba(0,0,0,0.15);
     }
     th:last-child { border-inline-end: none; }
