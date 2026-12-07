@@ -528,10 +528,10 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--table-stripe); }
 
-    /* Automatic numbering for every data table */
-    table tbody { counter-reset: data-row; }
+    /* Automatic numbering for every data table: increment once per body row */
+    table tbody { counter-reset: data-row 0; }
+    table tbody tr { counter-increment: data-row 1; }
     table tbody tr td:first-child::before {
-      counter-increment: data-row;
       content: counter(data-row);
       display: inline-flex;
       align-items: center;
