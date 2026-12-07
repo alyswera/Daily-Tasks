@@ -429,11 +429,13 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       width: 100%;
-      overflow: visible;
+      overflow-x: auto;
+      overflow-y: visible;
     }
     table {
-      width: 100%;
-      table-layout: fixed;
+      width: max-content;
+      min-width: 100%;
+      table-layout: auto;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 0.83rem;
@@ -449,7 +451,8 @@
       border-bottom: 2px solid var(--table-border);
       border-inline-end: 1px solid var(--table-border);
       white-space: normal;
-      word-break: break-word;
+      word-break: normal;
+      min-width: 92px;
       
       /* Sticky Header */
       position: sticky;
@@ -518,11 +521,56 @@
       border-inline-end: 1px solid var(--table-border);
       font-weight: 600;
       white-space: normal;
-      word-break: break-word;
+      word-break: normal;
+      min-width: 92px;
     }
     td:last-child { border-inline-end: none; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--table-stripe); }
+
+    /* Automatic numbering for every data table */
+    table tbody { counter-reset: data-row; }
+    table tbody tr td:first-child::before {
+      counter-increment: data-row;
+      content: counter(data-row);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      margin-inline-end: 7px;
+      border-radius: 6px;
+      background: var(--table-header);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 900;
+      vertical-align: middle;
+    }
+
+    /* English Club manual ineligibility */
+    tr.ec-ineligible-row td {
+      opacity: 0.48;
+      filter: grayscale(0.35);
+    }
+    tr.ec-ineligible-row:hover td { opacity: 0.72; }
+    .ec-level-select {
+      min-width: 76px;
+      max-width: 90px;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      font: inherit;
+      font-weight: 700;
+      text-align: center;
+    }
+    .ec-not-eligible-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--danger);
+      cursor: pointer;
+    }
 
     /* Visited Row Feedback */
     tr.lead-visited-active td {
@@ -1077,6 +1125,7 @@
       <div class="kpi-row">
         <div class="kpi-card"><span class="kpi-label" id="kpi-e-eligible">إجمالي المؤهلين (شرط 05/2026)</span><span class="kpi-value" id="kpi-ec-eligible">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-e-attended">حضروا هذا الشهر</span><span class="kpi-value" style="color:var(--success)" id="kpi-ec-attended">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="kpi-e-ineligible">غير مؤهلين</span><span class="kpi-value" style="color:var(--danger)" id="kpi-ec-ineligible">0</span></div>
       </div>
 
       <div class="controls-bar">
@@ -1097,11 +1146,14 @@
       <div class="table-container">
         <table id="ec-table">
           <colgroup>
-            <col style="width: 25%;">
-            <col style="width: 20%;">
-            <col style="width: 20%;">
-            <col style="width: 20%;">
-            <col style="width: 15%;">
+            <col style="width: 180px;">
+            <col style="width: 130px;">
+            <col style="width: 105px;">
+            <col style="width: 100px;">
+            <col style="width: 180px;">
+            <col style="width: 130px;">
+            <col style="width: 100px;">
+            <col style="width: 115px;">
           </colgroup>
           <thead>
             <tr>
@@ -1112,15 +1164,17 @@
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('e_order', 'text', 'تاريخ الشراء')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
+              <th><span class="th-sort-title" onclick="sortTable('ec-table', 2)" id="th-e-classes">عدد الحصص ⇕</span></th>
+              <th><span id="th-e-level">المستوى</span></th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('ec-table', 2)" id="th-e-task">EC SOP Task ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 4)" id="th-e-task">EC SOP Task ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('e_task', 'text', 'مهمة النادي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('ec-table', 3)" id="th-e-due">EC SOP Due ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 5)" id="th-e-due">EC SOP Due ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('e_due', 'text', 'الموعد')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -1130,6 +1184,7 @@
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('e_att', 'select_att', 'حالة الحضور')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
+              <th><span id="th-e-ineligible-col">غير مؤهل</span></th>
             </tr>
           </thead>
           <tbody id="tbody-ec"></tbody>
@@ -1284,6 +1339,10 @@
         thFDead: "حالة خاملة ⇕",
 
         thEOrder: "أول شراء ⇕",
+        thEClasses: "عدد الحصص ⇕",
+        thELevel: "المستوى",
+        thEIneligible: "غير مؤهل",
+        kpiEIneligible: "غير مؤهلين",
         thETask: "EC SOP Task ⇕",
         thEDue: "EC SOP Due ⇕",
         thEAttended: "حضور الشهر"
@@ -1360,6 +1419,10 @@
         thFDead: "Dead Case ⇕",
 
         thEOrder: "First Order ⇕",
+        thEClasses: "Classes This Month ⇕",
+        thELevel: "Level",
+        thEIneligible: "Not Eligible",
+        kpiEIneligible: "Not Eligible",
         thETask: "EC SOP Task ⇕",
         thEDue: "EC SOP Due ⇕",
         thEAttended: "Month Attendance"
@@ -1394,6 +1457,8 @@
         if (ov) {
           if (ov.refused !== undefined) d.refusedToFix = ov.refused;
           if (ov.attended !== undefined) d.attendedEC = ov.attended;
+          if (ov.ecNotEligible !== undefined) d.ecNotEligible = ov.ecNotEligible;
+          if (ov.ecLevel !== undefined) d.ecLevel = ov.ecLevel;
           if (ov.deadCase !== undefined) d.deadCase = ov.deadCase;
           if (ov.fixedTeacher !== undefined) {
             d.fixedTeacher = ov.fixedTeacher;
@@ -1747,6 +1812,8 @@
                 actionToday: row[idxAction] || "",
                 refusedToFix: ov.refused !== undefined ? ov.refused : false,
                 attendedEC: ov.attended !== undefined ? ov.attended : false,
+                ecNotEligible: ov.ecNotEligible !== undefined ? ov.ecNotEligible : false,
+                ecLevel: ov.ecLevel || "",
                 deadCase: ov.deadCase !== undefined ? ov.deadCase : false
               });
             }
@@ -1863,6 +1930,8 @@
         if (item) {
           if (action === "updateRefused") item.refusedToFix = value;
           if (action === "updateAttended") item.attendedEC = value;
+          if (action === "updateECNotEligible") item.ecNotEligible = value;
+          if (action === "updateECLevel") item.ecLevel = value;
           if (action === "updateDeadCase") item.deadCase = value;
           if (action === "updateFixedTeacher") item.fixedTeacher = value;
         }
@@ -1870,6 +1939,8 @@
         if (!savedOverrides[studentId]) savedOverrides[studentId] = {};
         if (action === "updateRefused") savedOverrides[studentId].refused = value;
         if (action === "updateAttended") savedOverrides[studentId].attended = value;
+        if (action === "updateECNotEligible") savedOverrides[studentId].ecNotEligible = value;
+        if (action === "updateECLevel") savedOverrides[studentId].ecLevel = value;
         if (action === "updateDeadCase") savedOverrides[studentId].deadCase = value;
         if (action === "updateFixedTeacher") savedOverrides[studentId].fixedTeacher = value;
 
@@ -2586,63 +2657,85 @@
 
       const now = new Date();
       const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      
-      let eligibleCount = 0, attendedCount = 0;
+      const cutoffDate = new Date("2026-05-01");
+
+      let eligibleCount = 0, attendedCount = 0, ineligibleCount = 0;
       let visibleCount = 0, visibleAttended = 0;
+      const clubStudents = [];
 
       students.forEach(s => {
         if (!s.firstOrderDate) return;
-        
         const orderDate = new Date(s.firstOrderDate);
-        const cutoffDate = new Date("2026-05-01");
-
-        const isAfterMay2026 = orderDate >= cutoffDate;
         const isCurrentMonth = s.firstOrderDate.startsWith(currentYearMonth);
-
-        if (isAfterMay2026 && !isCurrentMonth) {
+        if (orderDate >= cutoffDate && !isCurrentMonth) {
           eligibleCount++;
           if (s.attendedEC) attendedCount++;
+          if (s.ecNotEligible) ineligibleCount++;
 
           if (query && !s.studentId.toLowerCase().includes(query)) return;
           if (orderFilter && !s.firstOrderDate.toLowerCase().includes(orderFilter)) return;
-          if (taskFilter && !s.ecSop.toLowerCase().includes(taskFilter)) return;
-          if (dueFilter && !s.ecSopDue.toLowerCase().includes(dueFilter)) return;
+          if (taskFilter && !String(s.ecSop || "").toLowerCase().includes(taskFilter)) return;
+          if (dueFilter && !String(s.ecSopDue || "").toLowerCase().includes(dueFilter)) return;
           if (attFilter === "ATTENDED" && !s.attendedEC) return;
           if (attFilter === "NOT_ATTENDED" && s.attendedEC) return;
-
-          visibleCount++;
-          if (s.attendedEC) visibleAttended++;
-
-          const isVisited = s.studentId === activeOpenedLeadId;
-
-          const tr = document.createElement("tr");
-          tr.id = `row-lead-${s.studentId}`;
-          if (isVisited) tr.className = "lead-visited-active";
-
-          tr.innerHTML = `
-            <td>${renderLeadIdCell(s.studentId)}</td>
-            <td>${s.firstOrderDate}</td>
-            <td>${s.ecSop || '-'}</td>
-            <td>${s.ecSopDue || '-'}</td>
-            <td>
-              <input type="checkbox" class="sync-check" ${s.attendedEC ? 'checked' : ''} 
-                     onchange="syncFieldUpdate('${s.studentId}', 'updateAttended', this.checked)">
-            </td>
-          `;
-          tbody.appendChild(tr);
+          clubStudents.push(s);
         }
       });
 
-      document.getElementById("kpi-ec-eligible").innerText = eligibleCount;
+      // Keep manually ineligible students at the bottom, regardless of normal ordering.
+      clubStudents.sort((a, b) => Number(!!a.ecNotEligible) - Number(!!b.ecNotEligible));
+
+      clubStudents.forEach(s => {
+        visibleCount++;
+        if (s.attendedEC) visibleAttended++;
+        const isVisited = s.studentId === activeOpenedLeadId;
+        const tr = document.createElement("tr");
+        tr.id = `row-lead-${s.studentId}`;
+        const rowClasses = [];
+        if (isVisited) rowClasses.push("lead-visited-active");
+        if (s.ecNotEligible) rowClasses.push("ec-ineligible-row");
+        tr.className = rowClasses.join(" ");
+
+        const levelOptions = ["", "0", "1", "2", "3", "4+"];
+        const levelLabel = currentLang === "ar" ? "اختر" : "Select";
+        const levelSelect = `<select class="ec-level-select" aria-label="Student level" onchange="syncFieldUpdate('${s.studentId}', 'updateECLevel', this.value)">
+          ${levelOptions.map(level => `<option value="${level}" ${String(s.ecLevel || "") === level ? "selected" : ""}>${level || levelLabel}</option>`).join("")}
+        </select>`;
+
+        tr.innerHTML = `
+          <td>${renderLeadIdCell(s.studentId)}</td>
+          <td>${s.firstOrderDate}</td>
+          <td><strong>${Number(s.classesThisMonth) || 0}</strong></td>
+          <td>${levelSelect}</td>
+          <td>${s.ecSop || '-'}</td>
+          <td>${s.ecSopDue || '-'}</td>
+          <td>
+            <input type="checkbox" class="sync-check" ${s.attendedEC ? 'checked' : ''}
+                   onchange="syncFieldUpdate('${s.studentId}', 'updateAttended', this.checked)">
+          </td>
+          <td>
+            <input type="checkbox" class="ec-not-eligible-check" ${s.ecNotEligible ? 'checked' : ''}
+                   title="${currentLang === 'ar' ? 'تحديد كغير مؤهل' : 'Mark as not eligible'}"
+                   onchange="syncFieldUpdate('${s.studentId}', 'updateECNotEligible', this.checked); applyEnglishClubFilters()">
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("kpi-ec-eligible").innerText = eligibleCount - ineligibleCount;
       document.getElementById("kpi-ec-attended").innerText = attendedCount;
+      document.getElementById("kpi-ec-ineligible").innerText = ineligibleCount;
 
       tfoot.innerHTML = `
         <tr>
           <td>${currentLang === 'ar' ? 'الإجمالي (' + visibleCount + ')' : 'Total (' + visibleCount + ')'}</td>
           <td>-</td>
+          <td>${currentLang === 'ar' ? 'حصص الشهر:' : 'Month classes:'}</td>
+          <td>-</td>
           <td>-</td>
           <td>-</td>
           <td>${currentLang === 'ar' ? 'حضروا:' : 'Attended:'} ${visibleAttended}</td>
+          <td>${currentLang === 'ar' ? 'غير مؤهل:' : 'Not eligible:'} ${ineligibleCount}</td>
         </tr>
       `;
 
@@ -2666,6 +2759,11 @@
       const isAsc = table.getAttribute(`data-sort-${colIdx}`) !== "asc";
 
       rows.sort((a, b) => {
+        if (tableId === "ec-table") {
+          const excludedA = !!a.querySelector(".ec-not-eligible-check")?.checked;
+          const excludedB = !!b.querySelector(".ec-not-eligible-check")?.checked;
+          if (excludedA !== excludedB) return excludedA ? 1 : -1;
+        }
         let valA = a.children[colIdx].innerText.trim();
         let valB = b.children[colIdx].innerText.trim();
 
@@ -2812,6 +2910,10 @@
       document.getElementById("th-f-dead").innerText = t.thFDead;
 
       document.getElementById("th-e-order").innerText = t.thEOrder;
+      document.getElementById("th-e-classes").innerText = t.thEClasses;
+      document.getElementById("th-e-level").innerText = t.thELevel;
+      document.getElementById("th-e-ineligible-col").innerText = t.thEIneligible;
+      document.getElementById("kpi-e-ineligible").innerText = t.kpiEIneligible;
       document.getElementById("th-e-task").innerText = t.thETask;
       document.getElementById("th-e-due").innerText = t.thEDue;
       document.getElementById("th-e-attended").innerText = t.thEAttended;
