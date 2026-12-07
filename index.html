@@ -312,6 +312,48 @@
     .att-num { font-size: 1.5rem; font-weight: 900; }
     .att-lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-top: 0.2rem; }
 
+    /* Compact Interactive Class Filter Bar Above Consumption Table */
+    .mini-dist-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 768px) {
+      .mini-dist-filter-bar { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+    }
+    .mini-dist-card {
+      background: var(--surface);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      user-select: none;
+    }
+    .mini-dist-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .mini-dist-card.active-filter {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .mini-dist-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .mini-dist-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 800;
+      margin-top: 0.25rem;
+    }
+
     /* Controls Bar */
     .controls-bar {
       display: flex;
@@ -852,6 +894,9 @@
           </button>
         </div>
       </div>
+
+      <!-- Compact Interactive Class Filter Bar Above Table -->
+      <div class="mini-dist-filter-bar" id="consumption-mini-dist-bar"></div>
 
       <div class="table-container">
         <table id="consumption-table">
@@ -2182,8 +2227,68 @@
       applyConsumptionFilters();
     }
 
+    // Interactive Quick Filter from Class Mini-Cards
+    function quickFilterByClassCount(minVal, maxVal) {
+      if (activeFilters.c_this_min === String(minVal) && activeFilters.c_this_max === String(maxVal)) {
+        activeFilters.c_this_min = "";
+        activeFilters.c_this_max = "";
+      } else {
+        activeFilters.c_this_min = String(minVal);
+        activeFilters.c_this_max = String(maxVal);
+      }
+      applyConsumptionFilters();
+    }
+
+    function renderMiniConsumptionDistributionBar(students) {
+      const container = document.getElementById("consumption-mini-dist-bar");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const total = students.length;
+      const bins = { 0: 0, 1: 0, 2: 0, 3: 0, maxPlus: 0 };
+
+      students.forEach(s => {
+        const c = s.classesThisMonth;
+        if (c === 0) bins[0]++;
+        else if (c === 1) bins[1]++;
+        else if (c === 2) bins[2]++;
+        else if (c === 3) bins[3]++;
+        else if (c >= targetBenchmark) bins.maxPlus++;
+        else bins.maxPlus++;
+      });
+
+      const maxLabel = `${targetBenchmark}+`;
+      const cardConfigs = [
+        { key: 0, min: 0, max: 0, label: currentLang === 'ar' ? "0 حصة" : "0 Classes", color: "var(--danger)" },
+        { key: 1, min: 1, max: 1, label: currentLang === 'ar' ? "1 حصة" : "1 Class", color: "var(--warning)" },
+        { key: 2, min: 2, max: 2, label: currentLang === 'ar' ? (currentLang==='ar'?"2 حصص":"2 Classes") : "2 Classes", color: "var(--primary)" },
+        { key: 3, min: 3, max: 3, label: currentLang === 'ar' ? (currentLang==='ar'?"3 حصص":"3 Classes") : "3 Classes", color: "var(--purple)" },
+        { key: 'maxPlus', min: targetBenchmark, max: 999, label: currentLang === 'ar' ? `${maxLabel} حصص` : `${maxLabel} Classes`, color: "var(--success)" }
+      ];
+
+      const currentMin = activeFilters.c_this_min;
+      const currentMax = activeFilters.c_this_max;
+
+      cardConfigs.forEach(cfg => {
+        const count = cfg.key === 'maxPlus' ? bins.maxPlus : (bins[cfg.key] || 0);
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        const isActive = (currentMin === String(cfg.min) && currentMax === String(cfg.max));
+
+        const card = document.createElement("div");
+        card.className = `mini-dist-card ${isActive ? 'active-filter' : ''}`;
+        card.onclick = () => quickFilterByClassCount(cfg.min, cfg.max);
+        card.innerHTML = `
+          <div class="mini-dist-num" style="color:${cfg.color}">${count.toLocaleString()}</div>
+          <div class="mini-dist-lbl">${cfg.label} (${pct}%)</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
     function applyConsumptionFilters() {
       const students = getFilteredData();
+      renderMiniConsumptionDistributionBar(students);
+
       const tbody = document.getElementById("tbody-consumption");
       const tfoot = document.getElementById("tfoot-consumption");
       tbody.innerHTML = "";
