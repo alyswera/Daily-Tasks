@@ -538,6 +538,14 @@
       font-weight: 800;
       white-space: nowrap;
     }
+    .badge-interactive {
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .badge-interactive:hover {
+      transform: scale(1.06);
+    }
     .badge-on-track { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid var(--success); }
     .badge-behind { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
     .badge-frozen { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
@@ -890,7 +898,7 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('consumption-table', 5)">جدول ثابت ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 5)" id="th-c-ft">جدول ثابت ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_ft', 'select_yesno', 'جدول ثابت')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -902,7 +910,7 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('consumption-table', 7)">حالة خاملة ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 7)" id="th-c-dead">حالة خاملة ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_dead', 'select_dead', 'حالة خاملة')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -923,7 +931,7 @@
         </div>
       </div>
 
-      <!-- Updated KPI Row with Eligible Count and FT Percentage -->
+      <!-- KPI Row -->
       <div class="kpi-row">
         <div class="kpi-card"><span class="kpi-label" id="kpi-f-eligible">المؤهلين (رصيد > 0)</span><span class="kpi-value" style="color:var(--primary)" id="kpi-ft-eligible">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-f-yes">لديهم معلم مثبت</span><span class="kpi-value" style="color:var(--success)" id="kpi-has-ft">0</span></div>
@@ -950,13 +958,14 @@
       <div class="table-container">
         <table id="fixed-table">
           <colgroup>
-            <col style="width: 20%;">
+            <col style="width: 18%;">
+            <col style="width: 12%;">
             <col style="width: 13%;">
-            <col style="width: 13%;">
-            <col style="width: 13%;">
-            <col style="width: 13%;">
-            <col style="width: 13%;">
-            <col style="width: 15%;">
+            <col style="width: 11%;">
+            <col style="width: 11%;">
+            <col style="width: 12%;">
+            <col style="width: 11%;">
+            <col style="width: 12%;">
           </colgroup>
           <thead>
             <tr>
@@ -975,13 +984,19 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 3)" id="th-f-last">الشهر الماضي ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 3)" id="th-f-bal">الرصيد المتبقي ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_bal', 'range', 'الرصيد المتبقي')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 4)" id="th-f-last">الشهر الماضي ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_last', 'range', 'حضور الشهر الماضي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 4)" id="th-f-stage">المرحلة ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 5)" id="th-f-stage">المرحلة ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_stage', 'text', 'المرحلة (Stage)')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -993,7 +1008,7 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 6)">حالة خاملة ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 7)" id="th-f-dead">حالة خاملة ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_dead', 'select_dead', 'حالة خاملة')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -1142,7 +1157,7 @@
     const activeFilters = {
       c_pace: "ALL", c_this_min: "", c_this_max: "", c_last_min: "", c_last_max: "",
       c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_leave: "ALL", c_dead: "ALL",
-      f_status: "ALL", f_count_min: "", f_count_max: "", f_last_min: "", f_last_max: "",
+      f_status: "ALL", f_count_min: "", f_count_max: "", f_bal_min: "", f_bal_max: "", f_last_min: "", f_last_max: "",
       f_stage: "", f_refused: "ALL", f_dead: "ALL",
       e_order: "", e_task: "", e_due: "", e_att: "ALL",
       exec_emp: "", exec_total_min: "", exec_total_max: "", exec_fixed_min: "", exec_fixed_max: "",
@@ -1188,7 +1203,45 @@
         thFixed: "معلم ثابت حالياً ⇕",
         thPct: "النسبة الحالية ⇕",
         thTarget: "المطلوب (80%) ⇕",
-        thGap: "الفجوة المتبقية ⇕"
+        thGap: "الفجوة المتبقية ⇕",
+        
+        // Page specific headers & KPIs
+        txtConsPageTitle: "متابعة استهلاك الحصص (Class Consumption)",
+        txtFtPageTitle: "إدارة المعلم الثابت (Fixed Teacher)",
+        txtEcPageTitle: "النادي الإنجليزي (English Club)",
+        
+        kpiCEligible: "إجمالي الطلاب",
+        kpiCOnTrack: "ملتزم بالوتيرة",
+        kpiCBehind: "متأخر عن الوتيرة",
+        kpiCFrozen: "حسابات مجمدة",
+        kpiCDead: "حالات خاملة (Dead)",
+
+        kpiFEligible: "المؤهلين (رصيد > 0)",
+        kpiFHasFt: "لديهم معلم مثبت",
+        kpiFPctVal: "نسبة المعلم الثابت %",
+        kpiFNoFt: "بدون معلم ثابت",
+        kpiFRefused: "رافض للتثبيت (Refused)",
+
+        thCPace: "حالة الوتيرة ⇕",
+        thCThis: "تقدم الشهر ⇕",
+        thCLast: "الشهر السابق ⇕",
+        thCBal: "الرصيد المتبقي ⇕",
+        thCFt: "جدول ثابت ⇕",
+        thCLeave: "التجميد ⇕",
+        thCDead: "حالة خاملة ⇕",
+
+        thFStatus: "المعلم الثابت ⇕",
+        thFCount: "المثبتين (#) ⇕",
+        thFBal: "الرصيد المتبقي ⇕",
+        thFLast: "الشهر الماضي ⇕",
+        thFStage: "المرحلة ⇕",
+        thFRefused: "رفض التثبيت",
+        thFDead: "حالة خاملة ⇕",
+
+        thEOrder: "أول شراء ⇕",
+        thETask: "EC SOP Task ⇕",
+        thEDue: "EC SOP Due ⇕",
+        thEAttended: "حضور الشهر"
       },
       en: {
         appTitle: "Operations Intelligence Portal",
@@ -1217,7 +1270,7 @@
         kpiGap: "Target Gap (to 80%)",
         kpiEc: "English Club Eligible",
         secFtTitle: "Fixed Teacher & 80% Benchmark Analytics",
-        secFtSub: "Comparing current teacher fixation rates against the team 80% strategic target (>0 balance)",
+        secFtSub: "Comparing current teacher fixation rates against strategic target (>0 balance)",
         secConsTitle: "Attendance & Class Consumption Distribution",
         secConsSub: "Student distribution by classes taken this month to pinpoint inactive accounts",
         secTableTitle: "Team Performance & Target Gap Leaderboard",
@@ -1226,7 +1279,45 @@
         thFixed: "Fixed Currently ⇕",
         thPct: "Current % ⇕",
         thTarget: "Target (80%) ⇕",
-        thGap: "Remaining Gap ⇕"
+        thGap: "Remaining Gap ⇕",
+
+        // Page specific headers & KPIs
+        txtConsPageTitle: "Class Consumption",
+        txtFtPageTitle: "Fixed Teacher Management",
+        txtEcPageTitle: "English Club",
+
+        kpiCEligible: "Total Students",
+        kpiCOnTrack: "On Track",
+        kpiCBehind: "Behind Pace",
+        kpiCFrozen: "Frozen Accounts",
+        kpiCDead: "Dead Cases",
+
+        kpiFEligible: "Eligible (>0 Bal)",
+        kpiFHasFt: "Fixed Assigned",
+        kpiFPctVal: "Fixed Rate %",
+        kpiFNoFt: "No Fixed Teacher",
+        kpiFRefused: "Refused Fix",
+
+        thCPace: "Pace Status ⇕",
+        thCThis: "Month Progress ⇕",
+        thCLast: "Last Month ⇕",
+        thCBal: "Remaining Balance ⇕",
+        thCFt: "Fixed Schedule ⇕",
+        thCLeave: "Frozen ⇕",
+        thCDead: "Dead Case ⇕",
+
+        thFStatus: "Fixed Teacher ⇕",
+        thFCount: "Fixed (#) ⇕",
+        thFBal: "Remaining Balance ⇕",
+        thFLast: "Last Month ⇕",
+        thFStage: "Stage ⇕",
+        thFRefused: "Refused Fix",
+        thFDead: "Dead Case ⇕",
+
+        thEOrder: "First Order ⇕",
+        thETask: "EC SOP Task ⇕",
+        thEDue: "EC SOP Due ⇕",
+        thEAttended: "Month Attendance"
       }
     };
 
@@ -1259,6 +1350,11 @@
           if (ov.refused !== undefined) d.refusedToFix = ov.refused;
           if (ov.attended !== undefined) d.attendedEC = ov.attended;
           if (ov.deadCase !== undefined) d.deadCase = ov.deadCase;
+          if (ov.fixedTeacher !== undefined) {
+            d.fixedTeacher = ov.fixedTeacher;
+            if (ov.fixedTeacher === "Yes" && d.fixedTeachersCount === 0) d.fixedTeachersCount = 1;
+            if (ov.fixedTeacher === "No" && d.fixedTeachersCount > 0) d.fixedTeachersCount = 0;
+          }
         }
       });
     }
@@ -1277,9 +1373,10 @@
         currentLang = currentLang === "ar" ? "en" : "ar";
         localStorage.setItem("app_lang", currentLang);
         applyLanguage(currentLang);
-        if (!document.getElementById("view-executive").classList.contains("hidden")) {
-          renderExecutiveTopView();
-        }
+        if (!document.getElementById("view-executive").classList.contains("hidden")) renderExecutiveTopView();
+        if (!document.getElementById("view-consumption").classList.contains("hidden")) renderConsumptionPage();
+        if (!document.getElementById("view-fixed").classList.contains("hidden")) renderFixedTeacherPage();
+        if (!document.getElementById("view-ec").classList.contains("hidden")) renderEnglishClubPage();
       });
 
       document.getElementById("employee-select").addEventListener("change", (e) => {
@@ -1450,11 +1547,12 @@
           applySavedOverridesToData();
 
           appData.forEach(d => {
-            if (d.refusedToFix || d.attendedEC || d.deadCase) {
+            if (d.refusedToFix || d.attendedEC || d.deadCase || d.fixedTeacher) {
               savedOverrides[d.studentId] = {
                 refused: d.refusedToFix,
                 attended: d.attendedEC,
-                deadCase: d.deadCase
+                deadCase: d.deadCase,
+                fixedTeacher: d.fixedTeacher
               };
             }
           });
@@ -1592,7 +1690,7 @@
                 studentId: sid,
                 ss: ssName,
                 stage: row[idxStage] || "",
-                fixedTeacher: row[idxFT] || "No",
+                fixedTeacher: ov.fixedTeacher || row[idxFT] || "No",
                 fixedTeachersCount: Number(row[idxFTCount]) || 0,
                 classesLastMonth: Number(row[idxClassesLast]) || 0,
                 classesThisMonth: Number(row[idxClassesThis]) || 0,
@@ -1694,6 +1792,26 @@
       `;
     }
 
+    // Toggle Fixed Teacher manually
+    function toggleFixedTeacherStatus(studentId, e) {
+      if (e) e.stopPropagation();
+      const item = appData.find(d => d.studentId === studentId);
+      if (!item) return;
+
+      const isCurrentlyYes = String(item.fixedTeacher).toLowerCase() === "yes" || item.fixedTeachersCount > 0;
+      const newStatus = isCurrentlyYes ? "No" : "Yes";
+      
+      item.fixedTeacher = newStatus;
+      if (newStatus === "Yes") {
+        item.fixedTeachersCount = item.fixedTeachersCount > 0 ? item.fixedTeachersCount : 1;
+      } else {
+        item.fixedTeachersCount = 0;
+      }
+
+      syncFieldUpdate(studentId, 'updateFixedTeacher', newStatus);
+      reapplyAllTableViews();
+    }
+
     async function syncFieldUpdate(studentId, action, value) {
       try {
         const item = appData.find(d => d.studentId === studentId);
@@ -1701,12 +1819,14 @@
           if (action === "updateRefused") item.refusedToFix = value;
           if (action === "updateAttended") item.attendedEC = value;
           if (action === "updateDeadCase") item.deadCase = value;
+          if (action === "updateFixedTeacher") item.fixedTeacher = value;
         }
 
         if (!savedOverrides[studentId]) savedOverrides[studentId] = {};
         if (action === "updateRefused") savedOverrides[studentId].refused = value;
         if (action === "updateAttended") savedOverrides[studentId].attended = value;
         if (action === "updateDeadCase") savedOverrides[studentId].deadCase = value;
+        if (action === "updateFixedTeacher") savedOverrides[studentId].fixedTeacher = value;
 
         localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
         localStorage.setItem("cached_app_data", JSON.stringify(appData));
@@ -1717,7 +1837,7 @@
           else row.classList.remove("row-dead-case");
         }
 
-        showToast(currentLang === "ar" ? "تم حفظ التعديل" : "Change saved");
+        showToast(currentLang === "ar" ? "تم حفظ التعديل بنجاح" : "Change saved successfully");
 
         fetch(API_URL, {
           method: "POST",
@@ -1750,7 +1870,7 @@
     }
 
     // -------------------------------------------------------------
-    // Executive Top View & Analytics (Strictly Balance > 0 Logic)
+    // Executive Top View & Analytics
     // -------------------------------------------------------------
     function renderExecutiveTopView() {
       if (!appData || appData.length === 0) return;
@@ -1772,7 +1892,6 @@
         const st = empStats[s.ss];
         st.total++;
 
-        // EXCLUDE ONLY BALANCE === 0
         const isEligibleForFT = (s.balance > 0);
         if (isEligibleForFT) {
           eligibleForFTTotal++;
@@ -2057,7 +2176,7 @@
     }
 
     // -------------------------------------------------------------
-    // Subpages Rendering with Realtime Dynamic Summary Footers
+    // Subpages Rendering
     // -------------------------------------------------------------
     function renderConsumptionPage() {
       applyConsumptionFilters();
@@ -2145,6 +2264,8 @@
         if (isDead) rowClasses.push("row-dead-case");
         tr.className = rowClasses.join(" ");
 
+        const fixedLabel = hasFixed ? (currentLang === 'ar' ? 'نعم' : 'Yes') : (currentLang === 'ar' ? 'لا' : 'No');
+
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
           <td><span class="badge ${badgeClass}">${statusText}</span></td>
@@ -2157,11 +2278,12 @@
           <td><strong>${s.classesLastMonth}</strong></td>
           <td>${s.balance}</td>
           <td>
-            <span class="badge ${hasFixed ? 'badge-on-track' : 'badge-behind'}">
-              ${hasFixed ? (currentLang === 'ar' ? 'نعم (' + s.fixedTeachersCount + ')' : 'Yes (' + s.fixedTeachersCount + ')') : (currentLang === 'ar' ? 'لا' : 'No')}
+            <span class="badge badge-interactive ${hasFixed ? 'badge-on-track' : 'badge-behind'}" 
+                  onclick="toggleFixedTeacherStatus('${s.studentId}', event)" title="اضغط للتعديل">
+              ${fixedLabel} (${s.fixedTeachersCount})
             </span>
           </td>
-          <td>${isFrozen ? '<span class="badge badge-frozen">Frozen</span>' : 'No'}</td>
+          <td>${isFrozen ? '<span class="badge badge-frozen">' + (currentLang==='ar'?'مجمد':'Frozen') + '</span>' : (currentLang==='ar'?'لا':'No')}</td>
           <td>
             <input type="checkbox" class="dead-check" ${isDead ? 'checked' : ''} 
                    title="تحديد كحالة خاملة / ميؤوس منها"
@@ -2177,18 +2299,17 @@
       document.getElementById("kpi-cons-frozen").innerText = frozen;
       document.getElementById("kpi-cons-dead").innerText = deadCount;
 
-      // Summary Footer
       const avgThis = visibleCount > 0 ? (sumThis / visibleCount).toFixed(1) : 0;
       tfoot.innerHTML = `
         <tr>
           <td>${currentLang === 'ar' ? 'الإجمالي (' + visibleCount + ')' : 'Total (' + visibleCount + ')'}</td>
           <td>-</td>
-          <td>م: ${avgThis}</td>
-          <td>مجموع: ${sumLast}</td>
-          <td>مجموع: ${sumBal}</td>
-          <td>ثابت: ${sumFT}</td>
-          <td>مجمد: ${sumLeave}</td>
-          <td>خامل: ${sumDead}</td>
+          <td>${currentLang==='ar'?'م:':'Avg:'} ${avgThis}</td>
+          <td>${currentLang==='ar'?'مجموع:':'Sum:'} ${sumLast}</td>
+          <td>${currentLang==='ar'?'مجموع:':'Sum:'} ${sumBal}</td>
+          <td>${currentLang==='ar'?'ثابت:':'Fixed:'} ${sumFT}</td>
+          <td>${currentLang==='ar'?'مجمد:':'Frozen:'} ${sumLeave}</td>
+          <td>${currentLang==='ar'?'خامل:':'Dead:'} ${sumDead}</td>
         </tr>
       `;
 
@@ -2221,6 +2342,8 @@
       const statusFilter = activeFilters.f_status;
       const countMin = parseFloat(activeFilters.f_count_min);
       const countMax = parseFloat(activeFilters.f_count_max);
+      const balMin = parseFloat(activeFilters.f_bal_min);
+      const balMax = parseFloat(activeFilters.f_bal_max);
       const lastMin = parseFloat(activeFilters.f_last_min);
       const lastMax = parseFloat(activeFilters.f_last_max);
       const stageFilter = (activeFilters.f_stage || "").trim().toLowerCase();
@@ -2228,7 +2351,7 @@
       const deadFilter = activeFilters.f_dead;
 
       let noFt = 0, hasFt = 0, refusedCount = 0, eligibleFtCount = 0;
-      let visibleCount = 0, sumHasFT = 0, sumFTCount = 0, sumLast = 0, sumRefused = 0, sumDead = 0;
+      let visibleCount = 0, sumHasFT = 0, sumFTCount = 0, sumBal = 0, sumLast = 0, sumRefused = 0, sumDead = 0;
 
       students.forEach(s => {
         const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
@@ -2245,6 +2368,8 @@
 
         if (!isNaN(countMin) && s.fixedTeachersCount < countMin) return;
         if (!isNaN(countMax) && s.fixedTeachersCount > countMax) return;
+        if (!isNaN(balMin) && s.balance < balMin) return;
+        if (!isNaN(balMax) && s.balance > balMax) return;
         if (!isNaN(lastMin) && s.classesLastMonth < lastMin) return;
         if (!isNaN(lastMax) && s.classesLastMonth > lastMax) return;
 
@@ -2259,6 +2384,7 @@
         visibleCount++;
         if (hasFixed) sumHasFT++;
         sumFTCount += s.fixedTeachersCount;
+        sumBal += s.balance;
         sumLast += s.classesLastMonth;
         if (s.refusedToFix) sumRefused++;
         if (s.deadCase) sumDead++;
@@ -2274,11 +2400,19 @@
         if (isDead) rowClasses.push("row-dead-case");
         tr.className = rowClasses.join(" ");
 
+        const fixedDisplay = hasFixed ? (currentLang === 'ar' ? 'نعم' : 'Yes') : (currentLang === 'ar' ? 'لا' : 'No');
+
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
-          <td><span class="badge ${hasFixed ? 'badge-on-track' : 'badge-behind'}">${s.fixedTeacher}</span></td>
+          <td>
+            <span class="badge badge-interactive ${hasFixed ? 'badge-on-track' : 'badge-behind'}" 
+                  onclick="toggleFixedTeacherStatus('${s.studentId}', event)" title="اضغط للتعديل اليدوي">
+              ${fixedDisplay}
+            </span>
+          </td>
           <td>${s.fixedTeachersCount}</td>
-          <td><strong>${s.classesLastMonth}</strong></td>
+          <td><strong>${s.balance}</strong></td>
+          <td>${s.classesLastMonth}</td>
           <td>${s.stage}</td>
           <td>
             <input type="checkbox" class="sync-check" ${s.refusedToFix ? 'checked' : ''} 
@@ -2301,16 +2435,16 @@
       document.getElementById("kpi-no-ft").innerText = noFt;
       document.getElementById("kpi-refused-ft").innerText = refusedCount;
 
-      // Dynamic Footer Summary
       tfoot.innerHTML = `
         <tr>
           <td>${currentLang === 'ar' ? 'الإجمالي (' + visibleCount + ')' : 'Total (' + visibleCount + ')'}</td>
-          <td>مثبت: ${sumHasFT}</td>
-          <td>مجموع: ${sumFTCount}</td>
-          <td>مجموع: ${sumLast}</td>
+          <td>${currentLang === 'ar' ? 'مثبت:' : 'Fixed:'} ${sumHasFT}</td>
+          <td>${currentLang === 'ar' ? 'مجموع:' : 'Sum:'} ${sumFTCount}</td>
+          <td>${currentLang === 'ar' ? 'مجموع:' : 'Sum:'} ${sumBal}</td>
+          <td>${currentLang === 'ar' ? 'مجموع:' : 'Sum:'} ${sumLast}</td>
           <td>-</td>
-          <td>رافض: ${sumRefused}</td>
-          <td>خامل: ${sumDead}</td>
+          <td>${currentLang === 'ar' ? 'رافض:' : 'Refused:'} ${sumRefused}</td>
+          <td>${currentLang === 'ar' ? 'خامل:' : 'Dead:'} ${sumDead}</td>
         </tr>
       `;
 
@@ -2321,6 +2455,7 @@
       document.getElementById("search-fixed").value = "";
       activeFilters.f_status = "ALL";
       activeFilters.f_count_min = ""; activeFilters.f_count_max = "";
+      activeFilters.f_bal_min = ""; activeFilters.f_bal_max = "";
       activeFilters.f_last_min = ""; activeFilters.f_last_max = "";
       activeFilters.f_stage = ""; activeFilters.f_refused = "ALL"; activeFilters.f_dead = "ALL";
       applyFixedTeacherFilters();
@@ -2402,7 +2537,7 @@
           <td>-</td>
           <td>-</td>
           <td>-</td>
-          <td>حضروا: ${visibleAttended}</td>
+          <td>${currentLang === 'ar' ? 'حضروا:' : 'Attended:'} ${visibleAttended}</td>
         </tr>
       `;
 
@@ -2535,6 +2670,46 @@
       document.getElementById("th-pct").innerText = t.thPct;
       document.getElementById("th-target").innerText = t.thTarget;
       document.getElementById("th-gap").innerText = t.thGap;
+
+      // Page Titles
+      document.getElementById("txt-cons-page-title").innerText = t.txtConsPageTitle;
+      document.getElementById("txt-ft-page-title").innerText = t.txtFtPageTitle;
+      document.getElementById("txt-ec-page-title").innerText = t.txtEcPageTitle;
+
+      // KPI Labels
+      document.getElementById("kpi-c-total").innerText = t.kpiCEligible;
+      document.getElementById("kpi-c-ontrack").innerText = t.kpiCOnTrack;
+      document.getElementById("kpi-c-behind").innerText = t.kpiCBehind;
+      document.getElementById("kpi-c-frozen").innerText = t.kpiCFrozen;
+      document.getElementById("kpi-c-dead").innerText = t.kpiCDead;
+
+      document.getElementById("kpi-f-eligible").innerText = t.kpiFEligible;
+      document.getElementById("kpi-f-yes").innerText = t.kpiFHasFt;
+      document.getElementById("kpi-f-pct").innerText = t.kpiFPctVal;
+      document.getElementById("kpi-f-no").innerText = t.kpiFNoFt;
+      document.getElementById("kpi-f-refused").innerText = t.kpiFRefused;
+
+      // Table Header Titles
+      document.getElementById("th-c-pace").innerText = t.thCPace;
+      document.getElementById("th-c-this").innerText = t.thCThis;
+      document.getElementById("th-c-last").innerText = t.thCLast;
+      document.getElementById("th-c-bal").innerText = t.thCBal;
+      document.getElementById("th-c-ft").innerText = t.thCFt;
+      document.getElementById("th-c-leave").innerText = t.thCLeave;
+      document.getElementById("th-c-dead").innerText = t.thCDead;
+
+      document.getElementById("th-f-status").innerText = t.thFStatus;
+      document.getElementById("th-f-count").innerText = t.thFCount;
+      document.getElementById("th-f-bal").innerText = t.thFBal;
+      document.getElementById("th-f-last").innerText = t.thFLast;
+      document.getElementById("th-f-stage").innerText = t.thFStage;
+      document.getElementById("th-f-refused").innerText = t.thFRefused;
+      document.getElementById("th-f-dead").innerText = t.thFDead;
+
+      document.getElementById("th-e-order").innerText = t.thEOrder;
+      document.getElementById("th-e-task").innerText = t.thETask;
+      document.getElementById("th-e-due").innerText = t.thEDue;
+      document.getElementById("th-e-attended").innerText = t.thEAttended;
 
       lucide.createIcons();
     }
