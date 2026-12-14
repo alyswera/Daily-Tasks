@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operations Intelligence Portal</title>
+  <title>Daily Tasks Distribution</title>
   
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230f172a'/><rect x='10' y='12' width='18' height='16' rx='4' fill='%23ffb703'/><rect x='36' y='12' width='18' height='26' rx='4' fill='%230284c7'/><rect x='10' y='36' width='18' height='16' rx='4' fill='%230369a1'/><rect x='36' y='46' width='18' height='6' rx='3' fill='%23fb8500'/></svg>" type="image/svg+xml">
+  <!-- 3D Isometric App Icon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230f172a'/><stop offset='100%25' stop-color='%231e293b'/></linearGradient><linearGradient id='top' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2338bdf8'/><stop offset='100%25' stop-color='%230284c7'/></linearGradient><linearGradient id='left' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%230369a1'/><stop offset='100%25' stop-color='%23075985'/></linearGradient><linearGradient id='right' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23fbbf24'/><stop offset='100%25' stop-color='%23d97706'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23bg)'/><polygon points='32,12 52,23 32,34 12,23' fill='url(%23top)'/><polygon points='12,23 32,34 32,54 12,43' fill='url(%23left)'/><polygon points='52,23 32,34 32,54 52,43' fill='url(%23right)'/><circle cx='32' cy='23' r='4.5' fill='%23ffffff'/></svg>" type="image/svg+xml">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +38,7 @@
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
+      --purple: #a855f7;
       
       --surface: #111a30;
       --table-header: #172340;
@@ -69,6 +71,7 @@
       --success: #059669;
       --warning: #d97706;
       --danger: #dc2626;
+      --purple: #7e22ce;
       
       --surface: #ffffff;
       --table-header: #f1f5f9;
@@ -98,12 +101,13 @@
       gap: 1rem;
       min-height: 68px;
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.25rem; color: var(--text-main); cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 900; font-size: 1.2rem; color: var(--text-main); cursor: pointer; }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--brand-yellow), var(--brand-blue));
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
       display: flex; align-items: center; justify-content: center;
-      color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
     }
 
     .btn-exec-header {
@@ -159,8 +163,8 @@
       box-shadow: var(--shadow);
       text-align: center;
     }
-    .portal-hub h1 { font-size: 1.9rem; font-weight: 900; margin-bottom: 0.4rem; }
-    .portal-hub p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; }
+    .portal-hub h1 { font-size: 1.95rem; font-weight: 900; margin-bottom: 0.35rem; letter-spacing: -0.3px; }
+    .portal-hub p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; font-weight: 700; }
 
     .select-ss {
       max-width: 480px;
@@ -267,21 +271,21 @@
     .exec-section-title { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
     .exec-section-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; }
 
-    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
     .kpi-card {
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 1.15rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       box-shadow: var(--shadow);
     }
-    .kpi-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 800; }
-    .kpi-value { font-size: 1.85rem; font-weight: 900; color: var(--primary); }
+    .kpi-label { font-size: 0.83rem; color: var(--text-muted); font-weight: 800; }
+    .kpi-value { font-size: 1.75rem; font-weight: 900; color: var(--primary); }
 
     .charts-duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
     @media (max-width: 880px) { .charts-duo-grid { grid-template-columns: 1fr; } }
@@ -312,46 +316,91 @@
     .att-num { font-size: 1.5rem; font-weight: 900; }
     .att-lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-top: 0.2rem; }
 
-    /* Compact Interactive Class Filter Bar Above Consumption Table */
-    .mini-dist-filter-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-    @media (max-width: 768px) {
-      .mini-dist-filter-bar { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
-    }
-    .mini-dist-card {
+    /* Compact Multi-Select Class Filter Bar (0 to 12+) */
+    .mini-dist-wrapper {
       background: var(--surface);
       border: 1.5px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 0.7rem 0.5rem;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .mini-dist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+    .btn-clear-pills {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 6px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .btn-clear-pills:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+    .mini-dist-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(66px, 1fr));
+      gap: 0.42rem;
+    }
+    @media (max-width: 1120px) {
+      .mini-dist-filter-bar { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); }
+    }
+    .mini-dist-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 9px;
+      padding: 0.42rem 0.25rem;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: all 0.16s ease;
       user-select: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 58px;
     }
     .mini-dist-card:hover {
       border-color: var(--primary);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
     .mini-dist-card.active-filter {
       border-color: var(--primary);
       background: var(--primary-light);
-      box-shadow: 0 0 0 2px var(--primary);
-    }
-    .mini-dist-num {
-      font-size: 1.4rem;
-      font-weight: 900;
-      line-height: 1.1;
+      box-shadow: 0 0 0 1.5px var(--primary);
     }
     .mini-dist-lbl {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       font-weight: 800;
-      margin-top: 0.25rem;
+      line-height: 1.1;
+    }
+    .mini-dist-num {
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-top: 0.15rem;
+    }
+    .mini-dist-dead-note {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--purple);
+      line-height: 1.1;
+      margin-top: 0.1rem;
     }
 
     /* Controls Bar */
@@ -362,8 +411,8 @@
       background: var(--surface);
       border: 1.5px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 0.85rem 1.2rem;
-      margin-bottom: 1.25rem;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1rem;
       gap: 1rem;
       flex-wrap: wrap;
     }
@@ -378,10 +427,10 @@
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: 10px;
-      padding: 0.65rem 1rem 0.65rem 2.8rem;
+      padding: 0.6rem 1rem 0.6rem 2.8rem;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       outline: none;
     }
@@ -422,7 +471,7 @@
       color: #fff;
     }
 
-    /* Table Styling & Sticky Header */
+    /* Table Styling */
     .table-container {
       background: var(--surface);
       border: 1.5px solid var(--table-border);
@@ -453,10 +502,6 @@
       white-space: normal;
       word-break: normal;
       min-width: 92px;
-      
-      /* Keep table headings in normal flow to prevent overlap with the first data row.
-         The table sits inside a horizontal-scroll container, where vertical sticky
-         positioning can cause the heading to cover the first row. */
       position: relative;
       top: auto;
       z-index: 1;
@@ -464,7 +509,6 @@
     }
     th:last-child { border-inline-end: none; }
     
-    /* Table Footer Summary Row */
     tfoot tr td {
       background: var(--table-footer);
       font-weight: 900;
@@ -530,7 +574,7 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: var(--table-stripe); }
 
-    /* Automatic numbering for every data table: increment once per body row */
+    /* Automatic numbering for every data table */
     table tbody { counter-reset: data-row 0; }
     table tbody tr { counter-increment: data-row 1; }
     table tbody tr td:first-child::before {
@@ -549,12 +593,18 @@
       vertical-align: middle;
     }
 
-    /* English Club manual ineligibility */
-    tr.ec-ineligible-row td {
-      opacity: 0.48;
-      filter: grayscale(0.35);
+    /* English Club manual ineligibility & Dead Case dimmed state */
+    tr.ec-ineligible-row td,
+    tr.row-dead-case td {
+      opacity: 0.45;
+      filter: grayscale(0.45);
+      background: rgba(0, 0, 0, 0.14);
     }
-    tr.ec-ineligible-row:hover td { opacity: 0.72; }
+    tr.ec-ineligible-row:hover td,
+    tr.row-dead-case:hover td {
+      opacity: 0.76;
+    }
+
     .ec-level-select {
       min-width: 76px;
       max-width: 90px;
@@ -581,16 +631,6 @@
     tr.lead-visited-active td:first-child {
       border-inline-start: 4px solid var(--highlight-border);
       font-weight: 900;
-    }
-
-    /* Dead / Inactive Row Dimmed Style */
-    tr.row-dead-case {
-      opacity: 0.42;
-      filter: grayscale(0.5);
-      background: rgba(0, 0, 0, 0.2) !important;
-    }
-    tr.row-dead-case:hover {
-      opacity: 0.78;
     }
 
     .lead-id-container {
@@ -643,6 +683,11 @@
     .badge-frozen { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
     .badge-neutral { background: var(--card-border); color: var(--text-main); }
 
+    .low-balance-tag {
+      color: var(--warning);
+      font-weight: 900;
+    }
+
     .progress-cell {
       display: inline-flex;
       align-items: center;
@@ -655,7 +700,7 @@
     .bar-fill { height: 100%; border-radius: 3px; }
 
     .sync-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--primary); }
-    .dead-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--danger); }
+    .dead-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--purple); }
     
     .toast {
       position: fixed; bottom: 20px; left: 20px; background: var(--surface); color: var(--text-main);
@@ -720,8 +765,30 @@
   <!-- Top Navigation Header -->
   <header>
     <div class="brand" onclick="switchPage('home')">
-      <div class="brand-mark"><i data-lucide="compass" size="22"></i></div>
-      <span id="txt-app-title">Operations Portal</span>
+      <div class="brand-mark">
+        <!-- 3D Isometric Brand Icon -->
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <linearGradient id="hLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0369a1"/>
+              <stop offset="100%" stop-color="#075985"/>
+            </linearGradient>
+            <linearGradient id="hRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,6 56,19 32,32 8,19" fill="url(#hTop)"/>
+          <polygon points="8,19 32,32 32,58 8,45" fill="url(#hLeft)"/>
+          <polygon points="56,19 32,32 32,58 56,45" fill="url(#hRight)"/>
+          <circle cx="32" cy="19" r="5" fill="#ffffff"/>
+        </svg>
+      </div>
+      <span id="txt-app-title">Daily Tasks Distribution</span>
     </div>
 
     <!-- Executive Summary Button -->
@@ -754,8 +821,8 @@
     <!-- View 0: Select Employee & Hub -->
     <section id="view-home">
       <div class="portal-hub">
-        <h1 id="txt-workspace-title">بوابة إدارة العمليات التشغيلية</h1>
-        <p id="txt-workspace-desc">اختر اسم الموظف من القائمة للبدء في استعراض الحسابات ومتابعة المهام اليومية</p>
+        <h1 id="txt-workspace-title">Daily Tasks Distribution</h1>
+        <p id="txt-workspace-desc">Daily Tasks Distribution — اختر اسم الموظف من القائمة للبدء في متابعة المهام اليومية</p>
 
         <select id="employee-select" class="select-ss">
           <option value="" disabled selected>-- ارفع الشيت من زر الإدارة بالأعلى للبدء --</option>
@@ -927,7 +994,7 @@
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-ontrack">ملتزم بالوتيرة</span><span class="kpi-value" style="color:var(--success)" id="kpi-cons-ontrack">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-behind">متأخر عن الوتيرة</span><span class="kpi-value" style="color:var(--danger)" id="kpi-cons-behind">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-c-frozen">حسابات مجمدة</span><span class="kpi-value" style="color:var(--warning)" id="kpi-cons-frozen">0</span></div>
-        <div class="kpi-card"><span class="kpi-label" id="kpi-c-dead">حالات خاملة (Dead)</span><span class="kpi-value" style="color:#a855f7" id="kpi-cons-dead">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="kpi-c-dead">حالات خاملة (Dead)</span><span class="kpi-value" style="color:var(--purple)" id="kpi-cons-dead">0</span></div>
       </div>
 
       <div class="controls-bar">
@@ -945,8 +1012,16 @@
         </div>
       </div>
 
-      <!-- Compact Interactive Class Filter Bar Above Table -->
-      <div class="mini-dist-filter-bar" id="consumption-mini-dist-bar"></div>
+      <!-- Compact Multi-Select Class Filter Bar (0 to 12+) -->
+      <div class="mini-dist-wrapper">
+        <div class="mini-dist-header">
+          <span id="lbl-class-cards-hint">فلتر عدد الحصص (يمكن اختيار أكثر من كارت معاً):</span>
+          <button id="btn-clear-class-pills" class="btn-clear-pills hidden" onclick="clearSelectedClassBuckets()">
+            <span id="txt-selected-pills-count"></span> ×
+          </button>
+        </div>
+        <div class="mini-dist-filter-bar" id="consumption-mini-dist-bar"></div>
+      </div>
 
       <div class="table-container">
         <table id="consumption-table">
@@ -1155,7 +1230,7 @@
             <col style="width: 180px;">
             <col style="width: 130px;">
             <col style="width: 100px;">
-            <col style="width: 115px;">
+            <col style="width: 125px;">
           </colgroup>
           <thead>
             <tr>
@@ -1182,11 +1257,16 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span id="th-e-attended">حضور الشهر</span>
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 6)" id="th-e-attended">حضور الشهر ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('e_att', 'select_att', 'حالة الحضور')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
-              <th><span id="th-e-ineligible-col">غير مؤهل</span></th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('ec-table', 7)" id="th-e-ineligible-col">غير مؤهل ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('e_inelig', 'select_inelig', 'حالة التأهيل')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody id="tbody-ec"></tbody>
@@ -1252,6 +1332,9 @@
     let currentTheme = localStorage.getItem("app_theme") || "dark";
     let activeOpenedLeadId = localStorage.getItem("active_lead_id") || "";
 
+    // Multi-select array for class count cards (0..11, "12+")
+    let selectedClassBuckets = new Set();
+
     const currentDay = new Date().getDate();
     const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
     let chartInstances = {};
@@ -1261,7 +1344,7 @@
       c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_leave: "ALL", c_dead: "ALL",
       f_status: "ALL", f_count_min: "", f_count_max: "", f_bal_min: "", f_bal_max: "", f_last_min: "", f_last_max: "",
       f_stage: "", f_refused: "ALL", f_dead: "ALL",
-      e_order: "", e_task: "", e_due: "", e_att: "ALL",
+      e_order: "", e_task: "", e_due: "", e_att: "ALL", e_inelig: "ALL",
       exec_emp: "", exec_total_min: "", exec_total_max: "", exec_fixed_min: "", exec_fixed_max: "",
       exec_pct_min: "", exec_pct_max: "", exec_tgt_min: "", exec_tgt_max: ""
     };
@@ -1270,13 +1353,13 @@
 
     const translations = {
       ar: {
-        appTitle: "بوابة العمليات التشغيلية",
+        appTitle: "Daily Tasks Distribution",
         execBtnHeader: "الملخص التنفيذي (Executive Summary)",
         refreshBtn: "تحديث",
         uploadAdmin: "Admin",
         resetFilters: "إعادة ضبط الفلاتر",
-        workspaceTitle: "بوابة إدارة العمليات التشغيلية",
-        workspaceDesc: "اختر اسم الموظف من القائمة للبدء في استعراض الحسابات ومتابعة المهام اليومية",
+        workspaceTitle: "Daily Tasks Distribution",
+        workspaceDesc: "Daily Tasks Distribution — اختر اسم الموظف من القائمة للبدء في متابعة المهام اليومية",
         selectDefault: "-- اختر حساب الموظف (SS Account) --",
         tagCons: "المستهدف: 12 حصة/شهر",
         cardConsTitle: "استهلاك الحصص (Class Consumption)",
@@ -1307,7 +1390,6 @@
         thTarget: "المطلوب (80%) ⇕",
         thGap: "الفجوة المتبقية ⇕",
         
-        // Page specific headers & KPIs
         txtConsPageTitle: "متابعة استهلاك الحصص (Class Consumption)",
         txtFtPageTitle: "إدارة المعلم الثابت (Fixed Teacher)",
         txtEcPageTitle: "النادي الإنجليزي (English Club)",
@@ -1317,11 +1399,12 @@
         kpiCBehind: "متأخر عن الوتيرة",
         kpiCFrozen: "حسابات مجمدة",
         kpiCDead: "حالات خاملة (Dead)",
+        lblClassCardsHint: "فلتر عدد الحصص (يمكن اختيار أكثر من كارت معاً):",
 
         kpiFEligible: "المؤهلين (رصيد > 0)",
-        kpiFHasFt: "لديهم معلم مثبت",
+        kpiFHasFt: "مثبت (رصيد > 0)",
         kpiFPctVal: "نسبة المعلم الثابت %",
-        kpiFNoFt: "بدون معلم ثابت",
+        kpiFNoFt: "بدون معلم (رصيد > 0)",
         kpiFRefused: "رافض للتثبيت (Refused)",
 
         thCPace: "حالة الوتيرة ⇕",
@@ -1343,20 +1426,20 @@
         thEOrder: "أول شراء ⇕",
         thEClasses: "عدد الحصص ⇕",
         thELevel: "المستوى",
-        thEIneligible: "غير مؤهل",
+        thEIneligible: "غير مؤهل ⇕",
         kpiEIneligible: "غير مؤهلين",
         thETask: "EC SOP Task ⇕",
         thEDue: "EC SOP Due ⇕",
-        thEAttended: "حضور الشهر"
+        thEAttended: "حضور الشهر ⇕"
       },
       en: {
-        appTitle: "Operations Intelligence Portal",
+        appTitle: "Daily Tasks Distribution",
         execBtnHeader: "Executive Summary",
         refreshBtn: "Sync Data",
         uploadAdmin: "Admin",
         resetFilters: "Reset Filters",
-        workspaceTitle: "Operations Workspace",
-        workspaceDesc: "Select an employee account from the list to start reviewing accounts and daily tasks",
+        workspaceTitle: "Daily Tasks Distribution",
+        workspaceDesc: "Daily Tasks Distribution — Select an employee account from the list to manage daily tasks",
         selectDefault: "-- Select SS Account --",
         tagCons: "Target: 12 classes/mo",
         cardConsTitle: "Class Consumption",
@@ -1387,7 +1470,6 @@
         thTarget: "Target (80%) ⇕",
         thGap: "Remaining Gap ⇕",
 
-        // Page specific headers & KPIs
         txtConsPageTitle: "Class Consumption",
         txtFtPageTitle: "Fixed Teacher Management",
         txtEcPageTitle: "English Club",
@@ -1397,11 +1479,12 @@
         kpiCBehind: "Behind Pace",
         kpiCFrozen: "Frozen Accounts",
         kpiCDead: "Dead Cases",
+        lblClassCardsHint: "Classes Filter (Click multiple cards to combine):",
 
         kpiFEligible: "Eligible (>0 Bal)",
-        kpiFHasFt: "Fixed Assigned",
+        kpiFHasFt: "Fixed (>0 Bal)",
         kpiFPctVal: "Fixed Rate %",
-        kpiFNoFt: "No Fixed Teacher",
+        kpiFNoFt: "Unassigned (>0 Bal)",
         kpiFRefused: "Refused Fix",
 
         thCPace: "Pace Status ⇕",
@@ -1423,11 +1506,11 @@
         thEOrder: "First Order ⇕",
         thEClasses: "Classes This Month ⇕",
         thELevel: "Level",
-        thEIneligible: "Not Eligible",
+        thEIneligible: "Not Eligible ⇕",
         kpiEIneligible: "Not Eligible",
         thETask: "EC SOP Task ⇕",
         thEDue: "EC SOP Due ⇕",
-        thEAttended: "Month Attendance"
+        thEAttended: "Month Attendance ⇕"
       }
     };
 
@@ -1585,6 +1668,15 @@
             <option value="NOT_ATTENDED" ${val==='NOT_ATTENDED'?'selected':''}>لم يحضروا بعد</option>
           </select>
         `;
+      } else if (type === "select_inelig") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="ELIGIBLE" ${val==='ELIGIBLE'?'selected':''}>مؤهل فقط</option>
+            <option value="INELIGIBLE" ${val==='INELIGIBLE'?'selected':''}>غير مؤهل فقط</option>
+          </select>
+        `;
       }
 
       document.getElementById("filter-modal").classList.remove("hidden");
@@ -1659,12 +1751,14 @@
           applySavedOverridesToData();
 
           appData.forEach(d => {
-            if (d.refusedToFix || d.attendedEC || d.deadCase || d.fixedTeacher) {
+            if (d.refusedToFix || d.attendedEC || d.deadCase || d.fixedTeacher || d.ecNotEligible || d.ecLevel) {
               savedOverrides[d.studentId] = {
                 refused: d.refusedToFix,
                 attended: d.attendedEC,
                 deadCase: d.deadCase,
-                fixedTeacher: d.fixedTeacher
+                fixedTeacher: d.fixedTeacher,
+                ecNotEligible: d.ecNotEligible,
+                ecLevel: d.ecLevel
               };
             }
           });
@@ -1949,10 +2043,13 @@
         localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
         localStorage.setItem("cached_app_data", JSON.stringify(appData));
 
-        const row = document.getElementById(`row-lead-${studentId}`);
-        if (row && action === "updateDeadCase") {
-          if (value) row.classList.add("row-dead-case");
-          else row.classList.remove("row-dead-case");
+        if (action === "updateDeadCase") {
+          if (!document.getElementById("view-consumption").classList.contains("hidden")) applyConsumptionFilters();
+          if (!document.getElementById("view-fixed").classList.contains("hidden")) applyFixedTeacherFilters();
+        } else if (action === "updateRefused") {
+          if (!document.getElementById("view-fixed").classList.contains("hidden")) applyFixedTeacherFilters();
+        } else if (action === "updateAttended" || action === "updateECNotEligible") {
+          if (!document.getElementById("view-ec").classList.contains("hidden")) applyEnglishClubFilters();
         }
 
         showToast(currentLang === "ar" ? "تم حفظ التعديل بنجاح" : "Change saved successfully");
@@ -1988,7 +2085,7 @@
     }
 
     // -------------------------------------------------------------
-    // Executive Top View & Analytics
+    // Executive Top View & Analytics (Verified Formulas)
     // -------------------------------------------------------------
     function renderExecutiveTopView() {
       if (!appData || appData.length === 0) return;
@@ -2011,19 +2108,22 @@
         st.total++;
 
         const isEligibleForFT = (s.balance > 0);
+        const isFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+
         if (isEligibleForFT) {
           eligibleForFTTotal++;
           st.eligibleFT++;
+          if (isFixed) {
+            fixedYes++;
+            st.fixed++;
+          }
         }
-
-        const isFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
-        if (isFixed) { fixedYes++; st.fixed++; }
 
         if (s.monthlyLeave) { frozenCount++; st.frozen++; }
         else if (s.classesThisMonth >= targetBenchmark) { onTrackCount++; st.onTrack++; }
-        else { behindCount++; st.behind++; }
+        else if (!s.deadCase) { behindCount++; st.behind++; }
 
-        if (s.firstOrderDate) {
+        if (s.firstOrderDate && !s.ecNotEligible) {
           const d = new Date(s.firstOrderDate);
           if (d >= cutoffEC && !s.firstOrderDate.startsWith(currentYM)) ecEligible++;
         }
@@ -2200,8 +2300,12 @@
         if (!empStats[s.ss]) empStats[s.ss] = { total: 0, eligibleFT: 0, fixed: 0 };
         const st = empStats[s.ss];
         st.total++;
-        if (s.balance > 0) st.eligibleFT++;
-        if (s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes") st.fixed++;
+        const isEligible = s.balance > 0;
+        const isFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+        if (isEligible) {
+          st.eligibleFT++;
+          if (isFixed) st.fixed++;
+        }
       });
 
       const empFilter = (activeFilters.exec_emp || "").trim().toLowerCase();
@@ -2262,7 +2366,6 @@
 
       const totalPct = sumEligible > 0 ? Math.round((sumFixed / sumEligible) * 100) : 0;
 
-      // Append Total Summary Row
       tfoot.innerHTML = `
         <tr>
           <td>${currentLang === 'ar' ? 'الإجمالي العام' : 'Total Summary'}</td>
@@ -2294,65 +2397,83 @@
     }
 
     // -------------------------------------------------------------
-    // Subpages Rendering
+    // Subpage 1: Class Consumption (Multi-Select Cards 0..12+ & Dead Sorting)
     // -------------------------------------------------------------
     function renderConsumptionPage() {
       applyConsumptionFilters();
     }
 
-    // Interactive Quick Filter from Class Mini-Cards
-    function quickFilterByClassCount(minVal, maxVal) {
-      if (activeFilters.c_this_min === String(minVal) && activeFilters.c_this_max === String(maxVal)) {
-        activeFilters.c_this_min = "";
-        activeFilters.c_this_max = "";
+    function toggleClassBucketCard(bucketKey) {
+      if (selectedClassBuckets.has(bucketKey)) {
+        selectedClassBuckets.delete(bucketKey);
       } else {
-        activeFilters.c_this_min = String(minVal);
-        activeFilters.c_this_max = String(maxVal);
+        selectedClassBuckets.add(bucketKey);
       }
+      applyConsumptionFilters();
+    }
+
+    function clearSelectedClassBuckets() {
+      selectedClassBuckets.clear();
       applyConsumptionFilters();
     }
 
     function renderMiniConsumptionDistributionBar(students) {
       const container = document.getElementById("consumption-mini-dist-bar");
+      const clearBtn = document.getElementById("btn-clear-class-pills");
+      const countSpan = document.getElementById("txt-selected-pills-count");
       if (!container) return;
       container.innerHTML = "";
 
-      const total = students.length;
-      const bins = { 0: 0, 1: 0, 2: 0, 3: 0, maxPlus: 0 };
+      if (selectedClassBuckets.size > 0) {
+        clearBtn.classList.remove("hidden");
+        countSpan.innerText = currentLang === "ar"
+          ? `محدد (${selectedClassBuckets.size})`
+          : `Selected (${selectedClassBuckets.size})`;
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      // 13 buckets: 0, 1, 2, ..., 11, "12+"
+      const bucketKeys = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12+"];
+      const totalCounts = {};
+      const deadCounts = {};
+      bucketKeys.forEach(k => { totalCounts[k] = 0; deadCounts[k] = 0; });
 
       students.forEach(s => {
-        const c = s.classesThisMonth;
-        if (c === 0) bins[0]++;
-        else if (c === 1) bins[1]++;
-        else if (c === 2) bins[2]++;
-        else if (c === 3) bins[3]++;
-        else if (c >= targetBenchmark) bins.maxPlus++;
-        else bins.maxPlus++;
+        const c = Number(s.classesThisMonth) || 0;
+        const bKey = c >= 12 ? "12+" : String(c);
+        if (totalCounts[bKey] !== undefined) {
+          totalCounts[bKey]++;
+          if (s.deadCase) deadCounts[bKey]++;
+        }
       });
 
-      const maxLabel = `${targetBenchmark}+`;
-      const cardConfigs = [
-        { key: 0, min: 0, max: 0, label: currentLang === 'ar' ? "0 حصة" : "0 Classes", color: "var(--danger)" },
-        { key: 1, min: 1, max: 1, label: currentLang === 'ar' ? "1 حصة" : "1 Class", color: "var(--warning)" },
-        { key: 2, min: 2, max: 2, label: currentLang === 'ar' ? (currentLang==='ar'?"2 حصص":"2 Classes") : "2 Classes", color: "var(--primary)" },
-        { key: 3, min: 3, max: 3, label: currentLang === 'ar' ? (currentLang==='ar'?"3 حصص":"3 Classes") : "3 Classes", color: "var(--purple)" },
-        { key: 'maxPlus', min: targetBenchmark, max: 999, label: currentLang === 'ar' ? `${maxLabel} حصص` : `${maxLabel} Classes`, color: "var(--success)" }
-      ];
+      bucketKeys.forEach(bKey => {
+        const count = totalCounts[bKey];
+        const deadNum = deadCounts[bKey];
+        const isActive = selectedClassBuckets.has(bKey);
+        const numVal = bKey === "12+" ? 12 : Number(bKey);
 
-      const currentMin = activeFilters.c_this_min;
-      const currentMax = activeFilters.c_this_max;
+        let numColor = "var(--primary)";
+        if (numVal === 0) numColor = "var(--danger)";
+        else if (numVal < targetBenchmark) numColor = "var(--warning)";
+        else numColor = "var(--success)";
 
-      cardConfigs.forEach(cfg => {
-        const count = cfg.key === 'maxPlus' ? bins.maxPlus : (bins[cfg.key] || 0);
-        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-        const isActive = (currentMin === String(cfg.min) && currentMax === String(cfg.max));
+        const cardTitle = currentLang === "ar"
+          ? (bKey === "12+" ? "12+ حصة" : `${bKey} حصة`)
+          : (bKey === "12+" ? "12+ Cls" : `${bKey} Cls`);
+
+        const deadHintHtml = deadNum > 0
+          ? `<div class="mini-dist-dead-note">(${deadNum} ${currentLang === "ar" ? "خامل" : "dead"})</div>`
+          : "";
 
         const card = document.createElement("div");
-        card.className = `mini-dist-card ${isActive ? 'active-filter' : ''}`;
-        card.onclick = () => quickFilterByClassCount(cfg.min, cfg.max);
+        card.className = `mini-dist-card ${isActive ? "active-filter" : ""}`;
+        card.onclick = () => toggleClassBucketCard(bKey);
         card.innerHTML = `
-          <div class="mini-dist-num" style="color:${cfg.color}">${count.toLocaleString()}</div>
-          <div class="mini-dist-lbl">${cfg.label} (${pct}%)</div>
+          <div class="mini-dist-lbl">${cardTitle}</div>
+          <div class="mini-dist-num" style="color:${numColor}">${count.toLocaleString()}</div>
+          ${deadHintHtml}
         `;
         container.appendChild(card);
       });
@@ -2380,7 +2501,7 @@
       const deadFilter = activeFilters.c_dead;
 
       let onTrack = 0, behind = 0, frozen = 0, deadCount = 0;
-      let visibleCount = 0, sumThis = 0, sumLast = 0, sumBal = 0, sumFT = 0, sumLeave = 0, sumDead = 0;
+      const filteredList = [];
 
       document.getElementById("target-indicator").innerText = 
         currentLang === "ar"
@@ -2393,12 +2514,19 @@
         if (s.deadCase) deadCount++;
         if (isFrozen) frozen++;
         else if (isOnTrack) onTrack++;
-        else behind++;
+        else if (!s.deadCase) behind++;
+
+        // Multi-select card filter
+        if (selectedClassBuckets.size > 0) {
+          const c = Number(s.classesThisMonth) || 0;
+          const bKey = c >= 12 ? "12+" : String(c);
+          if (!selectedClassBuckets.has(bKey)) return;
+        }
 
         if (query && !s.studentId.toLowerCase().includes(query)) return;
 
         if (paceFilter === "ON_TRACK" && (!isOnTrack || isFrozen)) return;
-        if (paceFilter === "BEHIND" && (isOnTrack || isFrozen)) return;
+        if (paceFilter === "BEHIND" && (isOnTrack || isFrozen || s.deadCase)) return;
         if (paceFilter === "FROZEN" && !isFrozen) return;
 
         if (!isNaN(thisMin) && s.classesThisMonth < thisMin) return;
@@ -2417,6 +2545,19 @@
 
         if (deadFilter === "DEAD" && !s.deadCase) return;
         if (deadFilter === "ACTIVE" && s.deadCase) return;
+
+        filteredList.push(s);
+      });
+
+      // Push Dead Cases to the bottom of the table automatically
+      filteredList.sort((a, b) => Number(!!a.deadCase) - Number(!!b.deadCase));
+
+      let visibleCount = 0, sumThis = 0, sumLast = 0, sumBal = 0, sumFT = 0, sumLeave = 0, sumDead = 0;
+
+      filteredList.forEach(s => {
+        const isFrozen = s.monthlyLeave;
+        const isOnTrack = s.classesThisMonth >= targetBenchmark;
+        const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
 
         visibleCount++;
         sumThis += s.classesThisMonth;
@@ -2437,12 +2578,13 @@
         const tr = document.createElement("tr");
         tr.id = `row-lead-${s.studentId}`;
         
-        let rowClasses = [];
+        const rowClasses = [];
         if (isVisited) rowClasses.push("lead-visited-active");
         if (isDead) rowClasses.push("row-dead-case");
         tr.className = rowClasses.join(" ");
 
         const fixedLabel = hasFixed ? (currentLang === 'ar' ? 'نعم' : 'Yes') : (currentLang === 'ar' ? 'لا' : 'No');
+        const balClass = (s.balance > 0 && s.balance <= 4) ? "low-balance-tag" : "";
 
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
@@ -2454,7 +2596,7 @@
             </div>
           </td>
           <td><strong>${s.classesLastMonth}</strong></td>
-          <td>${s.balance}</td>
+          <td><span class="${balClass}">${s.balance}</span></td>
           <td>
             <span class="badge badge-interactive ${hasFixed ? 'badge-on-track' : 'badge-behind'}" 
                   onclick="toggleFixedTeacherStatus('${s.studentId}', event)" title="اضغط للتعديل">
@@ -2496,6 +2638,7 @@
 
     function resetConsumptionFilters() {
       document.getElementById("search-cons").value = "";
+      selectedClassBuckets.clear();
       activeFilters.c_pace = "ALL";
       activeFilters.c_this_min = ""; activeFilters.c_this_max = "";
       activeFilters.c_last_min = ""; activeFilters.c_last_max = "";
@@ -2505,6 +2648,9 @@
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
 
+    // -------------------------------------------------------------
+    // Subpage 2: Fixed Teacher (Accurate >0 Balance Math & Dead Sorting)
+    // -------------------------------------------------------------
     function renderFixedTeacherPage() {
       applyFixedTeacherFilters();
     }
@@ -2528,15 +2674,19 @@
       const refusedFilter = activeFilters.f_refused;
       const deadFilter = activeFilters.f_dead;
 
-      let noFt = 0, hasFt = 0, refusedCount = 0, eligibleFtCount = 0;
-      let visibleCount = 0, sumHasFT = 0, sumFTCount = 0, sumBal = 0, sumLast = 0, sumRefused = 0, sumDead = 0;
+      // Exact KPI calculation matching Executive Summary (Balance > 0)
+      let eligibleFtCount = 0, eligibleHasFt = 0, eligibleNoFt = 0, refusedCount = 0;
+      const filteredList = [];
 
       students.forEach(s => {
         const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
         const isEligible = s.balance > 0;
 
-        if (isEligible) eligibleFtCount++;
-        if (hasFixed) hasFt++; else noFt++;
+        if (isEligible) {
+          eligibleFtCount++;
+          if (hasFixed) eligibleHasFt++;
+          else eligibleNoFt++;
+        }
         if (s.refusedToFix) refusedCount++;
 
         if (query && !s.studentId.toLowerCase().includes(query)) return;
@@ -2559,6 +2709,17 @@
         if (deadFilter === "DEAD" && !s.deadCase) return;
         if (deadFilter === "ACTIVE" && s.deadCase) return;
 
+        filteredList.push(s);
+      });
+
+      // Push Dead Cases to the bottom
+      filteredList.sort((a, b) => Number(!!a.deadCase) - Number(!!b.deadCase));
+
+      let visibleCount = 0, sumHasFT = 0, sumFTCount = 0, sumBal = 0, sumLast = 0, sumRefused = 0, sumDead = 0;
+
+      filteredList.forEach(s => {
+        const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+
         visibleCount++;
         if (hasFixed) sumHasFT++;
         sumFTCount += s.fixedTeachersCount;
@@ -2573,7 +2734,7 @@
         const tr = document.createElement("tr");
         tr.id = `row-lead-${s.studentId}`;
         
-        let rowClasses = [];
+        const rowClasses = [];
         if (isVisited) rowClasses.push("lead-visited-active");
         if (isDead) rowClasses.push("row-dead-case");
         tr.className = rowClasses.join(" ");
@@ -2605,12 +2766,12 @@
         tbody.appendChild(tr);
       });
 
-      const ftPctValue = eligibleFtCount > 0 ? Math.round((hasFt / eligibleFtCount) * 100) : 0;
+      const ftPctValue = eligibleFtCount > 0 ? Math.round((eligibleHasFt / eligibleFtCount) * 100) : 0;
 
       document.getElementById("kpi-ft-eligible").innerText = eligibleFtCount;
-      document.getElementById("kpi-has-ft").innerText = hasFt;
+      document.getElementById("kpi-has-ft").innerText = eligibleHasFt;
       document.getElementById("kpi-ft-pct-val").innerText = `${ftPctValue}%`;
-      document.getElementById("kpi-no-ft").innerText = noFt;
+      document.getElementById("kpi-no-ft").innerText = eligibleNoFt;
       document.getElementById("kpi-refused-ft").innerText = refusedCount;
 
       tfoot.innerHTML = `
@@ -2640,6 +2801,9 @@
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
 
+    // -------------------------------------------------------------
+    // Subpage 3: English Club (Filter & Sort on Not Eligible + Dimmed Bottom)
+    // -------------------------------------------------------------
     function renderEnglishClubPage() {
       applyEnglishClubFilters();
     }
@@ -2656,13 +2820,14 @@
       const taskFilter = (activeFilters.e_task || "").trim().toLowerCase();
       const dueFilter = (activeFilters.e_due || "").trim().toLowerCase();
       const attFilter = activeFilters.e_att;
+      const ineligFilter = activeFilters.e_inelig;
 
       const now = new Date();
       const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       const cutoffDate = new Date("2026-05-01");
 
-      let eligibleCount = 0, attendedCount = 0, ineligibleCount = 0;
-      let visibleCount = 0, visibleAttended = 0;
+      let totalPoolCount = 0, attendedCount = 0, ineligibleCount = 0;
+      let visibleCount = 0, visibleAttended = 0, visibleIneligible = 0;
       const clubStudents = [];
 
       students.forEach(s => {
@@ -2670,7 +2835,7 @@
         const orderDate = new Date(s.firstOrderDate);
         const isCurrentMonth = s.firstOrderDate.startsWith(currentYearMonth);
         if (orderDate >= cutoffDate && !isCurrentMonth) {
-          eligibleCount++;
+          totalPoolCount++;
           if (s.attendedEC) attendedCount++;
           if (s.ecNotEligible) ineligibleCount++;
 
@@ -2680,16 +2845,21 @@
           if (dueFilter && !String(s.ecSopDue || "").toLowerCase().includes(dueFilter)) return;
           if (attFilter === "ATTENDED" && !s.attendedEC) return;
           if (attFilter === "NOT_ATTENDED" && s.attendedEC) return;
+          if (ineligFilter === "ELIGIBLE" && s.ecNotEligible) return;
+          if (ineligFilter === "INELIGIBLE" && !s.ecNotEligible) return;
+
           clubStudents.push(s);
         }
       });
 
-      // Keep manually ineligible students at the bottom, regardless of normal ordering.
+      // Keep manually ineligible students dimmed at the bottom
       clubStudents.sort((a, b) => Number(!!a.ecNotEligible) - Number(!!b.ecNotEligible));
 
       clubStudents.forEach(s => {
         visibleCount++;
         if (s.attendedEC) visibleAttended++;
+        if (s.ecNotEligible) visibleIneligible++;
+
         const isVisited = s.studentId === activeOpenedLeadId;
         const tr = document.createElement("tr");
         tr.id = `row-lead-${s.studentId}`;
@@ -2718,13 +2888,13 @@
           <td>
             <input type="checkbox" class="ec-not-eligible-check" ${s.ecNotEligible ? 'checked' : ''}
                    title="${currentLang === 'ar' ? 'تحديد كغير مؤهل' : 'Mark as not eligible'}"
-                   onchange="syncFieldUpdate('${s.studentId}', 'updateECNotEligible', this.checked); applyEnglishClubFilters()">
+                   onchange="syncFieldUpdate('${s.studentId}', 'updateECNotEligible', this.checked)">
           </td>
         `;
         tbody.appendChild(tr);
       });
 
-      document.getElementById("kpi-ec-eligible").innerText = eligibleCount - ineligibleCount;
+      document.getElementById("kpi-ec-eligible").innerText = totalPoolCount - ineligibleCount;
       document.getElementById("kpi-ec-attended").innerText = attendedCount;
       document.getElementById("kpi-ec-ineligible").innerText = ineligibleCount;
 
@@ -2732,12 +2902,12 @@
         <tr>
           <td>${currentLang === 'ar' ? 'الإجمالي (' + visibleCount + ')' : 'Total (' + visibleCount + ')'}</td>
           <td>-</td>
-          <td>${currentLang === 'ar' ? 'حصص الشهر:' : 'Month classes:'}</td>
+          <td>${currentLang === 'ar' ? 'حصص الشهر' : 'Month classes'}</td>
           <td>-</td>
           <td>-</td>
           <td>-</td>
           <td>${currentLang === 'ar' ? 'حضروا:' : 'Attended:'} ${visibleAttended}</td>
-          <td>${currentLang === 'ar' ? 'غير مؤهل:' : 'Not eligible:'} ${ineligibleCount}</td>
+          <td>${currentLang === 'ar' ? 'غير مؤهل:' : 'Not eligible:'} ${visibleIneligible}</td>
         </tr>
       `;
 
@@ -2750,6 +2920,7 @@
       activeFilters.e_task = "";
       activeFilters.e_due = "";
       activeFilters.e_att = "ALL";
+      activeFilters.e_inelig = "ALL";
       applyEnglishClubFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
@@ -2761,11 +2932,19 @@
       const isAsc = table.getAttribute(`data-sort-${colIdx}`) !== "asc";
 
       rows.sort((a, b) => {
-        if (tableId === "ec-table") {
+        // Keep Not Eligible at bottom in EC table unless sorting specifically by Not Eligible column (colIdx === 7)
+        if (tableId === "ec-table" && colIdx !== 7) {
           const excludedA = !!a.querySelector(".ec-not-eligible-check")?.checked;
           const excludedB = !!b.querySelector(".ec-not-eligible-check")?.checked;
           if (excludedA !== excludedB) return excludedA ? 1 : -1;
         }
+        // Keep Dead Case at bottom in Consumption & Fixed tables unless sorting specifically by Dead column (colIdx === 7)
+        if ((tableId === "consumption-table" || tableId === "fixed-table") && colIdx !== 7) {
+          const deadA = !!a.querySelector(".dead-check")?.checked;
+          const deadB = !!b.querySelector(".dead-check")?.checked;
+          if (deadA !== deadB) return deadA ? 1 : -1;
+        }
+
         let valA = a.children[colIdx].innerText.trim();
         let valB = b.children[colIdx].innerText.trim();
 
@@ -2842,6 +3021,7 @@
 
       document.getElementById("txt-workspace-title").innerText = t.workspaceTitle;
       document.getElementById("txt-workspace-desc").innerText = t.workspaceDesc;
+      document.getElementById("lbl-class-cards-hint").innerText = t.lblClassCardsHint;
 
       document.getElementById("tag-cons").innerText = t.tagCons;
       document.getElementById("card-cons-title").innerText = t.cardConsTitle;
@@ -2876,12 +3056,10 @@
       document.getElementById("th-target").innerText = t.thTarget;
       document.getElementById("th-gap").innerText = t.thGap;
 
-      // Page Titles
       document.getElementById("txt-cons-page-title").innerText = t.txtConsPageTitle;
       document.getElementById("txt-ft-page-title").innerText = t.txtFtPageTitle;
       document.getElementById("txt-ec-page-title").innerText = t.txtEcPageTitle;
 
-      // KPI Labels
       document.getElementById("kpi-c-total").innerText = t.kpiCEligible;
       document.getElementById("kpi-c-ontrack").innerText = t.kpiCOnTrack;
       document.getElementById("kpi-c-behind").innerText = t.kpiCBehind;
@@ -2894,7 +3072,6 @@
       document.getElementById("kpi-f-no").innerText = t.kpiFNoFt;
       document.getElementById("kpi-f-refused").innerText = t.kpiFRefused;
 
-      // Table Header Titles
       document.getElementById("th-c-pace").innerText = t.thCPace;
       document.getElementById("th-c-this").innerText = t.thCThis;
       document.getElementById("th-c-last").innerText = t.thCLast;
