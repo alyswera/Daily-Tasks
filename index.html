@@ -100,6 +100,7 @@
       box-shadow: var(--shadow);
       gap: 1rem;
       min-height: 68px;
+      flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 900; font-size: 1.2rem; color: var(--text-main); cursor: pointer; }
     .brand-mark {
@@ -132,7 +133,7 @@
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
     }
 
-    .nav-controls { display: flex; align-items: center; gap: 0.6rem; }
+    .nav-controls { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .btn-tool {
       background: var(--card-bg);
       color: var(--text-main);
@@ -152,23 +153,23 @@
     .rotating-sync { animation: spin-once 0.8s linear infinite !important; }
     @keyframes spin-once { to { transform: rotate(360deg); } }
 
-    .container { max-width: 1300px; margin: 1.75rem auto; padding: 0 1rem; }
+    .container { max-width: 1360px; margin: 1.75rem auto; padding: 0 1rem; }
 
     /* Home Layout */
     .portal-hub {
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 2.5rem 1.75rem;
+      padding: 2.25rem 1.75rem;
       box-shadow: var(--shadow);
       text-align: center;
     }
     .portal-hub h1 { font-size: 1.95rem; font-weight: 900; margin-bottom: 0.35rem; letter-spacing: -0.3px; }
-    .portal-hub p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; font-weight: 700; }
+    .portal-hub p { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.75rem; font-weight: 700; }
 
     .select-ss {
       max-width: 480px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 2rem;
       display: block;
       width: 100%;
       padding: 0.95rem 1.25rem;
@@ -194,7 +195,7 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
       box-shadow: var(--shadow);
       position: relative;
     }
@@ -214,6 +215,55 @@
       padding: 0.25rem 0.65rem;
       font-size: 0.75rem;
       font-weight: 800;
+    }
+
+    /* Leads Movement Panel on Home */
+    .movement-box {
+      margin-top: 2rem;
+      background: var(--surface);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-align: start;
+    }
+    .movement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .movement-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .movement-pills {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .move-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+    .move-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+    }
+    .move-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     /* Subpage Header */
@@ -451,6 +501,7 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      flex-wrap: wrap;
     }
     .btn-reset-main {
       background: rgba(239, 68, 68, 0.12);
@@ -487,11 +538,11 @@
       table-layout: auto;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
     th {
       background: var(--table-header);
-      padding: 0.75rem 0.3rem;
+      padding: 0.72rem 0.35rem;
       color: var(--text-main);
       font-weight: 800;
       user-select: none;
@@ -501,7 +552,7 @@
       border-inline-end: 1px solid var(--table-border);
       white-space: normal;
       word-break: normal;
-      min-width: 92px;
+      min-width: 88px;
       position: relative;
       top: auto;
       z-index: 1;
@@ -515,8 +566,8 @@
       color: var(--primary);
       border-top: 2px solid var(--table-border);
       border-bottom: none;
-      padding: 0.75rem 0.35rem;
-      font-size: 0.86rem;
+      padding: 0.72rem 0.35rem;
+      font-size: 0.85rem;
     }
 
     .th-content {
@@ -560,7 +611,7 @@
     }
 
     td {
-      padding: 0.7rem 0.35rem;
+      padding: 0.65rem 0.35rem;
       text-align: center;
       vertical-align: middle;
       border-bottom: 1px solid var(--table-border);
@@ -568,7 +619,7 @@
       font-weight: 600;
       white-space: normal;
       word-break: normal;
-      min-width: 92px;
+      min-width: 88px;
     }
     td:last-child { border-inline-end: none; }
     tr:last-child td { border-bottom: none; }
@@ -666,7 +717,7 @@
       gap: 0.25rem;
       padding: 0.2rem 0.5rem;
       border-radius: 20px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -681,6 +732,7 @@
     .badge-on-track { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid var(--success); }
     .badge-behind { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
     .badge-frozen { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid var(--warning); }
+    .badge-purple { background: rgba(168, 85, 247, 0.15); color: var(--purple); border: 1px solid var(--purple); }
     .badge-neutral { background: var(--card-border); color: var(--text-main); }
 
     .low-balance-tag {
@@ -833,22 +885,34 @@
             <div class="op-icon"><i data-lucide="flame"></i></div>
             <span class="op-tag" id="tag-cons">المستهدف: 12 حصة/شهر</span>
             <h3 id="card-cons-title">استهلاك الحصص (Class Consumption)</h3>
-            <p id="card-cons-desc">تتبع وتيرة الحصص كل 10 أيام (4+ / 8+ / 12+)، متابعة الطلاب المجمدين وتنشيط المتأخرين.</p>
+            <p id="card-cons-desc">تتبع وتيرة الحصص كل 10 أيام (4+ / 8+ / 12+)، حالة المكالمات، والطلاب المجمدين.</p>
           </div>
 
           <div class="op-card" onclick="switchPage('fixed')">
             <div class="op-icon"><i data-lucide="user-check"></i></div>
             <span class="op-tag" id="tag-ft">تثبيت المعلمين (Target 80%)</span>
             <h3 id="card-ft-title">المعلم الثابت (Fixed Teacher)</h3>
-            <p id="card-ft-desc">فرز وتثبيت الطلاب غير المرتبطين بمعلم، مراجعة استهلاك الشهر السابق، وحفظ حالات الرفض.</p>
+            <p id="card-ft-desc">فرز وتثبيت الطلاب غير المرتبطين بمعلم، مراجعة مرحلة الطالب (Lifecycle) وآخر مكالمة.</p>
           </div>
 
           <div class="op-card" onclick="switchPage('ec')">
             <div class="op-icon"><i data-lucide="graduation-cap"></i></div>
             <span class="op-tag" id="tag-ec">شرط تأهيل 05/2026</span>
             <h3 id="card-ec-title">النادي الإنجليزي (English Club)</h3>
-            <p id="card-ec-desc">كشف الطلاب المؤهلين فقط وفق شروط التأهيل وحصر حضور جلسات النادي للشهر الحالي.</p>
+            <p id="card-ec-desc">كشف الطلاب المؤهلين وفق شروط التأهيل وحصر حضور جلسات النادي للشهر الحالي.</p>
           </div>
+        </div>
+
+        <!-- Leads Movement Section (Entered / Left) -->
+        <div id="home-movement-box" class="movement-box hidden">
+          <div class="movement-header">
+            <div class="movement-title">
+              <i data-lucide="arrow-left-right" size="18" style="color:var(--primary)"></i>
+              <span id="txt-movement-title">حركة الطلاب اليومية (Leads Movement)</span>
+            </div>
+            <div class="movement-pills" id="movement-summary-pills"></div>
+          </div>
+          <div class="move-list" id="movement-cards-list"></div>
         </div>
       </div>
     </section>
@@ -1025,16 +1089,6 @@
 
       <div class="table-container">
         <table id="consumption-table">
-          <colgroup>
-            <col style="width: 18%;">
-            <col style="width: 12%;">
-            <col style="width: 13%;">
-            <col style="width: 11%;">
-            <col style="width: 11%;">
-            <col style="width: 12%;">
-            <col style="width: 10%;">
-            <col style="width: 13%;">
-          </colgroup>
           <thead>
             <tr>
               <th>
@@ -1074,13 +1128,25 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('consumption-table', 6)" id="th-c-leave">التجميد ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 6)" id="th-c-called">مكالمة الشهر ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_called', 'select_yesno', 'تم الاتصال هذا الشهر')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 7)" id="th-c-lastcall">منذ آخر مكالمة ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('c_lastcall', 'range', 'أيام منذ آخر مكالمة')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 8)" id="th-c-leave">التجميد ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_leave', 'select_leave', 'حالة التجميد')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('consumption-table', 7)" id="th-c-dead">حالة خاملة ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('consumption-table', 9)" id="th-c-dead">حالة خاملة ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('c_dead', 'select_dead', 'حالة خاملة')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -1104,9 +1170,9 @@
       <!-- KPI Row -->
       <div class="kpi-row">
         <div class="kpi-card"><span class="kpi-label" id="kpi-f-eligible">المؤهلين (رصيد > 0)</span><span class="kpi-value" style="color:var(--primary)" id="kpi-ft-eligible">0</span></div>
-        <div class="kpi-card"><span class="kpi-label" id="kpi-f-yes">لديهم معلم مثبت</span><span class="kpi-value" style="color:var(--success)" id="kpi-has-ft">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="kpi-f-yes">مثبت (رصيد > 0)</span><span class="kpi-value" style="color:var(--success)" id="kpi-has-ft">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-f-pct">نسبة المعلم الثابت %</span><span class="kpi-value" style="color:var(--success)" id="kpi-ft-pct-val">0%</span></div>
-        <div class="kpi-card"><span class="kpi-label" id="kpi-f-no">بدون معلم ثابت</span><span class="kpi-value" style="color:var(--danger)" id="kpi-no-ft">0</span></div>
+        <div class="kpi-card"><span class="kpi-label" id="kpi-f-no">بدون معلم (رصيد > 0)</span><span class="kpi-value" style="color:var(--danger)" id="kpi-no-ft">0</span></div>
         <div class="kpi-card"><span class="kpi-label" id="kpi-f-refused">رافض للتثبيت (Refused)</span><span class="kpi-value" style="color:var(--warning)" id="kpi-refused-ft">0</span></div>
       </div>
 
@@ -1127,16 +1193,6 @@
 
       <div class="table-container">
         <table id="fixed-table">
-          <colgroup>
-            <col style="width: 18%;">
-            <col style="width: 12%;">
-            <col style="width: 13%;">
-            <col style="width: 11%;">
-            <col style="width: 11%;">
-            <col style="width: 12%;">
-            <col style="width: 11%;">
-            <col style="width: 12%;">
-          </colgroup>
           <thead>
             <tr>
               <th><span class="th-sort-title" onclick="sortTable('fixed-table', 0)">Student ID ⇕</span></th>
@@ -1166,19 +1222,31 @@
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 5)" id="th-f-stage">المرحلة ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 5)" id="th-f-life">Lifecycle ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_life', 'text', 'Base Pool (Lifecycle)')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 6)" id="th-f-stage">المرحلة ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_stage', 'text', 'المرحلة (Stage)')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span id="th-f-refused">رفض التثبيت</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 7)" id="th-f-called">مكالمة الشهر ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('f_called', 'select_yesno', 'تم الاتصال هذا الشهر')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 8)" id="th-f-refused">رفض التثبيت ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_refused', 'select_refused', 'حالة الرفض')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('fixed-table', 7)" id="th-f-dead">حالة خاملة ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('fixed-table', 9)" id="th-f-dead">حالة خاملة ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('f_dead', 'select_dead', 'حالة خاملة')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -1222,16 +1290,6 @@
 
       <div class="table-container">
         <table id="ec-table">
-          <colgroup>
-            <col style="width: 180px;">
-            <col style="width: 130px;">
-            <col style="width: 105px;">
-            <col style="width: 100px;">
-            <col style="width: 180px;">
-            <col style="width: 130px;">
-            <col style="width: 100px;">
-            <col style="width: 125px;">
-          </colgroup>
           <thead>
             <tr>
               <th><span class="th-sort-title" onclick="sortTable('ec-table', 0)">Student ID ⇕</span></th>
@@ -1303,9 +1361,12 @@
       <input type="password" id="admin-pass" class="modal-input" placeholder="كلمة المرور">
       <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden">
       
-      <div style="display:flex; gap:0.5rem; justify-content:center;">
+      <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
         <button class="btn-tool" style="background:var(--primary); color:#fff; border-color:var(--primary)" onclick="verifyAndUpload()">
-          <i data-lucide="check" size="16"></i> تأكيد والرفع
+          <i data-lucide="upload" size="16"></i> رفع شيت جديد
+        </button>
+        <button class="btn-tool" style="border-color:var(--warning); color:var(--warning)" onclick="clearAllOverridesPrompt()">
+          <i data-lucide="eraser" size="16"></i> مسح التعديلات المؤقتة
         </button>
         <button class="btn-tool" onclick="closeAdminUploadModal()">إلغاء</button>
       </div>
@@ -1326,13 +1387,14 @@
     const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
 
     let appData = [];
+    let movementsData = [];
     let savedOverrides = JSON.parse(localStorage.getItem("app_overrides") || "{}");
     let currentEmployee = localStorage.getItem("selected_ss") || "";
     let currentLang = localStorage.getItem("app_lang") || "ar";
     let currentTheme = localStorage.getItem("app_theme") || "dark";
     let activeOpenedLeadId = localStorage.getItem("active_lead_id") || "";
 
-    // Multi-select array for class count cards (0..11, "12+")
+    // Multi-select set for class count cards (0..11, "12+")
     let selectedClassBuckets = new Set();
 
     const currentDay = new Date().getDate();
@@ -1341,9 +1403,10 @@
 
     const activeFilters = {
       c_pace: "ALL", c_this_min: "", c_this_max: "", c_last_min: "", c_last_max: "",
-      c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_leave: "ALL", c_dead: "ALL",
+      c_bal_min: "", c_bal_max: "", c_ft: "ALL", c_called: "ALL", c_lastcall_min: "", c_lastcall_max: "",
+      c_leave: "ALL", c_dead: "ALL",
       f_status: "ALL", f_count_min: "", f_count_max: "", f_bal_min: "", f_bal_max: "", f_last_min: "", f_last_max: "",
-      f_stage: "", f_refused: "ALL", f_dead: "ALL",
+      f_life: "", f_stage: "", f_called: "ALL", f_refused: "ALL", f_dead: "ALL",
       e_order: "", e_task: "", e_due: "", e_att: "ALL", e_inelig: "ALL",
       exec_emp: "", exec_total_min: "", exec_total_max: "", exec_fixed_min: "", exec_fixed_max: "",
       exec_pct_min: "", exec_pct_max: "", exec_tgt_min: "", exec_tgt_max: ""
@@ -1363,13 +1426,14 @@
         selectDefault: "-- اختر حساب الموظف (SS Account) --",
         tagCons: "المستهدف: 12 حصة/شهر",
         cardConsTitle: "استهلاك الحصص (Class Consumption)",
-        cardConsDesc: "تتبع وتيرة الحصص كل 10 أيام (4+ / 8+ / 12+)، متابعة الطلاب المجمدين وتنشيط المتأخرين.",
+        cardConsDesc: "تتبع وتيرة الحصص كل 10 أيام (4+ / 8+ / 12+)، حالة المكالمات، والطلاب المجمدين.",
         tagFt: "تثبيت المعلمين (Target 80%)",
         cardFtTitle: "المعلم الثابت (Fixed Teacher)",
-        cardFtDesc: "فرز وتثبيت الطلاب غير المرتبطين بمعلم، مراجعة استهلاك الشهر السابق، وحفظ حالات الرفض.",
+        cardFtDesc: "فرز وتثبيت الطلاب غير المرتبطين بمعلم، مراجعة مرحلة الطالب (Lifecycle) وآخر مكالمة.",
         tagEc: "شرط تأهيل 05/2026",
         cardEcTitle: "النادي الإنجليزي (English Club)",
-        cardEcDesc: "كشف الطلاب المؤهلين فقط وفق شروط التأهيل وحصر حضور جلسات النادي للشهر الحالي.",
+        cardEcDesc: "كشف الطلاب المؤهلين وفق شروط التأهيل وحصر حضور جلسات النادي للشهر الحالي.",
+        txtMovementTitle: "حركة الطلاب اليومية (Leads Movement)",
         back: "رجوع",
         export: "تصدير التقرير",
         execPageTitle: "الملخص التنفيذي للأداء (Executive Dashboard)",
@@ -1412,6 +1476,8 @@
         thCLast: "الشهر السابق ⇕",
         thCBal: "الرصيد المتبقي ⇕",
         thCFt: "جدول ثابت ⇕",
+        thCCalled: "مكالمة الشهر ⇕",
+        thCLastCall: "منذ آخر مكالمة ⇕",
         thCLeave: "التجميد ⇕",
         thCDead: "حالة خاملة ⇕",
 
@@ -1419,8 +1485,10 @@
         thFCount: "المثبتين (#) ⇕",
         thFBal: "الرصيد المتبقي ⇕",
         thFLast: "الشهر الماضي ⇕",
+        thFLife: "Lifecycle ⇕",
         thFStage: "المرحلة ⇕",
-        thFRefused: "رفض التثبيت",
+        thFCalled: "مكالمة الشهر ⇕",
+        thFRefused: "رفض التثبيت ⇕",
         thFDead: "حالة خاملة ⇕",
 
         thEOrder: "أول شراء ⇕",
@@ -1443,13 +1511,14 @@
         selectDefault: "-- Select SS Account --",
         tagCons: "Target: 12 classes/mo",
         cardConsTitle: "Class Consumption",
-        cardConsDesc: "Track 10-day consumption pace (4+ / 8+ / 12+), monitor frozen accounts and activate behind students.",
+        cardConsDesc: "Track 10-day consumption pace (4+ / 8+ / 12+), call status, and frozen accounts.",
         tagFt: "Fixed Teachers (Target 80%)",
         cardFtTitle: "Fixed Teacher",
-        cardFtDesc: "Filter unassigned students, inspect last month attendance, and record customer refusals.",
+        cardFtDesc: "Filter unassigned students, inspect student lifecycle, last call, and customer refusals.",
         tagEc: "Eligible >= May 2026",
         cardEcTitle: "English Club",
         cardEcDesc: "Show strictly eligible students based on qualification rules and mark monthly attendance.",
+        txtMovementTitle: "Daily Leads Movement (Entered / Left)",
         back: "Back",
         export: "Export Report",
         execPageTitle: "Executive Performance Dashboard",
@@ -1492,6 +1561,8 @@
         thCLast: "Last Month ⇕",
         thCBal: "Remaining Balance ⇕",
         thCFt: "Fixed Schedule ⇕",
+        thCCalled: "Called Mo ⇕",
+        thCLastCall: "Days Since Call ⇕",
         thCLeave: "Frozen ⇕",
         thCDead: "Dead Case ⇕",
 
@@ -1499,8 +1570,10 @@
         thFCount: "Fixed (#) ⇕",
         thFBal: "Remaining Balance ⇕",
         thFLast: "Last Month ⇕",
+        thFLife: "Lifecycle ⇕",
         thFStage: "Stage ⇕",
-        thFRefused: "Refused Fix",
+        thFCalled: "Called Mo ⇕",
+        thFRefused: "Refused Fix ⇕",
         thFDead: "Dead Case ⇕",
 
         thEOrder: "First Order ⇕",
@@ -1524,11 +1597,16 @@
 
       const cached = localStorage.getItem("cached_app_data");
       const cachedEmps = localStorage.getItem("cached_employees");
+      const cachedMoves = localStorage.getItem("cached_movements");
+      if (cachedMoves) {
+        try { movementsData = JSON.parse(cachedMoves); } catch(e) {}
+      }
       if (cached && cachedEmps) {
         try {
           appData = JSON.parse(cached);
           applySavedOverridesToData();
           populateEmployeeDropdown(JSON.parse(cachedEmps));
+          renderHomeMovements();
         } catch(e) {}
       }
 
@@ -1545,13 +1623,21 @@
           if (ov.ecNotEligible !== undefined) d.ecNotEligible = ov.ecNotEligible;
           if (ov.ecLevel !== undefined) d.ecLevel = ov.ecLevel;
           if (ov.deadCase !== undefined) d.deadCase = ov.deadCase;
-          if (ov.fixedTeacher !== undefined) {
-            d.fixedTeacher = ov.fixedTeacher;
-            if (ov.fixedTeacher === "Yes" && d.fixedTeachersCount === 0) d.fixedTeachersCount = 1;
-            if (ov.fixedTeacher === "No" && d.fixedTeachersCount > 0) d.fixedTeachersCount = 0;
+
+          // إذا كان الشيت الرسمي يقول Yes، نلغي أي Override قديم كان No تلقائياً
+          const sheetSaysYes = String(d.fixedTeacher).toLowerCase() === "yes" || Number(d.fixedTeachersCount) > 0;
+          if (sheetSaysYes) {
+            d.fixedTeacher = "Yes";
+            if (ov.fixedTeacher === "No") {
+              delete ov.fixedTeacher;
+            }
+          } else if (ov.fixedTeacher === "Yes") {
+            d.fixedTeacher = "Yes";
+            if (d.fixedTeachersCount === 0) d.fixedTeachersCount = 1;
           }
         }
       });
+      localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
     }
 
     function setupEventListeners() {
@@ -1568,6 +1654,7 @@
         currentLang = currentLang === "ar" ? "en" : "ar";
         localStorage.setItem("app_lang", currentLang);
         applyLanguage(currentLang);
+        renderHomeMovements();
         if (!document.getElementById("view-executive").classList.contains("hidden")) renderExecutiveTopView();
         if (!document.getElementById("view-consumption").classList.contains("hidden")) renderConsumptionPage();
         if (!document.getElementById("view-fixed").classList.contains("hidden")) renderFixedTeacherPage();
@@ -1579,6 +1666,7 @@
         localStorage.setItem("selected_ss", currentEmployee);
         if (currentEmployee) {
           document.getElementById("modules-section").classList.remove("hidden");
+          renderHomeMovements();
         }
       });
 
@@ -1587,6 +1675,53 @@
       document.getElementById("search-cons").addEventListener("input", applyConsumptionFilters);
       document.getElementById("search-fixed").addEventListener("input", applyFixedTeacherFilters);
       document.getElementById("search-ec").addEventListener("input", applyEnglishClubFilters);
+    }
+
+    // Render Leads Movement on Home Hub
+    function renderHomeMovements() {
+      const box = document.getElementById("home-movement-box");
+      const pills = document.getElementById("movement-summary-pills");
+      const list = document.getElementById("movement-cards-list");
+      if (!box || !movementsData || movementsData.length === 0 || !currentEmployee) {
+        if (box) box.classList.add("hidden");
+        return;
+      }
+
+      const empMoves = movementsData.filter(m => m.ss === currentEmployee);
+      if (empMoves.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      const entered = empMoves.filter(m => String(m.movement).toLowerCase() === "entered");
+      const left = empMoves.filter(m => String(m.movement).toLowerCase() === "left");
+
+      pills.innerHTML = `
+        <span class="badge badge-on-track">+${entered.length} ${currentLang === 'ar' ? 'انضم' : 'Entered'}</span>
+        <span class="badge badge-behind">-${left.length} ${currentLang === 'ar' ? 'غادر' : 'Left'}</span>
+      `;
+
+      list.innerHTML = "";
+      empMoves.forEach(m => {
+        const isEntered = String(m.movement).toLowerCase() === "entered";
+        const card = document.createElement("div");
+        card.className = "move-item";
+        card.innerHTML = `
+          <div class="move-item-top">
+            <span class="badge ${isEntered ? 'badge-on-track' : 'badge-behind'}">
+              ${isEntered ? (currentLang === 'ar' ? 'دخول جديد (Entered)' : 'Entered') : (currentLang === 'ar' ? 'خروج (Left)' : 'Left')}
+            </span>
+            <strong style="direction:ltr;">${m.studentId}</strong>
+          </div>
+          <div style="color:var(--text-main); font-weight:700;">${m.reason || '-'}</div>
+          <div style="color:var(--text-muted); font-size:0.75rem;">
+            ${m.lifecycle || '-'} • ${currentLang === 'ar' ? 'الرصيد:' : 'Bal:'} <strong>${m.balance}</strong>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+      lucide.createIcons();
     }
 
     // Modal Filters Engine
@@ -1748,24 +1883,14 @@
         
         if (json && json.success && json.data && json.data.length > 0) {
           appData = json.data;
+          movementsData = json.movements || [];
           applySavedOverridesToData();
 
-          appData.forEach(d => {
-            if (d.refusedToFix || d.attendedEC || d.deadCase || d.fixedTeacher || d.ecNotEligible || d.ecLevel) {
-              savedOverrides[d.studentId] = {
-                refused: d.refusedToFix,
-                attended: d.attendedEC,
-                deadCase: d.deadCase,
-                fixedTeacher: d.fixedTeacher,
-                ecNotEligible: d.ecNotEligible,
-                ecLevel: d.ecLevel
-              };
-            }
-          });
-          localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
           localStorage.setItem("cached_app_data", JSON.stringify(appData));
           localStorage.setItem("cached_employees", JSON.stringify(json.employees));
+          localStorage.setItem("cached_movements", JSON.stringify(movementsData));
           populateEmployeeDropdown(json.employees);
+          renderHomeMovements();
 
           if (isManual) {
             showToast(currentLang === "ar" ? "تم تحديث البيانات بنجاح!" : "Data synced successfully!");
@@ -1834,6 +1959,29 @@
       }
     }
 
+    async function clearAllOverridesPrompt() {
+      const pass = document.getElementById("admin-pass").value.trim();
+      if (pass !== "51talk") {
+        alert(currentLang === "ar" ? "أدخل كلمة مرور الإدارة أولاً!" : "Enter Admin password first!");
+        return;
+      }
+      savedOverrides = {};
+      localStorage.removeItem("app_overrides");
+      closeAdminUploadModal();
+      showToast(currentLang === "ar" ? "جاري مسح التعديلات القديمة ومزامنة الشيت..." : "Clearing old overrides...");
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "clearOverrides" })
+        });
+      } catch(e) {}
+
+      setTimeout(() => fetchSheetCentralData(true), 800);
+    }
+
     function handleExcelUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1871,16 +2019,26 @@
             const idxID = headers.indexOf("Student ID");
             const idxSS = headers.indexOf("SS");
             const idxStage = headers.indexOf("Stage");
+            const idxLifecycle = headers.indexOf("Base Pool (Lifecycle)");
+            const idxSalesPool = headers.indexOf("Sales Pool");
+            const idxRenewed = headers.indexOf("Renewed & Paid This Month");
+            const idxPrevRenewals = headers.indexOf("Previous Renewals (#)");
+            const idxAction = headers.indexOf("Action Today");
+            const idxPendingSOP = headers.indexOf("Pending SOP (#)");
+            const idxNextSOPDue = headers.indexOf("Next SOP Due");
             const idxFT = headers.indexOf("Fixed Teacher");
             const idxFTCount = headers.indexOf("Fixed Teachers (#)");
-            const idxClassesLast = headers.indexOf("Classes Last Month");
-            const idxClassesThis = headers.indexOf("Classes This Month");
-            const idxBalance = headers.indexOf("Classes Left (Balance)");
-            const idxLeave = headers.indexOf("Monthly Leave");
-            const idxFirstOrder = headers.indexOf("First Order Date");
             const idxECSOP = headers.indexOf("English Club SOP");
             const idxECDUE = headers.indexOf("EC SOP Due");
-            const idxAction = headers.indexOf("Action Today");
+            const idxCalledMonth = headers.indexOf("Called This Month");
+            const idxLastCall = headers.indexOf("Last SS Call");
+            const idxDaysSinceCall = headers.indexOf("Days Since Last Call");
+            const idxBalance = headers.indexOf("Classes Left (Balance)");
+            const idxClassesLast = headers.indexOf("Classes Last Month");
+            const idxClassesThis = headers.indexOf("Classes This Month");
+            const idxLeave = headers.indexOf("Monthly Leave");
+            const idxExpiry = headers.indexOf("Package Expiry");
+            const idxFirstOrder = headers.indexOf("First Order Date");
 
             for (let r = headerIdx + 1; r < rawRows.length; r++) {
               const row = rawRows[r];
@@ -1891,21 +2049,49 @@
               employeesSet.add(ssName);
 
               const ov = savedOverrides[sid] || {};
+              const sheetFTCount = idxFTCount >= 0 ? Number(row[idxFTCount]) || 0 : 0;
+              const sheetFTRaw = idxFT >= 0 ? String(row[idxFT] || "No").trim() : "No";
+              const sheetHasFT = sheetFTCount > 0 || sheetFTRaw.toLowerCase() === "yes";
+
+              // الشيت اليومي هو المرجع الأساسي: إذا كان Yes يغلب أي تعديل قديم
+              let finalFT = sheetHasFT ? "Yes" : "No";
+              let finalFTCount = sheetFTCount;
+              if (sheetHasFT && ov.fixedTeacher === "No") {
+                delete ov.fixedTeacher;
+              } else if (!sheetHasFT && ov.fixedTeacher === "Yes") {
+                finalFT = "Yes";
+                finalFTCount = 1;
+              }
+
+              const rawDaysCall = idxDaysSinceCall >= 0 ? row[idxDaysSinceCall] : "";
+              const daysSinceCall = (rawDaysCall !== "" && rawDaysCall !== "-" && !isNaN(Number(rawDaysCall)))
+                ? Number(rawDaysCall)
+                : null;
 
               parsedRecords.push({
                 studentId: sid,
                 ss: ssName,
-                stage: row[idxStage] || "",
-                fixedTeacher: ov.fixedTeacher || row[idxFT] || "No",
-                fixedTeachersCount: Number(row[idxFTCount]) || 0,
-                classesLastMonth: Number(row[idxClassesLast]) || 0,
-                classesThisMonth: Number(row[idxClassesThis]) || 0,
-                balance: Number(row[idxBalance]) || 0,
-                monthlyLeave: String(row[idxLeave] || "no").toLowerCase() === "yes",
-                firstOrderDate: formatDateSafe(row[idxFirstOrder]),
-                ecSop: row[idxECSOP] || "",
-                ecSopDue: formatDateSafe(row[idxECDUE]),
-                actionToday: row[idxAction] || "",
+                stage: idxStage >= 0 ? String(row[idxStage] || "") : "",
+                lifecycle: idxLifecycle >= 0 ? String(row[idxLifecycle] || "") : "",
+                salesPool: idxSalesPool >= 0 ? String(row[idxSalesPool] || "") : "",
+                renewedThisMonth: idxRenewed >= 0 ? String(row[idxRenewed] || "No") : "No",
+                previousRenewals: idxPrevRenewals >= 0 ? Number(row[idxPrevRenewals]) || 0 : 0,
+                actionToday: idxAction >= 0 ? String(row[idxAction] || "") : "",
+                pendingSopCount: idxPendingSOP >= 0 ? Number(row[idxPendingSOP]) || 0 : 0,
+                nextSopDue: idxNextSOPDue >= 0 ? formatDateSafe(row[idxNextSOPDue]) : "",
+                fixedTeacher: finalFT,
+                fixedTeachersCount: finalFTCount,
+                classesLastMonth: idxClassesLast >= 0 ? Number(row[idxClassesLast]) || 0 : 0,
+                classesThisMonth: idxClassesThis >= 0 ? Number(row[idxClassesThis]) || 0 : 0,
+                balance: idxBalance >= 0 ? Number(row[idxBalance]) || 0 : 0,
+                monthlyLeave: idxLeave >= 0 ? String(row[idxLeave] || "no").toLowerCase() === "yes" : false,
+                calledThisMonth: idxCalledMonth >= 0 ? String(row[idxCalledMonth] || "No") : "No",
+                lastSsCall: idxLastCall >= 0 ? formatDateSafe(row[idxLastCall]) : "",
+                daysSinceLastCall: daysSinceCall,
+                packageExpiry: idxExpiry >= 0 ? formatDateSafe(row[idxExpiry]) : "",
+                firstOrderDate: idxFirstOrder >= 0 ? formatDateSafe(row[idxFirstOrder]) : "",
+                ecSop: idxECSOP >= 0 ? String(row[idxECSOP] || "") : "",
+                ecSopDue: idxECDUE >= 0 ? formatDateSafe(row[idxECDUE]) : "",
                 refusedToFix: ov.refused !== undefined ? ov.refused : false,
                 attendedEC: ov.attended !== undefined ? ov.attended : false,
                 ecNotEligible: ov.ecNotEligible !== undefined ? ov.ecNotEligible : false,
@@ -1914,16 +2100,58 @@
               });
             }
 
+            // قراءة شيت Leads Movement الثاني إن وجد
+            const parsedMovements = [];
+            const moveSheetName = workbook.SheetNames.find(n => n.toLowerCase().includes("movement"));
+            let moveRawRows = [];
+            if (moveSheetName) {
+              const mSheet = workbook.Sheets[moveSheetName];
+              moveRawRows = XLSX.utils.sheet_to_json(mSheet, { header: 1, defval: "" });
+              let mHeaderIdx = -1;
+              for (let i = 0; i < Math.min(10, moveRawRows.length); i++) {
+                if (moveRawRows[i] && moveRawRows[i].includes("Student ID")) {
+                  mHeaderIdx = i;
+                  break;
+                }
+              }
+              if (mHeaderIdx !== -1) {
+                const mh = moveRawRows[mHeaderIdx];
+                const mIdxType = mh.indexOf("Movement");
+                const mIdxID = mh.indexOf("Student ID");
+                const mIdxSS = mh.indexOf("SS");
+                const mIdxReason = mh.indexOf("From / To / Now with");
+                const mIdxLife = mh.indexOf("Lifecycle");
+                const mIdxBal = mh.indexOf("Classes Left");
+
+                for (let r = mHeaderIdx + 1; r < moveRawRows.length; r++) {
+                  const mr = moveRawRows[r];
+                  if (!mr || !mr[mIdxID]) continue;
+                  parsedMovements.push({
+                    movement: mIdxType >= 0 ? String(mr[mIdxType] || "") : "",
+                    studentId: String(mr[mIdxID]).trim(),
+                    ss: mIdxSS >= 0 ? String(mr[mIdxSS] || "").trim() : "",
+                    reason: mIdxReason >= 0 ? String(mr[mIdxReason] || "") : "",
+                    lifecycle: mIdxLife >= 0 ? String(mr[mIdxLife] || "") : "",
+                    balance: mIdxBal >= 0 ? Number(mr[mIdxBal]) || 0 : 0
+                  });
+                }
+              }
+            }
+
             appData = parsedRecords;
+            movementsData = parsedMovements;
             const emps = Array.from(employeesSet).sort();
 
+            localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
             localStorage.setItem("cached_app_data", JSON.stringify(appData));
             localStorage.setItem("cached_employees", JSON.stringify(emps));
+            localStorage.setItem("cached_movements", JSON.stringify(movementsData));
             populateEmployeeDropdown(emps);
+            renderHomeMovements();
 
             showLoader(true, currentLang === "ar" ? "جاري الحفظ في Google Sheets ليظهر للجميع..." : "Saving to Google Sheet for team access...");
 
-            const chunkSize = 500;
+            const chunkSize = 600;
             const totalChunks = Math.ceil(rawRows.length / chunkSize);
 
             for (let i = 0; i < totalChunks; i++) {
@@ -1937,6 +2165,20 @@
                   chunkIndex: i,
                   isFirstChunk: (i === 0),
                   rows: chunk
+                })
+              });
+              // انتظار بسيط لضمان ترتيب الدفعات في Google Sheets
+              await new Promise(res => setTimeout(res, 350));
+            }
+
+            if (moveRawRows.length > 0) {
+              await fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "uploadMovement",
+                  rows: moveRawRows
                 })
               });
             }
@@ -1956,7 +2198,7 @@
 
     function formatDateSafe(val) {
       if (!val) return "";
-      if (val instanceof Date) return val.toISOString().slice(0, 10);
+      if (val instanceof Date && !isNaN(val.getTime())) return val.toISOString().slice(0, 10);
       return String(val).slice(0, 10);
     }
 
@@ -2085,7 +2327,7 @@
     }
 
     // -------------------------------------------------------------
-    // Executive Top View & Analytics (Verified Formulas)
+    // Executive Top View & Analytics
     // -------------------------------------------------------------
     function renderExecutiveTopView() {
       if (!appData || appData.length === 0) return;
@@ -2397,7 +2639,7 @@
     }
 
     // -------------------------------------------------------------
-    // Subpage 1: Class Consumption (Multi-Select Cards 0..12+ & Dead Sorting)
+    // Subpage 1: Class Consumption (Multi-Select Cards 0..12+ & Call Columns)
     // -------------------------------------------------------------
     function renderConsumptionPage() {
       applyConsumptionFilters();
@@ -2433,7 +2675,6 @@
         clearBtn.classList.add("hidden");
       }
 
-      // 13 buckets: 0, 1, 2, ..., 11, "12+"
       const bucketKeys = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12+"];
       const totalCounts = {};
       const deadCounts = {};
@@ -2497,6 +2738,9 @@
       const balMin = parseFloat(activeFilters.c_bal_min);
       const balMax = parseFloat(activeFilters.c_bal_max);
       const ftFilter = activeFilters.c_ft;
+      const calledFilter = activeFilters.c_called;
+      const lastCallMin = parseFloat(activeFilters.c_lastcall_min);
+      const lastCallMax = parseFloat(activeFilters.c_lastcall_max);
       const leaveFilter = activeFilters.c_leave;
       const deadFilter = activeFilters.c_dead;
 
@@ -2516,7 +2760,6 @@
         else if (isOnTrack) onTrack++;
         else if (!s.deadCase) behind++;
 
-        // Multi-select card filter
         if (selectedClassBuckets.size > 0) {
           const c = Number(s.classesThisMonth) || 0;
           const bKey = c >= 12 ? "12+" : String(c);
@@ -2540,6 +2783,13 @@
         if (ftFilter === "YES" && !hasFixed) return;
         if (ftFilter === "NO" && hasFixed) return;
 
+        const isCalled = String(s.calledThisMonth || "").toLowerCase() === "yes";
+        if (calledFilter === "YES" && !isCalled) return;
+        if (calledFilter === "NO" && isCalled) return;
+
+        if (!isNaN(lastCallMin) && (s.daysSinceLastCall === null || s.daysSinceLastCall < lastCallMin)) return;
+        if (!isNaN(lastCallMax) && (s.daysSinceLastCall === null || s.daysSinceLastCall > lastCallMax)) return;
+
         if (leaveFilter === "FROZEN" && !isFrozen) return;
         if (leaveFilter === "ACTIVE" && isFrozen) return;
 
@@ -2549,21 +2799,23 @@
         filteredList.push(s);
       });
 
-      // Push Dead Cases to the bottom of the table automatically
+      // Push Dead Cases to the bottom
       filteredList.sort((a, b) => Number(!!a.deadCase) - Number(!!b.deadCase));
 
-      let visibleCount = 0, sumThis = 0, sumLast = 0, sumBal = 0, sumFT = 0, sumLeave = 0, sumDead = 0;
+      let visibleCount = 0, sumThis = 0, sumLast = 0, sumBal = 0, sumFT = 0, sumCalled = 0, sumLeave = 0, sumDead = 0;
 
       filteredList.forEach(s => {
         const isFrozen = s.monthlyLeave;
         const isOnTrack = s.classesThisMonth >= targetBenchmark;
         const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+        const isCalled = String(s.calledThisMonth || "").toLowerCase() === "yes";
 
         visibleCount++;
         sumThis += s.classesThisMonth;
         sumLast += s.classesLastMonth;
         sumBal += s.balance;
         if (hasFixed) sumFT++;
+        if (isCalled) sumCalled++;
         if (isFrozen) sumLeave++;
         if (s.deadCase) sumDead++;
 
@@ -2584,7 +2836,11 @@
         tr.className = rowClasses.join(" ");
 
         const fixedLabel = hasFixed ? (currentLang === 'ar' ? 'نعم' : 'Yes') : (currentLang === 'ar' ? 'لا' : 'No');
+        const calledLabel = isCalled ? (currentLang === 'ar' ? 'نعم' : 'Yes') : (currentLang === 'ar' ? 'لا' : 'No');
         const balClass = (s.balance > 0 && s.balance <= 4) ? "low-balance-tag" : "";
+        const daysCallDisplay = s.daysSinceLastCall !== null
+          ? `${s.daysSinceLastCall} ${currentLang === 'ar' ? 'يوم' : 'd'}`
+          : '-';
 
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
@@ -2603,6 +2859,8 @@
               ${fixedLabel} (${s.fixedTeachersCount})
             </span>
           </td>
+          <td><span class="badge ${isCalled ? 'badge-on-track' : 'badge-neutral'}">${calledLabel}</span></td>
+          <td>${daysCallDisplay}</td>
           <td>${isFrozen ? '<span class="badge badge-frozen">' + (currentLang==='ar'?'مجمد':'Frozen') + '</span>' : (currentLang==='ar'?'لا':'No')}</td>
           <td>
             <input type="checkbox" class="dead-check" ${isDead ? 'checked' : ''} 
@@ -2628,6 +2886,8 @@
           <td>${currentLang==='ar'?'مجموع:':'Sum:'} ${sumLast}</td>
           <td>${currentLang==='ar'?'مجموع:':'Sum:'} ${sumBal}</td>
           <td>${currentLang==='ar'?'ثابت:':'Fixed:'} ${sumFT}</td>
+          <td>${currentLang==='ar'?'اتصال:':'Called:'} ${sumCalled}</td>
+          <td>-</td>
           <td>${currentLang==='ar'?'مجمد:':'Frozen:'} ${sumLeave}</td>
           <td>${currentLang==='ar'?'خامل:':'Dead:'} ${sumDead}</td>
         </tr>
@@ -2643,13 +2903,15 @@
       activeFilters.c_this_min = ""; activeFilters.c_this_max = "";
       activeFilters.c_last_min = ""; activeFilters.c_last_max = "";
       activeFilters.c_bal_min = ""; activeFilters.c_bal_max = "";
-      activeFilters.c_ft = "ALL"; activeFilters.c_leave = "ALL"; activeFilters.c_dead = "ALL";
+      activeFilters.c_ft = "ALL"; activeFilters.c_called = "ALL";
+      activeFilters.c_lastcall_min = ""; activeFilters.c_lastcall_max = "";
+      activeFilters.c_leave = "ALL"; activeFilters.c_dead = "ALL";
       applyConsumptionFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
 
     // -------------------------------------------------------------
-    // Subpage 2: Fixed Teacher (Accurate >0 Balance Math & Dead Sorting)
+    // Subpage 2: Fixed Teacher (Lifecycle & Call Status Added)
     // -------------------------------------------------------------
     function renderFixedTeacherPage() {
       applyFixedTeacherFilters();
@@ -2670,11 +2932,12 @@
       const balMax = parseFloat(activeFilters.f_bal_max);
       const lastMin = parseFloat(activeFilters.f_last_min);
       const lastMax = parseFloat(activeFilters.f_last_max);
+      const lifeFilter = (activeFilters.f_life || "").trim().toLowerCase();
       const stageFilter = (activeFilters.f_stage || "").trim().toLowerCase();
+      const calledFilter = activeFilters.f_called;
       const refusedFilter = activeFilters.f_refused;
       const deadFilter = activeFilters.f_dead;
 
-      // Exact KPI calculation matching Executive Summary (Balance > 0)
       let eligibleFtCount = 0, eligibleHasFt = 0, eligibleNoFt = 0, refusedCount = 0;
       const filteredList = [];
 
@@ -2701,7 +2964,12 @@
         if (!isNaN(lastMin) && s.classesLastMonth < lastMin) return;
         if (!isNaN(lastMax) && s.classesLastMonth > lastMax) return;
 
+        if (lifeFilter && !String(s.lifecycle || "").toLowerCase().includes(lifeFilter)) return;
         if (stageFilter && !s.stage.toLowerCase().includes(stageFilter)) return;
+
+        const isCalled = String(s.calledThisMonth || "").toLowerCase() === "yes";
+        if (calledFilter === "YES" && !isCalled) return;
+        if (calledFilter === "NO" && isCalled) return;
 
         if (refusedFilter === "REFUSED" && !s.refusedToFix) return;
         if (refusedFilter === "NOT_REFUSED" && s.refusedToFix) return;
@@ -2715,16 +2983,18 @@
       // Push Dead Cases to the bottom
       filteredList.sort((a, b) => Number(!!a.deadCase) - Number(!!b.deadCase));
 
-      let visibleCount = 0, sumHasFT = 0, sumFTCount = 0, sumBal = 0, sumLast = 0, sumRefused = 0, sumDead = 0;
+      let visibleCount = 0, sumHasFT = 0, sumFTCount = 0, sumBal = 0, sumLast = 0, sumCalled = 0, sumRefused = 0, sumDead = 0;
 
       filteredList.forEach(s => {
         const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+        const isCalled = String(s.calledThisMonth || "").toLowerCase() === "yes";
 
         visibleCount++;
         if (hasFixed) sumHasFT++;
         sumFTCount += s.fixedTeachersCount;
         sumBal += s.balance;
         sumLast += s.classesLastMonth;
+        if (isCalled) sumCalled++;
         if (s.refusedToFix) sumRefused++;
         if (s.deadCase) sumDead++;
 
@@ -2740,6 +3010,7 @@
         tr.className = rowClasses.join(" ");
 
         const fixedDisplay = hasFixed ? (currentLang === 'ar' ? 'نعم' : 'Yes') : (currentLang === 'ar' ? 'لا' : 'No');
+        const calledDisplay = isCalled ? (currentLang === 'ar' ? 'نعم' : 'Yes') : (currentLang === 'ar' ? 'لا' : 'No');
 
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
@@ -2752,7 +3023,9 @@
           <td>${s.fixedTeachersCount}</td>
           <td><strong>${s.balance}</strong></td>
           <td>${s.classesLastMonth}</td>
+          <td><span class="badge badge-neutral">${s.lifecycle || '-'}</span></td>
           <td>${s.stage}</td>
+          <td><span class="badge ${isCalled ? 'badge-on-track' : 'badge-neutral'}">${calledDisplay}</span></td>
           <td>
             <input type="checkbox" class="sync-check" ${s.refusedToFix ? 'checked' : ''} 
                    onchange="syncFieldUpdate('${s.studentId}', 'updateRefused', this.checked)">
@@ -2782,6 +3055,8 @@
           <td>${currentLang === 'ar' ? 'مجموع:' : 'Sum:'} ${sumBal}</td>
           <td>${currentLang === 'ar' ? 'مجموع:' : 'Sum:'} ${sumLast}</td>
           <td>-</td>
+          <td>-</td>
+          <td>${currentLang === 'ar' ? 'اتصال:' : 'Called:'} ${sumCalled}</td>
           <td>${currentLang === 'ar' ? 'رافض:' : 'Refused:'} ${sumRefused}</td>
           <td>${currentLang === 'ar' ? 'خامل:' : 'Dead:'} ${sumDead}</td>
         </tr>
@@ -2796,13 +3071,14 @@
       activeFilters.f_count_min = ""; activeFilters.f_count_max = "";
       activeFilters.f_bal_min = ""; activeFilters.f_bal_max = "";
       activeFilters.f_last_min = ""; activeFilters.f_last_max = "";
-      activeFilters.f_stage = ""; activeFilters.f_refused = "ALL"; activeFilters.f_dead = "ALL";
+      activeFilters.f_life = ""; activeFilters.f_stage = "";
+      activeFilters.f_called = "ALL"; activeFilters.f_refused = "ALL"; activeFilters.f_dead = "ALL";
       applyFixedTeacherFilters();
       showToast(currentLang === "ar" ? "تمت استعادة الفلاتر" : "Filters reset");
     }
 
     // -------------------------------------------------------------
-    // Subpage 3: English Club (Filter & Sort on Not Eligible + Dimmed Bottom)
+    // Subpage 3: English Club
     // -------------------------------------------------------------
     function renderEnglishClubPage() {
       applyEnglishClubFilters();
@@ -2852,7 +3128,6 @@
         }
       });
 
-      // Keep manually ineligible students dimmed at the bottom
       clubStudents.sort((a, b) => Number(!!a.ecNotEligible) - Number(!!b.ecNotEligible));
 
       clubStudents.forEach(s => {
@@ -2932,14 +3207,12 @@
       const isAsc = table.getAttribute(`data-sort-${colIdx}`) !== "asc";
 
       rows.sort((a, b) => {
-        // Keep Not Eligible at bottom in EC table unless sorting specifically by Not Eligible column (colIdx === 7)
         if (tableId === "ec-table" && colIdx !== 7) {
           const excludedA = !!a.querySelector(".ec-not-eligible-check")?.checked;
           const excludedB = !!b.querySelector(".ec-not-eligible-check")?.checked;
           if (excludedA !== excludedB) return excludedA ? 1 : -1;
         }
-        // Keep Dead Case at bottom in Consumption & Fixed tables unless sorting specifically by Dead column (colIdx === 7)
-        if ((tableId === "consumption-table" || tableId === "fixed-table") && colIdx !== 7) {
+        if ((tableId === "consumption-table" || tableId === "fixed-table") && colIdx !== 9) {
           const deadA = !!a.querySelector(".dead-check")?.checked;
           const deadB = !!b.querySelector(".dead-check")?.checked;
           if (deadA !== deadB) return deadA ? 1 : -1;
@@ -3022,6 +3295,7 @@
       document.getElementById("txt-workspace-title").innerText = t.workspaceTitle;
       document.getElementById("txt-workspace-desc").innerText = t.workspaceDesc;
       document.getElementById("lbl-class-cards-hint").innerText = t.lblClassCardsHint;
+      document.getElementById("txt-movement-title").innerText = t.txtMovementTitle;
 
       document.getElementById("tag-cons").innerText = t.tagCons;
       document.getElementById("card-cons-title").innerText = t.cardConsTitle;
@@ -3077,6 +3351,8 @@
       document.getElementById("th-c-last").innerText = t.thCLast;
       document.getElementById("th-c-bal").innerText = t.thCBal;
       document.getElementById("th-c-ft").innerText = t.thCFt;
+      document.getElementById("th-c-called").innerText = t.thCCalled;
+      document.getElementById("th-c-lastcall").innerText = t.thCLastCall;
       document.getElementById("th-c-leave").innerText = t.thCLeave;
       document.getElementById("th-c-dead").innerText = t.thCDead;
 
@@ -3084,7 +3360,9 @@
       document.getElementById("th-f-count").innerText = t.thFCount;
       document.getElementById("th-f-bal").innerText = t.thFBal;
       document.getElementById("th-f-last").innerText = t.thFLast;
+      document.getElementById("th-f-life").innerText = t.thFLife;
       document.getElementById("th-f-stage").innerText = t.thFStage;
+      document.getElementById("th-f-called").innerText = t.thFCalled;
       document.getElementById("th-f-refused").innerText = t.thFRefused;
       document.getElementById("th-f-dead").innerText = t.thFDead;
 
