@@ -91,7 +91,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.15s, border-color 0.15s; }
-    body { font-family: var(--font); background-color: var(--bg); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+    body { font-family: var(--font); background-color: var(--bg); color: var(--text-main); min-height: 100vh; overflow-x: clip; }
 
     header {
       background: var(--surface);
@@ -569,7 +569,10 @@
       font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-muted);
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      min-width: 0;
     }
 
     /* Compact Multi-Select Class Filter Bar (0 to 12+) */
@@ -735,14 +738,14 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       width: 100%;
-      overflow-x: auto;
-      overflow-y: visible;
+      overflow: visible;
+      min-width: 0;
     }
     table {
-      width: max-content;
-      min-width: 100%;
-      table-layout: auto;
-      border-collapse: separate;
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+      border-collapse: collapse;
       border-spacing: 0;
       font-size: 0.82rem;
     }
@@ -758,11 +761,11 @@
       border-inline-end: 1px solid var(--table-border);
       white-space: normal;
       word-break: normal;
-      min-width: 84px;
-      position: relative;
-      top: auto;
-      z-index: 1;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      min-width: 0;
+      position: sticky;
+      top: var(--header-offset, 68px);
+      z-index: 20;
+      box-shadow: inset 0 -1px 0 var(--table-border), 0 2px 4px rgba(0,0,0,0.15);
     }
     th:last-child { border-inline-end: none; }
     
@@ -825,7 +828,7 @@
       font-weight: 600;
       white-space: normal;
       word-break: normal;
-      min-width: 84px;
+      min-width: 0;
     }
     td:last-child { border-inline-end: none; }
     tr:last-child td { border-bottom: none; }
@@ -1019,6 +1022,37 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .hidden { display: none !important; }
+
+    /* Ranking table: compact 11-column fit without horizontal overflow */
+    #ranking-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; }
+    #ranking-table th, #ranking-table td {
+      width: auto; min-width: 0; padding: 0.38rem 0.22rem; font-size: 0.70rem;
+      white-space: normal; overflow-wrap: break-word; word-wrap: break-word;
+      word-break: normal; vertical-align: middle;
+    }
+    #ranking-table th:nth-child(1), #ranking-table td:nth-child(1) { width: 8%; }
+    #ranking-table th:nth-child(2), #ranking-table td:nth-child(2) { width: 6%; }
+    #ranking-table th:nth-child(3), #ranking-table td:nth-child(3) { width: 8%; }
+    #ranking-table th:nth-child(4), #ranking-table td:nth-child(4) { width: 8%; }
+    #ranking-table th:nth-child(5), #ranking-table td:nth-child(5) { width: 9%; }
+    #ranking-table th:nth-child(6), #ranking-table td:nth-child(6) { width: 10%; }
+    #ranking-table th:nth-child(7), #ranking-table td:nth-child(7) { width: 7%; }
+    #ranking-table th:nth-child(8), #ranking-table td:nth-child(8) { width: 7%; }
+    #ranking-table th:nth-child(9), #ranking-table td:nth-child(9) { width: 8%; }
+    #ranking-table th:nth-child(10), #ranking-table td:nth-child(10) { width: 24%; }
+    #ranking-table th:nth-child(11), #ranking-table td:nth-child(11) { width: 5%; }
+    #ranking-table .th-content { min-width: 0; gap: 2px; flex-wrap: wrap; }
+    #ranking-table .th-sort-title { min-width: 0; white-space: normal; overflow-wrap: anywhere; justify-content: center; }
+    #ranking-table .reason-chip { padding: 1px 3px; font-size: 0.62rem; white-space: normal; overflow-wrap: anywhere; }
+    #ranking-table .reasons-wrap { max-width: 100%; gap: 2px; }
+    #ranking-table .btn-lead-action { width: 22px; height: 22px; }
+    #ranking-table .score-pill { min-width: 0; padding: 2px 5px; font-size: 0.68rem; }
+    #ranking-table .lead-id-container { flex-wrap: wrap; gap: 2px; max-width: 100%; }
+    @media (max-width: 900px) {
+      #ranking-table th, #ranking-table td { font-size: 0.62rem; padding: 0.3rem 0.12rem; }
+      #ranking-table .btn-th-filter-mini { width: 15px; height: 15px; }
+    }
+    thead th { position: sticky; top: var(--header-offset, 68px); z-index: 20; background: var(--table-header); border-bottom: 2px solid var(--table-border); box-shadow: inset 0 -1px 0 var(--table-border), 0 2px 4px rgba(0,0,0,0.15); }
   </style>
 </head>
 <body>
@@ -2028,7 +2062,16 @@
       }
     };
 
+    function syncStickyHeaderOffset() {
+      const header = document.querySelector("header");
+      const height = header ? Math.ceil(header.getBoundingClientRect().height) : 68;
+      document.documentElement.style.setProperty("--header-offset", `${height}px`);
+    }
+
+    window.addEventListener("resize", syncStickyHeaderOffset, { passive: true });
     document.addEventListener("DOMContentLoaded", () => {
+      syncStickyHeaderOffset();
+      requestAnimationFrame(syncStickyHeaderOffset);
       applyTheme(currentTheme);
       applyLanguage(currentLang);
       renderLastUpdatedBadge();
@@ -2501,6 +2544,24 @@
       return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
     }
 
+    function extractSopDueFromDetails(value) {
+      if (!value) return "";
+      const text = String(value);
+      const match = text.match(/\b(\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/);
+      if (!match) return "";
+      const parsed = new Date(match[1]);
+      if (!isNaN(parsed.getTime())) return formatDateSafe(parsed);
+      const parts = match[1].split(/[/-]/).map(Number);
+      if (parts.length === 3) {
+        let y, m, d;
+        if (String(parts[0]).length === 4) [y, m, d] = parts;
+        else { [d, m, y] = parts; if (y < 100) y += 2000; }
+        const normalized = new Date(y, m - 1, d);
+        if (!isNaN(normalized.getTime())) return formatDateSafe(normalized);
+      }
+      return "";
+    }
+
     function handleExcelUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -2542,12 +2603,13 @@
             const idxSalesPool = headers.indexOf("Sales Pool");
             const idxRenewed = headers.indexOf("Renewed & Paid This Month");
             const idxPrevRenewals = headers.indexOf("Previous Renewals (#)");
-            const idxAction = headers.indexOf("Action Today");
+            const idxAction = headers.indexOf("Action Today") >= 0 ? headers.indexOf("Action Today") : headers.indexOf("Today Tasks");
             const idxPendingSOP = headers.indexOf("Pending SOP (#)");
             const idxNextSOPDue = headers.indexOf("Next SOP Due");
             const idxFT = headers.indexOf("Fixed Teacher");
             const idxFTCount = headers.indexOf("Fixed Teachers (#)");
             const idxECSOP = headers.indexOf("English Club SOP");
+            const idxSOPDetails = headers.indexOf("SOP Details");
             const idxECDUE = headers.indexOf("EC SOP Due");
             const idxCalledMonth = headers.indexOf("Called This Month");
             const idxLastCall = headers.indexOf("Last SS Call");
@@ -2582,9 +2644,11 @@
               }
 
               const rawDaysCall = idxDaysSinceCall >= 0 ? row[idxDaysSinceCall] : "";
-              const daysSinceCall = (rawDaysCall !== "" && rawDaysCall !== "-" && !isNaN(Number(rawDaysCall)))
-                ? Number(rawDaysCall)
-                : null;
+              let daysSinceCall = (rawDaysCall !== "" && rawDaysCall !== "-" && Number.isFinite(Number(rawDaysCall))) ? Math.floor(Number(rawDaysCall)) : null;
+              if (daysSinceCall === null && idxLastCall >= 0 && row[idxLastCall]) {
+                const lastCallDate = row[idxLastCall] instanceof Date ? row[idxLastCall] : new Date(row[idxLastCall]);
+                if (!isNaN(lastCallDate.getTime())) daysSinceCall = Math.max(0, Math.floor((new Date(new Date().toDateString()) - new Date(lastCallDate.getFullYear(), lastCallDate.getMonth(), lastCallDate.getDate())) / 86400000));
+              }
 
               const renewedVal = idxRenewed >= 0 ? String(row[idxRenewed] || "No") : "No";
               const isRenewed = renewedVal.toLowerCase() === "yes";
@@ -2614,8 +2678,8 @@
                 daysSinceLastCall: daysSinceCall,
                 packageExpiry: idxExpiry >= 0 ? formatDateSafe(row[idxExpiry]) : "",
                 firstOrderDate: idxFirstOrder >= 0 ? formatDateSafe(row[idxFirstOrder]) : "",
-                ecSop: idxECSOP >= 0 ? String(row[idxECSOP] || "") : "",
-                ecSopDue: idxECDUE >= 0 ? formatDateSafe(row[idxECDUE]) : "",
+                ecSop: idxECSOP >= 0 ? String(row[idxECSOP] || "") : (idxSOPDetails >= 0 ? String(row[idxSOPDetails] || "") : ""),
+                ecSopDue: idxECDUE >= 0 ? formatDateSafe(row[idxECDUE]) : (idxSOPDetails >= 0 ? extractSopDueFromDetails(row[idxSOPDetails]) : ""),
                 refusedToFix: ov.refused !== undefined ? ov.refused : false,
                 renewalRefused: isRenewed ? false : (ov.renewalRefused !== undefined ? ov.renewalRefused : false),
                 attendedEC: ov.attended !== undefined ? ov.attended : false,
