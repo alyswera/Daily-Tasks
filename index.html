@@ -96,7 +96,7 @@
     header {
       background: var(--surface);
       border-bottom: 2px solid var(--card-border);
-      padding: 0.85rem 1.75rem;
+      padding: 0.75rem 1.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -109,12 +109,27 @@
       flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 900; font-size: 1.2rem; color: var(--text-main); cursor: pointer; }
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+    .last-updated-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 2px;
+    }
     .brand-mark {
       width: 40px; height: 40px; border-radius: 11px;
       background: linear-gradient(145deg, #0f172a, #1e293b);
       border: 1.5px solid rgba(56, 189, 248, 0.4);
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      flex-shrink: 0;
     }
 
     .header-center-actions {
@@ -189,7 +204,7 @@
     .rotating-sync { animation: spin-once 0.8s linear infinite !important; }
     @keyframes spin-once { to { transform: rotate(360deg); } }
 
-    .container { max-width: 1360px; margin: 1.75rem auto; padding: 0 1rem; }
+    .container { max-width: 1380px; margin: 1.75rem auto; padding: 0 1rem; }
 
     /* Home Layout */
     .portal-hub {
@@ -424,7 +439,7 @@
     /* Potential Leads Ranking Styles */
     .ranking-tiers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
       margin-bottom: 1.25rem;
     }
@@ -432,7 +447,7 @@
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 1.1rem 1.2rem;
+      padding: 1.05rem 1.15rem;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -450,9 +465,78 @@
       justify-content: space-between;
       align-items: center;
     }
-    .tier-title { font-size: 0.95rem; font-weight: 900; }
-    .tier-count { font-size: 1.65rem; font-weight: 900; }
-    .tier-desc { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+    .tier-title { font-size: 0.92rem; font-weight: 900; }
+    .tier-count { font-size: 1.6rem; font-weight: 900; }
+    .tier-desc { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; line-height: 1.4; }
+
+    .btn-actionable-filter {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--success);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: 10px;
+      padding: 0.52rem 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .btn-actionable-filter:hover {
+      background: rgba(16, 185, 129, 0.22);
+    }
+    .btn-actionable-filter.active {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .pool-cell-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.25;
+    }
+    .pool-lifecycle-main {
+      font-weight: 900;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 0.1rem 0.5rem;
+      border-radius: 6px;
+    }
+    .pool-sales-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bal-cell-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.25;
+    }
+    .expiry-sub-tag {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+    .expiry-urgent {
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
 
     .score-pill {
       display: inline-flex;
@@ -474,7 +558,7 @@
       flex-wrap: wrap;
       gap: 0.3rem;
       justify-content: center;
-      max-width: 310px;
+      max-width: 320px;
       margin: 0 auto;
     }
     .reason-chip {
@@ -766,15 +850,17 @@
       vertical-align: middle;
     }
 
-    /* English Club manual ineligibility & Dead Case dimmed state */
+    /* Dimmed state for Dead Cases, Ineligible EC, & Renewal Refused */
     tr.ec-ineligible-row td,
-    tr.row-dead-case td {
+    tr.row-dead-case td,
+    tr.row-renewal-refused td {
       opacity: 0.45;
       filter: grayscale(0.45);
       background: rgba(0, 0, 0, 0.14);
     }
     tr.ec-ineligible-row:hover td,
-    tr.row-dead-case:hover td {
+    tr.row-dead-case:hover td,
+    tr.row-renewal-refused:hover td {
       opacity: 0.76;
     }
 
@@ -875,6 +961,7 @@
 
     .sync-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--primary); }
     .dead-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--purple); }
+    .renewal-refused-check { cursor: pointer; width: 17px; height: 17px; accent-color: var(--danger); }
     
     .toast {
       position: fixed; bottom: 20px; left: 20px; background: var(--surface); color: var(--text-main);
@@ -961,7 +1048,13 @@
           <circle cx="32" cy="19" r="5" fill="#ffffff"/>
         </svg>
       </div>
-      <span id="txt-app-title">Daily Tasks Distribution</span>
+      <div class="brand-title-wrap">
+        <span id="txt-app-title">Daily Tasks Distribution</span>
+        <span id="txt-last-updated" class="last-updated-badge hidden">
+          <i data-lucide="clock" size="11"></i>
+          <span id="val-last-updated"></span>
+        </span>
+      </div>
     </div>
 
     <!-- Header Main Navigation Buttons -->
@@ -1147,7 +1240,7 @@
                 <th>
                   <div class="th-content">
                     <span class="th-sort-title" onclick="sortTable('exec-table', 1)" id="th-total">المستحقين (>0) ⇕</span>
-                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_total', 'range', 'مؤهلين لتثبيت معلم (>0)')"><i data-lucide="filter"></i></button>
+                    <button class="btn-th-filter-mini" onclick="openFilterDialog('exec_total', 'range', 'المستحقين (>0)')"><i data-lucide="filter"></i></button>
                   </div>
                 </th>
                 <th>
@@ -1183,9 +1276,13 @@
       <div class="subpage-header">
         <div class="subpage-title">
           <button class="btn-back" onclick="switchPage('home')"><i data-lucide="arrow-right"></i> <span class="txt-back">رجوع</span></button>
-          <h2 id="txt-rank-page-title">Potential Leads Ranking (تصنيف فرص التجديد)</h2>
+          <h2 id="txt-rank-page-title">Potential Leads Ranking (تصنيف فرص التجديد — M2+)</h2>
         </div>
         <div class="controls-actions-cluster">
+          <button id="btn-actionable-today" class="btn-actionable-filter" onclick="toggleActionableFilter()">
+            <i data-lucide="phone-outgoing" size="15"></i>
+            <span id="lbl-actionable-today">جاهز للاتصال اليوم</span>
+          </button>
           <button class="btn-reset-main" onclick="resetRankingFilters()">
             <i data-lucide="rotate-ccw" size="15"></i> <span id="lbl-reset-filters-r">إعادة ضبط الفلاتر</span>
           </button>
@@ -1202,7 +1299,7 @@
             <i data-lucide="users" size="17" style="color:var(--primary)"></i>
             <span id="txt-rank-ss-lbl">الموظف (SS):</span>
           </div>
-          <select id="rank-ss-filter" class="exec-filter-select" style="min-width:190px;" onchange="renderRankingPage()">
+          <select id="rank-ss-filter" class="exec-filter-select" style="min-width:185px;" onchange="renderRankingPage()">
             <option value="ALL">جميع الموظفين (All)</option>
           </select>
 
@@ -1210,8 +1307,8 @@
             <i data-lucide="layers" size="17" style="color:var(--brand-indigo)"></i>
             <span id="txt-rank-pool-lbl">اختر الـ Pool:</span>
           </div>
-          <select id="rank-pool-filter" class="exec-filter-select" style="min-width:210px;" onchange="applyRankingFilters()">
-            <option value="ALL">كل الـ Pools (All Pools)</option>
+          <select id="rank-pool-filter" class="exec-filter-select" style="min-width:215px;" onchange="applyRankingFilters()">
+            <option value="ALL">كل الـ Pools (M2+ / Inside / Outside)</option>
           </select>
 
           <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.84rem; font-weight:800; cursor:pointer; color:var(--text-muted);">
@@ -1221,14 +1318,14 @@
         </div>
       </div>
 
-      <!-- 3 Interactive Tiers Summary Cards -->
+      <!-- 4 Interactive Tiers & Refused Summary Cards -->
       <div class="ranking-tiers-grid">
         <div class="tier-card" id="tier-card-HOT" style="border-color: rgba(16, 185, 129, 0.45);" onclick="toggleRankingTierFilter('HOT')">
           <div class="tier-card-top">
             <span class="tier-title" style="color:var(--success);" id="txt-tier-hot-title">🟢 احتمالية عالية (75–100)</span>
             <span class="tier-count" style="color:var(--success);" id="rank-count-hot">0</span>
           </div>
-          <div class="tier-desc" id="txt-tier-hot-desc">رصيد &lt; 24 حصة + حضور منتظم وتواصل نشط — جاهزين للـ Closing</div>
+          <div class="tier-desc" id="txt-tier-hot-desc">رصيد &lt; 24 حصة أو قرب انتهاء الباقة + حضور منتظم — جاهزين للـ Closing</div>
         </div>
 
         <div class="tier-card" id="tier-card-WARM" style="border-color: rgba(245, 158, 11, 0.45);" onclick="toggleRankingTierFilter('WARM')">
@@ -1246,15 +1343,23 @@
           </div>
           <div class="tier-desc" id="txt-tier-cold-desc">حضور ضعيف/منعدم أو رصيد كبير (+70) مع ضعف التواصل</div>
         </div>
+
+        <div class="tier-card" id="tier-card-REFUSED" style="border-color: rgba(168, 85, 247, 0.45);" onclick="toggleRefusedCardFilter()">
+          <div class="tier-card-top">
+            <span class="tier-title" style="color:var(--purple);" id="txt-tier-refused-title">🚫 تم العرض ورفض</span>
+            <span class="tier-count" style="color:var(--purple);" id="rank-count-refused">0</span>
+          </div>
+          <div class="tier-desc" id="txt-tier-refused-desc">عملاء تم التواصل معهم ورفضوا العرض/التجديد (يتم استبعادهم لآخر القائمة)</div>
+        </div>
       </div>
 
       <div class="controls-bar">
         <div class="search-box-wrapper">
           <i data-lucide="search" size="18" class="search-icon"></i>
-          <input type="text" id="search-rank" placeholder="بحث بـ Student ID أو Pool...">
+          <input type="text" id="search-rank" placeholder="بحث بـ Student ID أو M2/M3 أو Inside/Outside...">
         </div>
-        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:800;" id="txt-rank-formula-hint">
-          معادلة السكور: الرصيد (40) + الحضور الحالي والسابق (35) + التواصل (15) + الاستقرار (10)
+        <div style="font-size:0.78rem; color:var(--text-muted); font-weight:800;" id="txt-rank-formula-hint">
+          السكور: الرصيد والانتهاء (40) + الحضور (35) + التواصل (15) + الاستقرار (10) | مستبعد تلقائياً: M0 & M1
         </div>
       </div>
 
@@ -1271,10 +1376,15 @@
                 </div>
               </th>
               <th><span class="th-sort-title" onclick="sortTable('ranking-table', 3)" id="th-r-ss">الموظف (SS) ⇕</span></th>
-              <th><span class="th-sort-title" onclick="sortTable('ranking-table', 4)" id="th-r-pool">Pool ⇕</span></th>
               <th>
                 <div class="th-content">
-                  <span class="th-sort-title" onclick="sortTable('ranking-table', 5)" id="th-r-bal">الرصيد المتبقي ⇕</span>
+                  <span class="th-sort-title" onclick="sortTable('ranking-table', 4)" id="th-r-pool">Pool (Lifecycle) ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('r_pool_txt', 'text', 'Lifecycle أو Sales Pool')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('ranking-table', 5)" id="th-r-bal">الرصيد والانتهاء ⇕</span>
                   <button class="btn-th-filter-mini" onclick="openFilterDialog('r_bal', 'range', 'الرصيد المتبقي')"><i data-lucide="filter"></i></button>
                 </div>
               </th>
@@ -1297,6 +1407,12 @@
                 </div>
               </th>
               <th><span id="th-r-reasons">تفاصيل النقاط (Score Drivers)</span></th>
+              <th>
+                <div class="th-content">
+                  <span class="th-sort-title" onclick="sortTable('ranking-table', 10)" id="th-r-refused">رفض التجديد ⇕</span>
+                  <button class="btn-th-filter-mini" onclick="openFilterDialog('r_refused', 'select_renewal_refused', 'حالة رفض التجديد')"><i data-lucide="filter"></i></button>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody id="tbody-ranking"></tbody>
@@ -1650,6 +1766,7 @@
 
     let appData = [];
     let movementsData = [];
+    let lastUpdatedTimestamp = localStorage.getItem("last_updated_ts") || "";
     let savedOverrides = JSON.parse(localStorage.getItem("app_overrides") || "{}");
     let currentEmployee = localStorage.getItem("selected_ss") || "";
     let currentLang = localStorage.getItem("app_lang") || "ar";
@@ -1657,6 +1774,7 @@
     let activeOpenedLeadId = localStorage.getItem("active_lead_id") || "";
 
     let selectedClassBuckets = new Set();
+    let actionableFilterOnly = false;
 
     const currentDay = new Date().getDate();
     const targetBenchmark = currentDay <= 10 ? 4 : (currentDay <= 20 ? 8 : 12);
@@ -1671,8 +1789,8 @@
       e_order: "", e_task: "", e_due: "", e_att: "ALL", e_inelig: "ALL",
       exec_emp: "", exec_total_min: "", exec_total_max: "", exec_fixed_min: "", exec_fixed_max: "",
       exec_pct_min: "", exec_pct_max: "", exec_tgt_min: "", exec_tgt_max: "",
-      r_tier: "ALL", r_bal_min: "", r_bal_max: "", r_this_min: "", r_this_max: "",
-      r_last_min: "", r_last_max: "", r_call_min: "", r_call_max: ""
+      r_tier: "ALL", r_pool_txt: "", r_bal_min: "", r_bal_max: "", r_this_min: "", r_this_max: "",
+      r_last_min: "", r_last_max: "", r_call_min: "", r_call_max: "", r_refused: "ALL"
     };
 
     let currentDialogTarget = null;
@@ -1680,6 +1798,7 @@
     const translations = {
       ar: {
         appTitle: "Daily Tasks Distribution",
+        lastUpdatedPrefix: "آخر تحديث:",
         execBtnHeader: "الملخص التنفيذي (Executive Summary)",
         rankingBtnHeader: "Potential Leads Ranking",
         refreshBtn: "تحديث",
@@ -1699,7 +1818,7 @@
         cardEcDesc: "كشف الطلاب المؤهلين وفق شروط التأهيل وحصر حضور جلسات النادي للشهر الحالي.",
         tagRank: "Sales Priority Score",
         cardRankTitle: "Potential Leads Ranking",
-        cardRankDesc: "ترتيب وتصنيف الطلاب الأكثر جاهزية للشراء والتجديد بناءً على الحضور والرصيد والتواصل.",
+        cardRankDesc: "ترتيب وتصنيف الطلاب الأكثر جاهزية للشراء والتجديد (M2+) بناءً على الحضور والرصيد وانتهاء الباقة.",
         txtMovementTitle: "حركة الطلاب اليومية (Leads Movement)",
         back: "رجوع",
         export: "تصدير التقرير",
@@ -1721,26 +1840,30 @@
         thTarget: "المطلوب (80%) ⇕",
         thGap: "الفجوة المتبقية ⇕",
         
-        txtRankPageTitle: "Potential Leads Ranking (تصنيف فرص التجديد)",
+        txtRankPageTitle: "Potential Leads Ranking (تصنيف فرص التجديد — M2+)",
+        lblActionableToday: "جاهز للاتصال اليوم",
         txtRankSsLbl: "الموظف (SS):",
         txtRankPoolLbl: "اختر الـ Pool:",
         txtRankExclRenewed: "استبعاد من جدد هذا الشهر",
         txtTierHotTitle: "🟢 احتمالية عالية (75–100)",
-        txtTierHotDesc: "رصيد < 24 حصة + حضور منتظم وتواصل نشط — جاهزين للـ Closing",
+        txtTierHotDesc: "رصيد < 24 حصة أو قرب انتهاء الباقة + حضور منتظم — جاهزين للـ Closing",
         txtTierWarmTitle: "🟡 احتمالية متوسطة (45–74)",
         txtTierWarmDesc: "حضور جيد برصيد متوسط (25-70) أو رصيد قليل يحتاج متابعة وتنشيط",
         txtTierColdTitle: "🔴 احتمالية ضعيفة (< 45)",
         txtTierColdDesc: "حضور ضعيف/منعدم أو رصيد كبير (+70) مع ضعف التواصل",
-        txtRankFormulaHint: "معادلة السكور: الرصيد (40) + الحضور الحالي والسابق (35) + التواصل (15) + الاستقرار (10)",
+        txtTierRefusedTitle: "🚫 تم العرض ورفض",
+        txtTierRefusedDesc: "عملاء تم التواصل معهم ورفضوا العرض/التجديد (يتم استبعادهم لآخر القائمة)",
+        txtRankFormulaHint: "السكور: الرصيد والانتهاء (40) + الحضور (35) + التواصل (15) + الاستقرار (10) | مستبعد تلقائياً: M0 & M1",
         thRScore: "السكور (100) ⇕",
         thRTier: "التصنيف ⇕",
         thRSs: "الموظف (SS) ⇕",
-        thRPool: "Pool ⇕",
-        thRBal: "الرصيد المتبقي ⇕",
+        thRPool: "Pool (Lifecycle) ⇕",
+        thRBal: "الرصيد والانتهاء ⇕",
         thRThis: "حضور الشهر ⇕",
         thRLast: "الشهر السابق ⇕",
         thRCall: "آخر تواصل ⇕",
         thRReasons: "تفاصيل النقاط (Score Drivers)",
+        thRRefused: "رفض التجديد ⇕",
 
         txtConsPageTitle: "متابعة استهلاك الحصص (Class Consumption)",
         txtFtPageTitle: "إدارة المعلم الثابت (Fixed Teacher)",
@@ -1790,6 +1913,7 @@
       },
       en: {
         appTitle: "Daily Tasks Distribution",
+        lastUpdatedPrefix: "Last updated:",
         execBtnHeader: "Executive Summary",
         rankingBtnHeader: "Potential Leads Ranking",
         refreshBtn: "Sync Data",
@@ -1809,7 +1933,7 @@
         cardEcDesc: "Show strictly eligible students based on qualification rules and mark monthly attendance.",
         tagRank: "Sales Priority Score",
         cardRankTitle: "Potential Leads Ranking",
-        cardRankDesc: "Rank and classify top renewal prospects based on attendance momentum, balance, and call engagement.",
+        cardRankDesc: "Rank and classify top renewal prospects (M2+) based on attendance, balance, and package expiry.",
         txtMovementTitle: "Daily Leads Movement (Entered / Left)",
         back: "Back",
         export: "Export Report",
@@ -1831,26 +1955,30 @@
         thTarget: "Target (80%) ⇕",
         thGap: "Remaining Gap ⇕",
 
-        txtRankPageTitle: "Potential Leads Ranking (Renewal Scoring)",
+        txtRankPageTitle: "Potential Leads Ranking (Renewal Scoring — M2+)",
+        lblActionableToday: "Ready to Call Today",
         txtRankSsLbl: "Employee (SS):",
         txtRankPoolLbl: "Select Pool:",
         txtRankExclRenewed: "Exclude Renewed This Month",
         txtTierHotTitle: "🟢 High Probability (75–100)",
-        txtTierHotDesc: "Balance < 24 classes + steady attendance & recent call — Ready for Closing",
+        txtTierHotDesc: "Balance < 24 or expiring soon + steady attendance — Ready for Closing",
         txtTierWarmTitle: "🟡 Medium Probability (45–74)",
         txtTierWarmDesc: "Good attendance with mid balance (25-70) or low balance needing follow-up",
         txtTierColdTitle: "🔴 Low Probability (< 45)",
         txtTierColdDesc: "Low/zero attendance or high balance (70+) with weak engagement",
-        txtRankFormulaHint: "Score Formula: Balance (40) + Current/Last Attendance (35) + Engagement (15) + Stability (10)",
+        txtTierRefusedTitle: "🚫 Offered & Refused",
+        txtTierRefusedDesc: "Leads pitched & refused renewal (dimmed and moved to bottom)",
+        txtRankFormulaHint: "Score: Balance & Expiry (40) + Attendance (35) + Engagement (15) + Stability (10) | M0 & M1 Auto-Excluded",
         thRScore: "Score (100) ⇕",
         thRTier: "Tier ⇕",
         thRSs: "Employee (SS) ⇕",
-        thRPool: "Pool ⇕",
-        thRBal: "Balance Left ⇕",
+        thRPool: "Pool (Lifecycle) ⇕",
+        thRBal: "Balance & Expiry ⇕",
         thRThis: "This Month ⇕",
         thRLast: "Last Month ⇕",
         thRCall: "Last Call ⇕",
         thRReasons: "Score Drivers",
+        thRRefused: "Refused Renewal ⇕",
 
         txtConsPageTitle: "Class Consumption",
         txtFtPageTitle: "Fixed Teacher Management",
@@ -1903,6 +2031,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       applyTheme(currentTheme);
       applyLanguage(currentLang);
+      renderLastUpdatedBadge();
       setupEventListeners();
 
       const syncIcon = document.getElementById("icon-sync");
@@ -1926,12 +2055,36 @@
       fetchSheetCentralData(false);
     });
 
+    function renderLastUpdatedBadge() {
+      const badge = document.getElementById("txt-last-updated");
+      const valSpan = document.getElementById("val-last-updated");
+      if (!badge || !valSpan) return;
+
+      if (lastUpdatedTimestamp) {
+        const prefix = translations[currentLang].lastUpdatedPrefix;
+        valSpan.innerText = `${prefix} ${lastUpdatedTimestamp}`;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
     function applySavedOverridesToData() {
       if (!appData || !savedOverrides) return;
       appData.forEach(d => {
         const ov = savedOverrides[d.studentId];
+        const isRenewed = String(d.renewedThisMonth || "").toLowerCase() === "yes";
+
         if (ov) {
           if (ov.refused !== undefined) d.refusedToFix = ov.refused;
+          if (ov.renewalRefused !== undefined) {
+            if (isRenewed) {
+              d.renewalRefused = false;
+              delete ov.renewalRefused;
+            } else {
+              d.renewalRefused = ov.renewalRefused;
+            }
+          }
           if (ov.attended !== undefined) d.attendedEC = ov.attended;
           if (ov.ecNotEligible !== undefined) d.ecNotEligible = ov.ecNotEligible;
           if (ov.ecLevel !== undefined) d.ecLevel = ov.ecLevel;
@@ -1947,6 +2100,9 @@
             d.fixedTeacher = "Yes";
             if (d.fixedTeachersCount === 0) d.fixedTeachersCount = 1;
           }
+        }
+        if (isRenewed) {
+          d.renewalRefused = false;
         }
       });
       localStorage.setItem("app_overrides", JSON.stringify(savedOverrides));
@@ -1966,6 +2122,7 @@
         currentLang = currentLang === "ar" ? "en" : "ar";
         localStorage.setItem("app_lang", currentLang);
         applyLanguage(currentLang);
+        renderLastUpdatedBadge();
         renderHomeMovements();
         if (!document.getElementById("view-executive").classList.contains("hidden")) renderExecutiveTopView();
         if (!document.getElementById("view-ranking").classList.contains("hidden")) renderRankingPage();
@@ -2069,6 +2226,15 @@
             <option value="HOT" ${val==='HOT'?'selected':''}>احتمالية عالية (Hot 75-100)</option>
             <option value="WARM" ${val==='WARM'?'selected':''}>احتمالية متوسطة (Warm 45-74)</option>
             <option value="COLD" ${val==='COLD'?'selected':''}>احتمالية ضعيفة (Cold <45)</option>
+          </select>
+        `;
+      } else if (type === "select_renewal_refused") {
+        const val = activeFilters[fieldKey] || "ALL";
+        body.innerHTML = `
+          <select id="dlg-val-select" class="dialog-select">
+            <option value="ALL" ${val==='ALL'?'selected':''}>الكل</option>
+            <option value="REFUSED" ${val==='REFUSED'?'selected':''}>تم العرض ورفض فقط</option>
+            <option value="NOT_REFUSED" ${val==='NOT_REFUSED'?'selected':''}>متاح (غير رافض)</option>
           </select>
         `;
       } else if (type === "select_pace") {
@@ -2208,6 +2374,12 @@
         if (json && json.success && json.data && json.data.length > 0) {
           appData = json.data;
           movementsData = json.movements || [];
+          if (json.lastUpdated) {
+            lastUpdatedTimestamp = json.lastUpdated;
+            localStorage.setItem("last_updated_ts", lastUpdatedTimestamp);
+            renderLastUpdatedBadge();
+          }
+
           applySavedOverridesToData();
 
           localStorage.setItem("cached_app_data", JSON.stringify(appData));
@@ -2319,6 +2491,16 @@
       setTimeout(() => fetchSheetCentralData(true), 800);
     }
 
+    function getCurrentFormattedTimestamp() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
+    }
+
     function handleExcelUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -2404,13 +2586,19 @@
                 ? Number(rawDaysCall)
                 : null;
 
+              const renewedVal = idxRenewed >= 0 ? String(row[idxRenewed] || "No") : "No";
+              const isRenewed = renewedVal.toLowerCase() === "yes";
+              if (isRenewed && ov.renewalRefused !== undefined) {
+                delete ov.renewalRefused;
+              }
+
               parsedRecords.push({
                 studentId: sid,
                 ss: ssName,
                 stage: idxStage >= 0 ? String(row[idxStage] || "") : "",
                 lifecycle: idxLifecycle >= 0 ? String(row[idxLifecycle] || "") : "",
                 salesPool: idxSalesPool >= 0 ? String(row[idxSalesPool] || "") : "",
-                renewedThisMonth: idxRenewed >= 0 ? String(row[idxRenewed] || "No") : "No",
+                renewedThisMonth: renewedVal,
                 previousRenewals: idxPrevRenewals >= 0 ? Number(row[idxPrevRenewals]) || 0 : 0,
                 actionToday: idxAction >= 0 ? String(row[idxAction] || "") : "",
                 pendingSopCount: idxPendingSOP >= 0 ? Number(row[idxPendingSOP]) || 0 : 0,
@@ -2429,6 +2617,7 @@
                 ecSop: idxECSOP >= 0 ? String(row[idxECSOP] || "") : "",
                 ecSopDue: idxECDUE >= 0 ? formatDateSafe(row[idxECDUE]) : "",
                 refusedToFix: ov.refused !== undefined ? ov.refused : false,
+                renewalRefused: isRenewed ? false : (ov.renewalRefused !== undefined ? ov.renewalRefused : false),
                 attendedEC: ov.attended !== undefined ? ov.attended : false,
                 ecNotEligible: ov.ecNotEligible !== undefined ? ov.ecNotEligible : false,
                 ecLevel: ov.ecLevel || "",
@@ -2473,6 +2662,11 @@
               }
             }
 
+            const uploadTs = getCurrentFormattedTimestamp();
+            lastUpdatedTimestamp = uploadTs;
+            localStorage.setItem("last_updated_ts", lastUpdatedTimestamp);
+            renderLastUpdatedBadge();
+
             appData = parsedRecords;
             movementsData = parsedMovements;
             const emps = Array.from(employeesSet).sort();
@@ -2499,6 +2693,7 @@
                   action: "uploadChunk",
                   chunkIndex: i,
                   isFirstChunk: (i === 0),
+                  uploadedAt: uploadTs,
                   rows: chunk
                 })
               });
@@ -2599,6 +2794,7 @@
         const item = appData.find(d => d.studentId === studentId);
         if (item) {
           if (action === "updateRefused") item.refusedToFix = value;
+          if (action === "updateRenewalRefused") item.renewalRefused = value;
           if (action === "updateAttended") item.attendedEC = value;
           if (action === "updateECNotEligible") item.ecNotEligible = value;
           if (action === "updateECLevel") item.ecLevel = value;
@@ -2608,6 +2804,7 @@
 
         if (!savedOverrides[studentId]) savedOverrides[studentId] = {};
         if (action === "updateRefused") savedOverrides[studentId].refused = value;
+        if (action === "updateRenewalRefused") savedOverrides[studentId].renewalRefused = value;
         if (action === "updateAttended") savedOverrides[studentId].attended = value;
         if (action === "updateECNotEligible") savedOverrides[studentId].ecNotEligible = value;
         if (action === "updateECLevel") savedOverrides[studentId].ecLevel = value;
@@ -2622,11 +2819,13 @@
           if (!document.getElementById("view-fixed").classList.contains("hidden")) applyFixedTeacherFilters();
         } else if (action === "updateRefused") {
           if (!document.getElementById("view-fixed").classList.contains("hidden")) applyFixedTeacherFilters();
+        } else if (action === "updateRenewalRefused") {
+          if (!document.getElementById("view-ranking").classList.contains("hidden")) applyRankingFilters();
         } else if (action === "updateAttended" || action === "updateECNotEligible") {
           if (!document.getElementById("view-ec").classList.contains("hidden")) applyEnglishClubFilters();
         }
 
-        showToast(currentLang === "ar" ? "تم حفظ التعديل بنجاح" : "Change saved successfully");
+        showToast(currentLang === "ar" ? "تم حفظ التعديل سحابياً" : "Saved to cloud");
 
         fetch(API_URL, {
           method: "POST",
@@ -2985,8 +3184,23 @@
     }
 
     // -------------------------------------------------------------
-    // Subpage 4: Potential Leads Ranking (Sales Priority Scoring)
+    // Subpage 4: Potential Leads Ranking (M2+ Only, Expiry Bonus, Refused Checkbox)
     // -------------------------------------------------------------
+    function isExcludedLifecycleM0M1(s) {
+      const lc = String(s.lifecycle || "").trim().toUpperCase();
+      return lc === "M0" || lc === "M1" || lc.startsWith("M0 ") || lc.startsWith("M1 ") || lc.startsWith("M0-") || lc.startsWith("M1-");
+    }
+
+    function getDaysUntilExpiry(expiryStr) {
+      if (!expiryStr || expiryStr === "-") return null;
+      const expDate = new Date(expiryStr);
+      if (isNaN(expDate.getTime())) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      expDate.setHours(0, 0, 0, 0);
+      return Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+    }
+
     function calculateLeadPotentialScore(s) {
       const bal = Number(s.balance) || 0;
       const clsThis = Number(s.classesThisMonth) || 0;
@@ -2995,8 +3209,9 @@
       const isCalledThisMonth = String(s.calledThisMonth || "").toLowerCase() === "yes";
       const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
       const prevRenewals = Number(s.previousRenewals) || 0;
+      const daysToExpiry = getDaysUntilExpiry(s.packageExpiry);
 
-      // 1. Balance Urgency (40 pts)
+      // 1. Balance Urgency + Expiry Proximity (max 40 pts)
       let balScore = 0;
       if (bal > 0 && bal <= 24) {
         balScore = 40;
@@ -3005,8 +3220,14 @@
       } else if (bal >= 25 && bal <= 70) {
         balScore = 22;
       } else {
-        // > 70 classes: gradual decay from 15 down to 0 at 120+
         balScore = Math.max(0, Math.round(15 - ((bal - 70) / 50) * 15));
+      }
+
+      // Expiry Urgency Bonus: if package expires in <= 20 days (and >= -5), boost balance score up to 40
+      let expiryBonusApplied = false;
+      if (daysToExpiry !== null && daysToExpiry <= 20 && daysToExpiry >= -7 && balScore < 40) {
+        balScore = Math.min(40, balScore + 12);
+        expiryBonusApplied = true;
       }
 
       // 2. Attendance Momentum (35 pts: 25 current + 10 comparison/previous)
@@ -3048,7 +3269,9 @@
         balScore,
         momentumScore,
         engScore,
-        expScore
+        expScore,
+        daysToExpiry,
+        expiryBonusApplied
       };
     }
 
@@ -3057,24 +3280,47 @@
       if (!poolSelect) return;
       const currentVal = poolSelect.value;
 
-      const poolsSet = new Set();
+      const lifecyclesSet = new Set();
+      const salesPoolsSet = new Set();
+
       dataset.forEach(s => {
-        const sp = String(s.salesPool || "").trim();
+        if (isExcludedLifecycleM0M1(s)) return;
         const lc = String(s.lifecycle || "").trim();
-        if (sp && sp !== "-") poolsSet.add(`Sales: ${sp}`);
-        if (lc && lc !== "-") poolsSet.add(`Pool: ${lc}`);
+        const sp = String(s.salesPool || "").trim();
+        if (lc && lc !== "-") lifecyclesSet.add(lc);
+        if (sp && sp !== "-") salesPoolsSet.add(sp);
       });
 
-      const sortedPools = Array.from(poolsSet).sort();
-      poolSelect.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل الـ Pools (All Pools)' : 'All Pools'}</option>`;
+      const sortedLC = Array.from(lifecyclesSet).sort();
+      const sortedSP = Array.from(salesPoolsSet).sort();
 
-      sortedPools.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = p;
-        opt.textContent = p.replace("Sales: ", "").replace("Pool: ", "");
-        if (p === currentVal) opt.selected = true;
-        poolSelect.appendChild(opt);
-      });
+      poolSelect.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل الـ Pools (M2+ / Inside / Outside)' : 'All Pools (M2+ / Inside / Outside)'}</option>`;
+
+      if (sortedLC.length > 0) {
+        const grpLC = document.createElement("optgroup");
+        grpLC.label = currentLang === "ar" ? "مرحلة الطالب (Base Pool / Lifecycle)" : "Base Pool (Lifecycle)";
+        sortedLC.forEach(lc => {
+          const opt = document.createElement("option");
+          opt.value = `LC:${lc}`;
+          opt.textContent = lc;
+          if (`LC:${lc}` === currentVal) opt.selected = true;
+          grpLC.appendChild(opt);
+        });
+        poolSelect.appendChild(grpLC);
+      }
+
+      if (sortedSP.length > 0) {
+        const grpSP = document.createElement("optgroup");
+        grpSP.label = currentLang === "ar" ? "نوع الفريق (Sales Pool)" : "Sales Pool";
+        sortedSP.forEach(sp => {
+          const opt = document.createElement("option");
+          opt.value = `SP:${sp}`;
+          opt.textContent = sp;
+          if (`SP:${sp}` === currentVal) opt.selected = true;
+          grpSP.appendChild(opt);
+        });
+        poolSelect.appendChild(grpSP);
+      }
     }
 
     function toggleRankingTierFilter(tierKey) {
@@ -3082,6 +3328,25 @@
         activeFilters.r_tier = "ALL";
       } else {
         activeFilters.r_tier = tierKey;
+      }
+      applyRankingFilters();
+    }
+
+    function toggleRefusedCardFilter() {
+      if (activeFilters.r_refused === "REFUSED") {
+        activeFilters.r_refused = "ALL";
+      } else {
+        activeFilters.r_refused = "REFUSED";
+      }
+      applyRankingFilters();
+    }
+
+    function toggleActionableFilter() {
+      actionableFilterOnly = !actionableFilterOnly;
+      const btn = document.getElementById("btn-actionable-today");
+      if (btn) {
+        if (actionableFilterOnly) btn.classList.add("active");
+        else btn.classList.remove("active");
       }
       applyRankingFilters();
     }
@@ -3104,6 +3369,8 @@
       const query = document.getElementById("search-rank").value.trim().toLowerCase();
 
       const tierFilter = activeFilters.r_tier;
+      const refusedFilter = activeFilters.r_refused;
+      const poolTxtFilter = (activeFilters.r_pool_txt || "").trim().toLowerCase();
       const balMin = parseFloat(activeFilters.r_bal_min);
       const balMax = parseFloat(activeFilters.r_bal_max);
       const thisMin = parseFloat(activeFilters.r_this_min);
@@ -3113,7 +3380,7 @@
       const callMin = parseFloat(activeFilters.r_call_min);
       const callMax = parseFloat(activeFilters.r_call_max);
 
-      // Update tier card active border highlight
+      // Highlight active tier/refused cards
       ["HOT", "WARM", "COLD"].forEach(t => {
         const cardEl = document.getElementById(`tier-card-${t}`);
         if (cardEl) {
@@ -3121,31 +3388,59 @@
           else cardEl.classList.remove("active-tier");
         }
       });
+      const refusedCardEl = document.getElementById("tier-card-REFUSED");
+      if (refusedCardEl) {
+        if (refusedFilter === "REFUSED") refusedCardEl.classList.add("active-tier");
+        else refusedCardEl.classList.remove("active-tier");
+      }
 
-      let hotCount = 0, warmCount = 0, coldCount = 0;
+      let hotCount = 0, warmCount = 0, coldCount = 0, refusedCount = 0;
       const scoredCandidates = [];
 
       appData.forEach(s => {
         if (selectedSS !== "ALL" && s.ss !== selectedSS) return;
         if (s.deadCase || s.monthlyLeave) return;
-        if (exclRenewed && String(s.renewedThisMonth || "").toLowerCase() === "yes") return;
+        // Auto-exclude M0 and M1
+        if (isExcludedLifecycleM0M1(s)) return;
+
+        const isRenewed = String(s.renewedThisMonth || "").toLowerCase() === "yes";
+        if (exclRenewed && isRenewed) return;
 
         if (selectedPool !== "ALL") {
-          const spTag = `Sales: ${String(s.salesPool || "").trim()}`;
-          const lcTag = `Pool: ${String(s.lifecycle || "").trim()}`;
-          if (selectedPool !== spTag && selectedPool !== lcTag) return;
+          if (selectedPool.startsWith("LC:") && String(s.lifecycle || "").trim() !== selectedPool.slice(3)) return;
+          if (selectedPool.startsWith("SP:") && String(s.salesPool || "").trim() !== selectedPool.slice(3)) return;
         }
 
         const evalObj = calculateLeadPotentialScore(s);
-        if (evalObj.tier === "HOT") hotCount++;
-        else if (evalObj.tier === "WARM") warmCount++;
-        else coldCount++;
+        const isRefused = !!s.renewalRefused;
 
-        if (tierFilter !== "ALL" && evalObj.tier !== tierFilter) return;
+        if (isRefused) {
+          refusedCount++;
+        } else {
+          if (evalObj.tier === "HOT") hotCount++;
+          else if (evalObj.tier === "WARM") warmCount++;
+          else coldCount++;
+        }
+
+        // Actionable Filter: Hot/Warm + not called in last 5 days + not refused
+        if (actionableFilterOnly) {
+          const isHotOrWarm = (evalObj.tier === "HOT" || evalObj.tier === "WARM");
+          const notCalledRecently = (s.daysSinceLastCall === null || s.daysSinceLastCall >= 5);
+          if (!isHotOrWarm || !notCalledRecently || isRefused) return;
+        }
+
+        if (tierFilter !== "ALL") {
+          if (isRefused || evalObj.tier !== tierFilter) return;
+        }
+
+        if (refusedFilter === "REFUSED" && !isRefused) return;
+        if (refusedFilter === "NOT_REFUSED" && isRefused) return;
+
+        const combinedPoolLower = `${s.lifecycle || ""} ${s.salesPool || ""}`.toLowerCase();
+        if (poolTxtFilter && !combinedPoolLower.includes(poolTxtFilter)) return;
 
         if (query) {
-          const poolSearchStr = `${s.salesPool || ""} ${s.lifecycle || ""}`.toLowerCase();
-          if (!s.studentId.toLowerCase().includes(query) && !poolSearchStr.includes(query)) return;
+          if (!s.studentId.toLowerCase().includes(query) && !combinedPoolLower.includes(query)) return;
         }
 
         if (!isNaN(balMin) && s.balance < balMin) return;
@@ -3163,9 +3458,13 @@
       document.getElementById("rank-count-hot").innerText = hotCount;
       document.getElementById("rank-count-warm").innerText = warmCount;
       document.getElementById("rank-count-cold").innerText = coldCount;
+      document.getElementById("rank-count-refused").innerText = refusedCount;
 
-      // Sort descending by score, then ascending by balance (for >0)
+      // Sort: non-refused first, then descending by score, then ascending by balance
       scoredCandidates.sort((a, b) => {
+        const refA = Number(!!a.student.renewalRefused);
+        const refB = Number(!!b.student.renewalRefused);
+        if (refA !== refB) return refA - refB;
         if (b.eval.score !== a.eval.score) return b.eval.score - a.eval.score;
         return a.student.balance - b.student.balance;
       });
@@ -3175,13 +3474,14 @@
       tbody.innerHTML = "";
       tfoot.innerHTML = "";
 
-      let sumScore = 0, sumBal = 0, sumThis = 0, sumLast = 0;
+      let sumScore = 0, sumBal = 0, sumThis = 0, sumLast = 0, sumRefusedVisible = 0;
 
       scoredCandidates.forEach(({ student: s, eval: ev }) => {
         sumScore += ev.score;
         sumBal += s.balance;
         sumThis += s.classesThisMonth;
         sumLast += s.classesLastMonth;
+        if (s.renewalRefused) sumRefusedVisible++;
 
         const scoreClass = ev.tier === "HOT" ? "score-hot" : (ev.tier === "WARM" ? "score-warm" : "score-cold");
         const tierBadgeClass = ev.tier === "HOT" ? "badge-on-track" : (ev.tier === "WARM" ? "badge-frozen" : "badge-behind");
@@ -3191,38 +3491,74 @@
             ? (currentLang === "ar" ? "متوسطة (Warm)" : "Medium (Warm)")
             : (currentLang === "ar" ? "ضعيفة (Cold)" : "Low (Cold)"));
 
-        const poolDisplay = s.salesPool || s.lifecycle || "-";
+        // Pool Display: Lifecycle main bold, Sales Pool smaller underneath
+        const lcVal = String(s.lifecycle || "-").trim() || "-";
+        const spVal = String(s.salesPool || "").trim();
+        const poolHtml = `
+          <div class="pool-cell-stack">
+            <span class="pool-lifecycle-main">${lcVal}</span>
+            ${spVal && spVal !== "-" ? `<span class="pool-sales-sub">${spVal}</span>` : ""}
+          </div>
+        `;
+
+        // Balance + Package Expiry underneath
         const balHighlight = (s.balance > 0 && s.balance < 24) ? "low-balance-tag" : "";
+        const isExpiryUrgent = ev.daysToExpiry !== null && ev.daysToExpiry <= 20;
+        const expiryHtml = s.packageExpiry
+          ? `<span class="expiry-sub-tag ${isExpiryUrgent ? 'expiry-urgent' : ''}" title="${currentLang === 'ar' ? 'تاريخ انتهاء الباقة' : 'Package Expiry'}">${s.packageExpiry}</span>`
+          : "";
+
+        const balHtml = `
+          <div class="bal-cell-stack">
+            <strong class="${balHighlight}">${s.balance}</strong>
+            ${expiryHtml}
+          </div>
+        `;
+
         const callTxt = s.daysSinceLastCall !== null
           ? `${s.daysSinceLastCall} ${currentLang === "ar" ? "يوم" : "d"}`
           : (String(s.calledThisMonth || "").toLowerCase() === "yes" ? (currentLang === "ar" ? "هذا الشهر" : "This Mo") : "-");
 
         const hasFixed = s.fixedTeachersCount > 0 || String(s.fixedTeacher).toLowerCase() === "yes";
+        const prevRen = Number(s.previousRenewals) || 0;
+
         const reasonsHtml = `
           <div class="reasons-wrap">
             <span class="reason-chip">${currentLang === 'ar' ? 'رصيد' : 'Bal'}: ${ev.balScore}/40</span>
             <span class="reason-chip">${currentLang === 'ar' ? 'حضور' : 'Att'}: ${ev.momentumScore}/35</span>
             <span class="reason-chip">${currentLang === 'ar' ? 'تواصل' : 'Call'}: ${ev.engScore}/15</span>
+            ${ev.expiryBonusApplied ? `<span class="reason-chip" style="color:var(--danger); border-color:rgba(239,68,68,0.4);">⏰ ${currentLang === 'ar' ? 'قرب الانتهاء' : 'Expiring'}</span>` : ''}
             ${hasFixed ? `<span class="reason-chip" style="color:var(--success); border-color:rgba(16,185,129,0.4);">FT ✓</span>` : ''}
+            ${prevRen > 0 ? `<span class="reason-chip" style="color:var(--primary); border-color:rgba(2,132,199,0.4);">★ ${prevRen}x</span>` : ''}
           </div>
         `;
 
         const isVisited = s.studentId === activeOpenedLeadId;
+        const isRefused = !!s.renewalRefused;
+
         const tr = document.createElement("tr");
         tr.id = `row-lead-${s.studentId}`;
-        if (isVisited) tr.className = "lead-visited-active";
+        const rowClasses = [];
+        if (isVisited) rowClasses.push("lead-visited-active");
+        if (isRefused) rowClasses.push("row-renewal-refused");
+        tr.className = rowClasses.join(" ");
 
         tr.innerHTML = `
           <td>${renderLeadIdCell(s.studentId)}</td>
           <td><span class="score-pill ${scoreClass}">${ev.score}</span></td>
           <td><span class="badge ${tierBadgeClass}">${tierLabel}</span></td>
           <td><span style="font-size:0.78rem; font-weight:800;">${s.ss.replace("EGSS-", "").replace("EGCC-", "")}</span></td>
-          <td><span class="badge badge-neutral">${poolDisplay}</span></td>
-          <td><span class="${balHighlight}">${s.balance}</span></td>
+          <td>${poolHtml}</td>
+          <td>${balHtml}</td>
           <td><strong>${s.classesThisMonth}</strong></td>
           <td>${s.classesLastMonth}</td>
           <td>${callTxt}</td>
           <td>${reasonsHtml}</td>
+          <td>
+            <input type="checkbox" class="renewal-refused-check" ${isRefused ? 'checked' : ''}
+                   title="${currentLang === 'ar' ? 'تم العرض ورفض التجديد' : 'Offered & Refused Renewal'}"
+                   onchange="syncFieldUpdate('${s.studentId}', 'updateRenewalRefused', this.checked)">
+          </td>
         `;
         tbody.appendChild(tr);
       });
@@ -3244,6 +3580,7 @@
           <td>${currentLang === 'ar' ? 'م:' : 'Avg:'} ${avgLast}</td>
           <td>-</td>
           <td>-</td>
+          <td>${currentLang === 'ar' ? 'رفض:' : 'Refused:'} ${sumRefusedVisible}</td>
         </tr>
       `;
 
@@ -3254,7 +3591,13 @@
       document.getElementById("search-rank").value = "";
       document.getElementById("rank-pool-filter").value = "ALL";
       document.getElementById("rank-exclude-renewed").checked = true;
+      actionableFilterOnly = false;
+      const actBtn = document.getElementById("btn-actionable-today");
+      if (actBtn) actBtn.classList.remove("active");
+
       activeFilters.r_tier = "ALL";
+      activeFilters.r_pool_txt = "";
+      activeFilters.r_refused = "ALL";
       activeFilters.r_bal_min = ""; activeFilters.r_bal_max = "";
       activeFilters.r_this_min = ""; activeFilters.r_this_max = "";
       activeFilters.r_last_min = ""; activeFilters.r_last_max = "";
@@ -3840,6 +4183,11 @@
           const deadB = !!b.querySelector(".dead-check")?.checked;
           if (deadA !== deadB) return deadA ? 1 : -1;
         }
+        if (tableId === "ranking-table" && colIdx !== 10) {
+          const refA = !!a.querySelector(".renewal-refused-check")?.checked;
+          const refB = !!b.querySelector(".renewal-refused-check")?.checked;
+          if (refA !== refB) return refA ? 1 : -1;
+        }
 
         let valA = a.children[colIdx].innerText.trim();
         let valB = b.children[colIdx].innerText.trim();
@@ -3875,7 +4223,11 @@
       const rows = table.querySelectorAll("tbody tr");
       for (let row of rows) {
         if (row.style.display !== "none") {
-          let cols = Array.from(row.cells).map(c => `"${c.innerText.replace(/"/g, '""').trim()}"`);
+          let cols = Array.from(row.cells).map(c => {
+            const chk = c.querySelector("input[type='checkbox']");
+            if (chk) return `"${chk.checked ? 'Yes' : 'No'}"`;
+            return `"${c.innerText.replace(/\n+/g, ' ').replace(/"/g, '""').trim()}"`;
+          });
           csv.push(cols.join(","));
         }
       }
@@ -3959,6 +4311,7 @@
       document.getElementById("th-gap").innerText = t.thGap;
 
       document.getElementById("txt-rank-page-title").innerText = t.txtRankPageTitle;
+      document.getElementById("lbl-actionable-today").innerText = t.lblActionableToday;
       document.getElementById("txt-rank-ss-lbl").innerText = t.txtRankSsLbl;
       document.getElementById("txt-rank-pool-lbl").innerText = t.txtRankPoolLbl;
       document.getElementById("txt-rank-excl-renewed").innerText = t.txtRankExclRenewed;
@@ -3968,6 +4321,8 @@
       document.getElementById("txt-tier-warm-desc").innerText = t.txtTierWarmDesc;
       document.getElementById("txt-tier-cold-title").innerText = t.txtTierColdTitle;
       document.getElementById("txt-tier-cold-desc").innerText = t.txtTierColdDesc;
+      document.getElementById("txt-tier-refused-title").innerText = t.txtTierRefusedTitle;
+      document.getElementById("txt-tier-refused-desc").innerText = t.txtTierRefusedDesc;
       document.getElementById("txt-rank-formula-hint").innerText = t.txtRankFormulaHint;
       document.getElementById("th-r-score").innerText = t.thRScore;
       document.getElementById("th-r-tier").innerText = t.thRTier;
@@ -3978,6 +4333,7 @@
       document.getElementById("th-r-last").innerText = t.thRLast;
       document.getElementById("th-r-call").innerText = t.thRCall;
       document.getElementById("th-r-reasons").innerText = t.thRReasons;
+      document.getElementById("th-r-refused").innerText = t.thRRefused;
 
       document.getElementById("txt-cons-page-title").innerText = t.txtConsPageTitle;
       document.getElementById("txt-ft-page-title").innerText = t.txtFtPageTitle;
